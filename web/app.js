@@ -1,6 +1,7 @@
 import * as d from './dados.js';
 import * as folhas from './folhetos.js';
 import { secoesDoRadar } from './radar.js';
+import { lerFolheto } from './leitor.js';
 import { $, el, botao, link, avisar, loja, formulario, janela, entrada, escolha, reduzirFoto, baixar, email } from './ui.js';
 
 const { reais, dataCurta, nomeMes } = d;
@@ -239,7 +240,7 @@ function formFolheto(colado = '') {
       const folheto = { id: d.novoId(), mercado: c.mercado.value.trim(), validade: c.validade.value, link: c.link.value, foto: '', ofertas };
       const arquivo = c.foto.files[0];
       if (arquivo) {
-        try { folheto.foto = await reduzirFoto(arquivo, 1200); } catch { avisar('Não consegui ler essa imagem. Folheto salvo sem ela.'); }
+        try { folheto.foto = await reduzirFoto(arquivo, 1600); } catch { avisar('Não consegui ler essa imagem. Folheto salvo sem ela.'); }
       }
       const outros = lerFolhetos();
       // As fotos dividem o espaço do navegador com as compras: acima do teto, entra sem a imagem.
@@ -268,6 +269,9 @@ async function atualizarFolhetos(ev) {
       savegnago.length ? { id: 'auto-savegnago', mercado: 'Savegnago', validade: d.isoData(), link: 'https://www.savegnago.com.br/', ofertas: savegnago } : null,
     ].filter(Boolean);
     // Troca só a importação anterior da mesma fonte; o que foi colado à mão fica.
+    // Mesmo tabloide de antes: não perde o que a IA já leu.
+    const lido = lerFolhetos().find((f) => f.id === 'auto-mortari');
+    if (mortari && lido?.link === mortari.link) mortari.ofertas = lido.ofertas;
     const trocar = new Set(novos.map((f) => f.id));
     const vigentes = folhas.limpar(novos, d.isoData());
     if (!gravarFolhetos([...vigentes, ...lerFolhetos().filter((f) => !trocar.has(f.id))])) return;
@@ -283,6 +287,26 @@ async function atualizarFolhetos(ev) {
 
 const verImagens = (f) => janela(`${f.mercado} · até ${dataCurta(f.validade)}`,
   [f.foto, ...f.imagens].filter(Boolean).map((src, k) => el('img', { src, alt: `Folheto de ${f.mercado}, página ${k + 1}`, className: 'foto', loading: 'lazy' })));
+
+async function lerComIA(ev, id) {
+  const b = ev.currentTarget;
+  const f = lerFolhetos().find((x) => x.id === id);
+  if (!f) return;
+  b.disabled = true;
+  try {
+    const { ofertas, falhas } = await lerFolheto(f, (i, n) => { b.textContent = `Lendo ${i + 1} de ${n}…`; });
+    // Relê o armazenamento: o folheto pode ter sido apagado durante a leitura.
+    const todos = lerFolhetos();
+    const alvo = todos.find((x) => x.id === id);
+    if (!alvo) return;
+    alvo.ofertas = ofertas;
+    if (gravarFolhetos(todos)) avisar(`${ofertas.length} oferta(s) lidas pela IA.${falhas ? ` ${falhas} página(s) falharam.` : ''} Confira no folheto.`);
+  } catch (e) {
+    avisar(e.name === 'Error' ? e.message : 'Não consegui ler agora. Tente de novo.');
+    b.disabled = false;
+    b.textContent = 'Ler preços com IA';
+  }
+}
 
 function porNaLista(oferta) {
   // Quem já está na lista fica como está: preço de folheto não é preço pago.
@@ -301,7 +325,7 @@ function folhetosTela() {
   const daLista = folhas.ofertasDaLista(e.lista, folhetos);
   return [
     titulo('Folhetos'),
-    ...secoesDoRadar(),
+    ...secoesDoRadar(folhetos),
     el('h2', { textContent: 'Tabloides e ofertas salvas' }),
     acoes(botao('Atualizar ofertas', atualizarFolhetos, { className: 'principal' }), botao('Colar oferta', () => formFolheto())),
     el('p', { className: 'nota', textContent: 'Atualizar traz o tabloide do Mortari (imagens) e os preços do site do Savegnago para os itens da sua lista.' }),
@@ -316,6 +340,7 @@ function folhetosTela() {
     folhetos.length ? folhetos.map((f) => secao(`${f.mercado} · até ${dataCurta(f.validade)}`,
       acoes(
         f.foto || f.imagens.length ? botao(f.imagens.length ? `Ver tabloide (${f.imagens.length})` : 'Ver imagem', () => verImagens(f)) : null,
+        f.foto || f.imagens.length ? botao('Ler preços com IA', (ev) => lerComIA(ev, f.id)) : null,
         f.link ? el('a', { href: f.link, target: '_blank', rel: 'noopener noreferrer', className: 'btn', textContent: f.id === 'auto-savegnago' ? 'Abrir o site' : 'Abrir folheto' }) : null,
         botao('Apagar', () => { if (confirm(`Apagar o folheto de ${f.mercado}?`)) gravarFolhetos(lerFolhetos().filter((x) => x.id !== f.id)); }, { className: 'fraco' })),
       f.id === 'auto-savegnago' ? el('p', { className: 'nota', textContent: 'Preços do site do Savegnago. Na loja de Matão podem ser diferentes.' }) : null,

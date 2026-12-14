@@ -103,6 +103,8 @@ async function iniciar() {
     }
   });
   addEventListener('despensa:sair', () => auth.signOut(sessao));
+  // Usado pela leitura de folhetos, que confere o login no servidor.
+  addEventListener('despensa:token', (ev) => ev.detail.dar(user?.getIdToken() ?? null));
 }
 
 // Sem configuração, nada é carregado e a tela mostra o texto padrão.

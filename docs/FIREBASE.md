@@ -32,3 +32,17 @@ Abra http://127.0.0.1:8014/?emu. O botão Entrar usa uma conta de teste. O CSP d
 O `authDomain` é o domínio da Vercel, e o `vercel.json` repassa `/__/auth` ao Firebase (o Safari do iPhone precisa disso). Se trocar de domínio, atualize `web/firebase-config.js`, `firebase.json` e os domínios autorizados no console do Firebase.
 
 O login não funciona em `localhost`, que não está nos domínios autorizados.
+
+## Leitura de folhetos por IA
+
+`api/ler.js` manda a imagem para o Claude e cobra por uso. Precisa de duas variáveis na Vercel, criadas por você:
+
+```
+npx vercel env add ANTHROPIC_API_KEY production
+npx vercel env add LEITORES production
+npx vercel --prod
+```
+
+- `ANTHROPIC_API_KEY`: chave criada em https://platform.claude.com. Não cole em arquivo do projeto.
+- `LEITORES`: e-mails Google que podem pedir leitura, separados por vírgula.
+- `MODELO` (opcional): troca o modelo; o padrão é `claude-opus-5-5`.

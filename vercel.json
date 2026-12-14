@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "",
-  "installCommand": "",
   "outputDirectory": "web",
+  "functions": { "api/ler.js": { "maxDuration": 120 } },
   "redirects": [
     { "source": "/app", "destination": "/", "permanent": false },
     { "source": "/app/(.*)", "destination": "/", "permanent": false }

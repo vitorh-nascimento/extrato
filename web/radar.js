@@ -1,6 +1,7 @@
 // Radar de ofertas: canais dos mercados e busca ao vivo no catálogo do site do Savegnago.
 import * as d from './dados.js';
 import { el, botao, entrada, avisar, loja } from './ui.js';
+import { serve } from './folhetos.js';
 
 const LOJAS = [
   ['Savegnago', 'Matão', 'Jornal de ofertas e comunidade de WhatsApp da cidade.', [['Jornal', 'https://www.savegnago.com.br/jornal-de-ofertas/matao'], ['WhatsApp e loja', 'https://www.savegnago.com.br/matao']]],
@@ -13,7 +14,7 @@ const LOJAS = [
 const TERMOS = ['Leite integral', 'Arroz 5kg', 'Café', 'Azeite', 'Peito de frango', 'Sabão em pó', 'Detergente', 'Cerveja'];
 
 // Só da sessão: nada da busca é gravado. `chave` é a consulta mostrada ('' = destaques).
-const radar = { termo: '', chave: null, produtos: [], estado: '', vez: 0 };
+const radar = { termo: '', chave: null, produtos: [], estado: '', vez: 0, mercado: '' };
 
 async function consultar(termo) {
   const vez = ++radar.vez;
@@ -58,10 +59,34 @@ function porNaDespensa(p) {
 
 const fora = (texto, href, className = 'btn') => el('a', { href, textContent: texto, className, target: '_blank', rel: 'noopener noreferrer' });
 
+// Recorte da foto do produto dentro da página do folheto.
+function figura(p) {
+  if (p.imagem) return el('img', { src: p.imagem, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+  if (!p.pagina || !p.caixa) return el('div', { className: 'semfoto', textContent: 'sem foto' });
+  const [x, y, w, h] = p.caixa;
+  const corte = el('div');
+  Object.assign(corte.style, {
+    aspectRatio: String(p.razao), backgroundImage: `url("${p.pagina}")`, backgroundSize: `${100 / w}% ${100 / h}%`,
+    backgroundPosition: `${w < 1 ? (x / (1 - w)) * 100 : 0}% ${h < 1 ? (y / (1 - h)) * 100 : 0}%`,
+    ...(p.razao > 1 ? { width: '100%' } : { height: '100%' }),
+  });
+  return el('div', { className: 'corte' }, corte);
+}
+
+// Ofertas lidas por IA viram o mesmo cartão do Savegnago.
+const doFolheto = (folhetos) => folhetos.filter((f) => f.id !== 'auto-savegnago').flatMap((f) => f.ofertas.map((o) => {
+  const de = o.de > o.preco ? o.de : o.preco;
+  return {
+    mercado: f.mercado, nome: o.nome, marca: `válido até ${d.dataCurta(f.validade)}`, por: o.preco, de, pct: Math.round((1 - o.preco / de) * 100),
+    link: f.link, pagina: [f.foto, ...f.imagens][o.p] ?? '', caixa: o.caixa, razao: o.razao,
+  };
+}));
+
 const cartaoProduto = (p) => el('li', {},
-  p.imagem ? el('img', { src: p.imagem, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : null,
+  el('span', { className: 'etiqueta', textContent: p.mercado }),
+  figura(p),
   el('small', { textContent: p.marca }),
-  fora(p.nome, p.link, 'nome'),
+  p.link ? fora(p.nome, p.link, 'nome') : el('span', { className: 'nome', textContent: p.nome }),
   el('p', {},
     p.pct ? el('s', { textContent: d.reais(p.de) }) : null,
     el('b', { textContent: d.reais(p.por) }),
@@ -70,12 +95,22 @@ const cartaoProduto = (p) => el('li', {},
     botao('Lista', () => porNaLista(p), { ariaLabel: `Pôr ${p.nome} na lista` }),
     botao('Despensa', () => porNaDespensa(p), { ariaLabel: `Pôr ${p.nome} no estoque` })));
 
-export function secoesDoRadar() {
+export function secoesDoRadar(folhetos = []) {
   if (radar.chave === null) queueMicrotask(() => { if (radar.chave === null) consultar(''); });
   const campo = entrada({ type: 'search', value: radar.termo, maxLength: 80, placeholder: 'Ex.: leite, arroz, café', ariaLabel: 'Buscar produto', oninput: () => { radar.termo = campo.value; } });
   campo.dataset.foco = 'radar';
   const form = el('form', { className: 'entrada' }, campo, el('button', { className: 'principal', textContent: 'Buscar' }));
   form.onsubmit = (ev) => { ev.preventDefault(); consultar(campo.value); };
+
+  const lidas = doFolheto(folhetos).filter((p) => !radar.chave || serve(p.nome, radar.chave));
+  const todos = [...lidas, ...radar.produtos.map((p) => ({ ...p, mercado: 'Savegnago' }))];
+  const mercados = [...new Set(todos.map((p) => p.mercado))];
+  if (!mercados.includes(radar.mercado)) radar.mercado = '';
+  const etiqueta = (nome, valor) => {
+    const b = botao(nome, () => { radar.mercado = valor; loja.desenhar(); });
+    b.setAttribute('aria-pressed', String(radar.mercado === valor));
+    return b;
+  };
 
   return [
     el('section', {}, el('h2', { textContent: 'Mercados' }),
@@ -83,11 +118,12 @@ export function secoesDoRadar() {
         el('h3', {}, el('span', { textContent: nome }), el('small', { textContent: onde })),
         el('p', { textContent: texto }),
         el('div', { className: 'acoes' }, links.map(([t, href]) => fora(t, href))))))),
-    el('section', {}, el('h2', { textContent: radar.chave ? `Busca: ${radar.chave}` : 'Maiores descontos no Savegnago' }),
+    el('section', {}, el('h2', { textContent: radar.chave ? `Busca: ${radar.chave}` : 'Ofertas' }),
       form,
       el('div', { className: 'chips' }, TERMOS.map((t) => botao(t, () => consultar(t)))),
       radar.estado ? el('p', { role: 'status', textContent: radar.estado }) : null,
-      el('ul', { className: 'produtos' }, radar.produtos.map(cartaoProduto)),
-      el('p', { className: 'nota', textContent: 'Preços do site do Savegnago. Na loja de Matão podem ser diferentes.' })),
+      mercados.length > 1 ? el('div', { className: 'chips etiquetas' }, etiqueta('Todos', ''), mercados.map((m) => etiqueta(m, m))) : null,
+      el('ul', { className: 'produtos' }, todos.filter((p) => !radar.mercado || p.mercado === radar.mercado).map(cartaoProduto)),
+      el('p', { className: 'nota', textContent: 'Savegnago: preços do site, que podem diferir na loja. Outros mercados: lidos do folheto por IA, que pode errar.' })),
   ];
 }
