@@ -38,7 +38,7 @@ const ESQUEMA = {
         properties: {
           nome: { type: 'string', description: 'Produto, marca e tamanho como aparecem' },
           preco: { type: 'number', description: 'Preço da oferta em reais' },
-          de: { type: ['number', 'null'], description: 'Preço antigo, só se estiver impresso' },
+          de: { type: 'number', description: 'Preço antigo impresso; 0 se não houver' },
           caixa: { type: 'array', items: { type: 'integer' }, description: '[x1, y1, x2, y2] em pixels em volta da foto do produto' },
         },
         required: ['nome', 'preco', 'de', 'caixa'],

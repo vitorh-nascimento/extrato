@@ -239,15 +239,27 @@ function formFolheto(colado = '') {
       const ofertas = folhas.lerOfertas(c.ofertas.value);
       const folheto = { id: d.novoId(), mercado: c.mercado.value.trim(), validade: c.validade.value, link: c.link.value, foto: '', ofertas };
       const arquivo = c.foto.files[0];
+      let leitura = '';
       if (arquivo) {
-        try { folheto.foto = await reduzirFoto(arquivo, 1600); } catch { avisar('Não consegui ler essa imagem. Folheto salvo sem ela.'); }
+        try {
+          folheto.foto = await reduzirFoto(arquivo, 1200);
+          // Lê já, a partir de uma cópia maior: mesmo que a foto não caiba, as ofertas ficam.
+          avisar('Lendo a foto…');
+          const lido = await lerFolheto({ foto: await reduzirFoto(arquivo, 1600), imagens: [] }, () => {});
+          folheto.ofertas = [...ofertas, ...lido.ofertas];
+          leitura = `${lido.ofertas.length} oferta(s) lidas pela IA. Confira no folheto.`;
+        } catch (e) {
+          if (!folheto.foto) avisar('Não consegui ler essa imagem. Folheto salvo sem ela.');
+          else leitura = e.name === 'Error' ? e.message : 'Não consegui ler a foto agora.';
+        }
       }
       const outros = lerFolhetos();
       // As fotos dividem o espaço do navegador com as compras: acima do teto, entra sem a imagem.
       const semImagem = folheto.foto && JSON.stringify([folheto, ...outros]).length > folhas.TETO;
       if (semImagem) folheto.foto = '';
       if (gravarFolhetos(folhas.limpar([folheto, ...outros], d.isoData()))) {
-        avisar(semImagem ? 'Salvo sem a imagem, para não faltar espaço. Use o link do folheto.'
+        avisar(leitura ? `${leitura}${semImagem ? ' A imagem não coube.' : ''}`
+          : semImagem ? 'Salvo sem a imagem, para não faltar espaço. Use o link do folheto.'
           : ofertas.length ? `${ofertas.length} oferta(s) lidas.` : 'Folheto salvo. Nenhuma linha com preço foi encontrada.');
       }
     },
