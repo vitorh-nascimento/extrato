@@ -214,7 +214,7 @@ function lerFolhetos() {
 }
 // Os vencidos saem na leitura, então gravar já libera o espaço das fotos deles.
 function gravarFolhetos(lista) {
-  try { localStorage.setItem(folhas.CHAVE, JSON.stringify(lista)); } catch { avisar('Sem espaço no navegador. Guarde sem a foto ou apague um folheto.'); return false; }
+  try { localStorage.setItem(folhas.CHAVE, JSON.stringify(lista)); } catch { avisar('Sem espaço no navegador. Apague um folheto ou fotos antigas.'); return false; }
   desenhar();
   return true;
 }
@@ -238,18 +238,25 @@ function formFolheto() {
       const folheto = { id: d.novoId(), mercado: c.mercado.value.trim(), validade: c.validade.value, link: c.link.value, foto: '', ofertas };
       const arquivo = c.foto.files[0];
       if (arquivo) {
-        try { folheto.foto = await reduzirFoto(arquivo, 1600); } catch { avisar('Não consegui ler essa imagem. Folheto salvo sem ela.'); }
+        try { folheto.foto = await reduzirFoto(arquivo, 1200); } catch { avisar('Não consegui ler essa imagem. Folheto salvo sem ela.'); }
       }
-      if (gravarFolhetos(folhas.limpar([folheto, ...lerFolhetos()], d.isoData()))) {
-        avisar(ofertas.length ? `${ofertas.length} oferta(s) lidas.` : 'Folheto salvo. Nenhuma linha com preço foi encontrada.');
+      const outros = lerFolhetos();
+      // As fotos dividem o espaço do navegador com as compras: acima do teto, entra sem a imagem.
+      const semImagem = folheto.foto && JSON.stringify([folheto, ...outros]).length > folhas.TETO;
+      if (semImagem) folheto.foto = '';
+      if (gravarFolhetos(folhas.limpar([folheto, ...outros], d.isoData()))) {
+        avisar(semImagem ? 'Salvo sem a imagem, para não faltar espaço. Use o link do folheto.'
+          : ofertas.length ? `${ofertas.length} oferta(s) lidas.` : 'Folheto salvo. Nenhuma linha com preço foi encontrada.');
       }
     },
   }).append(el('datalist', { id: 'mercados' }, mercados.map((m) => new Option(m, m))));
 }
 
 function porNaLista(oferta) {
-  // Item que já está na lista só ganha o preço da oferta, sem duplicar.
-  const item = loja.e.lista.find((l) => folhas.serve(oferta.nome, l.nome)) ?? d.adicionarNaLista(loja.e, oferta.nome);
+  // Quem já está na lista fica como está: preço de folheto não é preço pago.
+  const jaTem = loja.e.lista.find((l) => folhas.serve(oferta.nome, l.nome));
+  if (jaTem) return avisar(`${jaTem.nome} já está na lista.`);
+  const item = d.adicionarNaLista(loja.e, oferta.nome);
   if (!item) return;
   item.preco = oferta.preco;
   loja.salvar();
@@ -587,6 +594,8 @@ function desenhar() {
   for (const c of document.querySelectorAll('[data-conta]')) c.textContent = loja.e.lista.length || '';
 }
 loja.desenhar = desenhar;
+// Folheto vencido sai do armazenamento ao abrir o app, mesmo sem visitar a aba.
+if (localStorage.getItem(folhas.CHAVE)) gravarFolhetos(lerFolhetos());
 
 addEventListener('hashchange', () => {
   if (location.hash === '#tela') return;

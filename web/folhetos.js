@@ -2,6 +2,8 @@
 // Ficam numa chave própria do localStorage, só neste aparelho (não entram na sincronização).
 
 export const CHAVE = 'despensa.folhetos';
+/** Máximo de caracteres guardados, contando as imagens (o navegador dá uns 5 milhões ao app todo). */
+export const TETO = 1_500_000;
 
 /** Onde ver folhetos em Matão-SP. São páginas de terceiros: o app só abre o link. */
 export const FONTES = [
