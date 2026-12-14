@@ -107,10 +107,10 @@ export function janela(titulo, corpo, acoes = []) {
   return d;
 }
 
-/** Reduz a foto (lado maior 900 px, JPEG) para caber no navegador. */
-export async function reduzirFoto(arquivo) {
+/** Reduz a foto (lado maior 900 px por padrão, JPEG) para caber no navegador. */
+export async function reduzirFoto(arquivo, lado = 900) {
   const img = await createImageBitmap(arquivo);
-  const k = Math.min(1, 900 / Math.max(img.width, img.height));
+  const k = Math.min(1, lado / Math.max(img.width, img.height));
   const c = el('canvas', { width: Math.round(img.width * k), height: Math.round(img.height * k) });
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.65);

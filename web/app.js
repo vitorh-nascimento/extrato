@@ -1,4 +1,5 @@
 import * as d from './dados.js';
+import * as folhas from './folhetos.js';
 import { $, el, botao, link, avisar, loja, formulario, janela, entrada, escolha, reduzirFoto, baixar, email } from './ui.js';
 
 const { reais, dataCurta, nomeMes } = d;
@@ -206,6 +207,83 @@ function verCompra(c) {
   ]);
 }
 
+// ---------- folhetos ----------
+
+function lerFolhetos() {
+  try { return folhas.limpar(JSON.parse(localStorage.getItem(folhas.CHAVE)), d.isoData()); } catch { return []; }
+}
+// Os vencidos saem na leitura, então gravar já libera o espaço das fotos deles.
+function gravarFolhetos(lista) {
+  try { localStorage.setItem(folhas.CHAVE, JSON.stringify(lista)); } catch { avisar('Sem espaço no navegador. Guarde sem a foto ou apague um folheto.'); return false; }
+  desenhar();
+  return true;
+}
+
+function formFolheto() {
+  const mercados = [...new Set([...loja.e.compras, ...lerFolhetos()].map((c) => c.mercado).filter(Boolean))];
+  const mercado = entrada({ required: true, maxLength: 80, autocomplete: 'off' });
+  mercado.setAttribute('list', 'mercados');
+  formulario({
+    titulo: 'Novo folheto',
+    texto: 'Cole a mensagem de ofertas do WhatsApp ou digite uma oferta por linha, como “Arroz 5kg 22,90”.',
+    campos: [
+      ['mercado', 'Mercado', mercado, true],
+      ['validade', 'Vale até', entrada({ type: 'date', value: d.emDias(7), min: d.isoData(), required: true })],
+      ['ofertas', 'Ofertas', el('textarea', { rows: 6 }), true],
+      ['link', 'Link do folheto (opcional)', entrada({ type: 'url', placeholder: 'https://' }), true],
+      ['foto', 'Imagem do folheto (opcional)', entrada({ type: 'file', accept: 'image/*' }), true],
+    ],
+    aoSalvar: async (c) => {
+      const ofertas = folhas.lerOfertas(c.ofertas.value);
+      const folheto = { id: d.novoId(), mercado: c.mercado.value.trim(), validade: c.validade.value, link: c.link.value, foto: '', ofertas };
+      const arquivo = c.foto.files[0];
+      if (arquivo) {
+        try { folheto.foto = await reduzirFoto(arquivo, 1600); } catch { avisar('Não consegui ler essa imagem. Folheto salvo sem ela.'); }
+      }
+      if (gravarFolhetos(folhas.limpar([folheto, ...lerFolhetos()], d.isoData()))) {
+        avisar(ofertas.length ? `${ofertas.length} oferta(s) lidas.` : 'Folheto salvo. Nenhuma linha com preço foi encontrada.');
+      }
+    },
+  }).append(el('datalist', { id: 'mercados' }, mercados.map((m) => new Option(m, m))));
+}
+
+function porNaLista(oferta) {
+  // Item que já está na lista só ganha o preço da oferta, sem duplicar.
+  const item = loja.e.lista.find((l) => folhas.serve(oferta.nome, l.nome)) ?? d.adicionarNaLista(loja.e, oferta.nome);
+  if (!item) return;
+  item.preco = oferta.preco;
+  loja.salvar();
+  avisar(`${item.nome} na lista.`);
+}
+
+function folhetosTela() {
+  const e = loja.e;
+  const folhetos = lerFolhetos();
+  const daLista = folhas.ofertasDaLista(e.lista, folhetos);
+  return [
+    titulo('Folhetos', botao('Novo folheto', formFolheto, { className: 'principal' })),
+    daLista.length ? secao('Da sua lista em oferta', el('ul', { className: 'lista' }, daLista.map(({ item, ofertas: [o] }) => {
+      const antes = d.resumoPreco(e, item.nome);
+      return el('li', {}, el('div', { className: 'cresce' }, el('b', { textContent: item.nome }),
+        el('small', {}, `${o.nome} no ${o.mercado}, até ${dataCurta(o.validade)}`,
+          antes && o.preco < antes.menor.preco ? el('span', { className: 'desce', textContent: ` · abaixo do seu menor (${reais(antes.menor.preco)})` }) : '')),
+        el('b', { textContent: reais(o.preco) }));
+    }))) : null,
+    folhetos.length ? folhetos.map((f) => secao(`${f.mercado} · até ${dataCurta(f.validade)}`,
+      acoes(
+        f.foto ? botao('Ver imagem', () => janela(f.mercado, [el('img', { src: f.foto, alt: `Folheto de ${f.mercado}`, className: 'foto' })])) : null,
+        f.link ? el('a', { href: f.link, target: '_blank', rel: 'noopener noreferrer', className: 'btn', textContent: 'Abrir folheto' }) : null,
+        botao('Apagar', () => { if (confirm(`Apagar o folheto de ${f.mercado}?`)) gravarFolhetos(lerFolhetos().filter((x) => x.id !== f.id)); }, { className: 'fraco' })),
+      f.ofertas.length ? el('ul', { className: 'lista compra' }, f.ofertas.map((o) => el('li', {},
+        el('div', { className: 'cresce' }, el('span', { textContent: o.nome })),
+        el('b', { textContent: reais(o.preco) }),
+        botao('+ lista', () => porNaLista(o), { ariaLabel: `Pôr ${o.nome} na lista` })))) : null))
+      : vazio('Nenhum folheto válido. Cole aqui as ofertas que chegam no WhatsApp: o app avisa quando um item da sua lista está em oferta.'),
+    secao('Onde ver folhetos em Matão', acoes(...folhas.FONTES.map(([nome, href]) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', className: 'btn', textContent: nome }))),
+      el('p', { className: 'nota', textContent: 'São páginas de terceiros e algumas ofertas são de outras cidades. Confirme no mercado. Os folhetos salvos ficam só neste aparelho e somem quando vencem.' })),
+  ];
+}
+
 // ---------- telas ----------
 
 function inicio() {
@@ -223,6 +301,8 @@ function inicio() {
 
   const avisos = [];
   if (atual && e.orcamento && p.comLista > e.orcamento) avisos.push([`Com a lista de agora, o mês fecha em ${reais(p.comLista)}, acima da meta.`, 'compra', 'Revisar lista']);
+  const emOferta = folhas.ofertasDaLista(e.lista, lerFolhetos());
+  if (emOferta.length) avisos.push([`${emOferta.length} item(ns) da lista em oferta nos folhetos.`, 'folhetos', 'Ver ofertas']);
   const venc = d.vencendo(e);
   if (venc.length) avisos.push([`${venc.length} item(ns) vencendo em até 7 dias: ${venc.slice(0, 3).map((i) => i.nome).join(', ')}.`, 'estoque', 'Ver estoque']);
   const falta = d.paraRepor(e);
@@ -287,6 +367,7 @@ function compraTela() {
   const form = el('form', { className: 'entrada' }, campo, el('button', { className: 'principal', textContent: 'Adicionar' }));
   form.onsubmit = (ev) => { ev.preventDefault(); if (d.adicionarNaLista(e, campo.value)) { campo.value = ''; loja.salvar(); } };
 
+  const ofertas = new Map(folhas.ofertasDaLista(e.lista, lerFolhetos()).map(({ item, ofertas: [o] }) => [item.id, o]));
   const linha = (c) => {
     const check = entrada({ type: 'checkbox', checked: c.ok, onchange: () => { c.ok = check.checked; loja.salvar(); } });
     check.dataset.foco = c.id;
@@ -295,9 +376,10 @@ function compraTela() {
     preco.dataset.foco = `p${c.id}`;
     preco.setAttribute('aria-label', `Preço unitário de ${c.nome}`);
     const antes = d.resumoPreco(e, c.nome);
+    const oferta = ofertas.get(c.id);
     return el('li', { className: c.ok ? 'pego' : '' }, check,
       el('div', { className: 'cresce' }, botao(c.nome, () => formItem('lista', c), { className: 'link' }),
-        el('small', { textContent: `${c.qtd} ${c.un}${antes ? ` · menor ${reais(antes.menor.preco)}${antes.menor.mercado ? ` no ${antes.menor.mercado}` : ''}` : ''}` })),
+        el('small', { textContent: `${c.qtd} ${c.un}${antes ? ` · menor ${reais(antes.menor.preco)}${antes.menor.mercado ? ` no ${antes.menor.mercado}` : ''}` : ''}${oferta ? ` · oferta ${reais(oferta.preco)} no ${oferta.mercado}` : ''}` })),
       el('label', { className: 'unit' }, el('span', { textContent: 'R$' }), preco),
       botao('×', () => { e.lista = e.lista.filter((x) => x.id !== c.id); loja.salvar(); }, { ariaLabel: `Remover ${c.nome}` }));
   };
@@ -446,6 +528,7 @@ function ajustesTela() {
     secao('Dados de teste', acoes(exemploBotao(), botao('Apagar tudo', () => {
       if (!confirm('Apagar estoque, lista, compras, metas e recibos deste aparelho?')) return;
       loja.e = d.vazio();
+      localStorage.removeItem(folhas.CHAVE);
       loja.salvar();
       avisar('Dados apagados.');
     }, { className: 'perigo' }))),
@@ -471,12 +554,12 @@ function guiaTela() {
 }
 
 const maisTela = () => [titulo('Mais'), el('ul', { className: 'avisos' },
-  [['Preços', 'precos', 'Histórico e menor preço'], ['Recibos', 'recibos', 'Fotos das notas'], ['Metas', 'metas', 'Meta do mês e limites'], ['Ajustes', 'ajustes', 'E-mail, planilha e backup'], ['Como usar', 'guia', 'Passo a passo']]
+  [['Folhetos', 'folhetos', 'Ofertas dos mercados'], ['Preços', 'precos', 'Histórico e menor preço'], ['Recibos', 'recibos', 'Fotos das notas'], ['Metas', 'metas', 'Meta do mês e limites'], ['Ajustes', 'ajustes', 'E-mail, planilha e backup'], ['Como usar', 'guia', 'Passo a passo']]
     .map(([t, rota, det]) => el('li', {}, el('span', { textContent: det }), link(t, rota, 'btn'))))];
 
 // ---------- rotas e nuvem ----------
 
-const TELAS = { inicio, extrato: extratoTela, compra: compraTela, estoque: estoqueTela, precos: precosTela, recibos: recibosTela, metas: metasTela, ajustes: ajustesTela, guia: guiaTela, mais: maisTela };
+const TELAS = { inicio, folhetos: folhetosTela, extrato: extratoTela, compra: compraTela, estoque: estoqueTela, precos: precosTela, recibos: recibosTela, metas: metasTela, ajustes: ajustesTela, guia: guiaTela, mais: maisTela };
 
 let temNuvem = false;
 let logado = false;
@@ -497,7 +580,7 @@ function desenhar() {
   const atual = rota();
   $('#tela').replaceChildren(...TELAS[atual]().flat().filter(Boolean));
   for (const a of document.querySelectorAll('nav a')) {
-    const aqui = a.hash === `#/${atual}` || (a.hash === '#/mais' && ['precos', 'recibos', 'metas', 'ajustes', 'guia'].includes(atual));
+    const aqui = a.hash === `#/${atual}` || (a.hash === '#/mais' && ['folhetos', 'precos', 'recibos', 'metas', 'ajustes', 'guia'].includes(atual));
     if (aqui) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }

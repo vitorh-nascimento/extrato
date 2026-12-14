@@ -16,4 +16,5 @@ npm test
 - No ar: https://helian-despensa.vercel.app
 - Sem conta, os dados ficam no navegador. Com login Google, sincronizam entre aparelhos. Backup em Ajustes.
 - Guia de uso: [docs/COMO-USAR.md](docs/COMO-USAR.md). Nuvem e deploy: [docs/FIREBASE.md](docs/FIREBASE.md).
+- Folhetos: cole as ofertas do WhatsApp; o app cruza com a lista. Ficam só no aparelho.
 - `propostas/`: os três estudos de visual; o Extrato foi o escolhido.

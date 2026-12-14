@@ -24,6 +24,7 @@ button:disabled { opacity: .45; cursor: default; }
 .fraco { border-color: var(--linha); color: var(--fraca); font-weight: 400; }
 .perigo { border-color: var(--ruim); color: var(--ruim); }
 .link { border: 0; padding: 0; min-height: 32px; text-align: left; justify-content: flex-start; color: var(--tinta); background: transparent; }
+textarea { width: 100%; border: 0; border-bottom: 2px solid var(--azul); background: var(--claro); padding: 8px 10px; font: inherit; font-size: 16px; }
 input:not([type=checkbox], [type=file]), select { width: 100%; border: 0; border-bottom: 2px solid var(--azul); background: var(--claro); padding: 0 10px; border-radius: 0; font-size: 16px; }
 input[type=checkbox] { width: 26px; height: 26px; min-height: 26px; flex: none; accent-color: var(--azul); }
 :focus-visible { outline: 3px solid #d97900; outline-offset: 2px; }
