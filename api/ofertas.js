@@ -26,27 +26,63 @@ export function doPost(post) {
   return { id: 'auto-mortari', mercado: 'Mortari', validade, link: post.link, imagens, ofertas: [] };
 }
 
-/** Resposta da busca do Savegnago → até 3 produtos mais baratos que servem para o item. */
-export function daBusca(resposta, item) {
-  return (resposta?.products ?? []).flatMap((p) => {
-    const nome = String(p.productName ?? '');
-    if (!serve(nome, item) || !mesmoTipo(nome, item)) return [];
-    const oferta = p.items?.[0]?.sellers?.map((s) => s.commertialOffer).find((o) => o?.AvailableQuantity > 0 && o.Price > 0);
-    return oferta ? [{ nome, preco: oferta.Price, promo: oferta.Price < oferta.ListPrice }] : [];
-  }).sort((a, b) => a.preco - b.preco).slice(0, 3);
+/** Preços de um produto, ou null se não há estoque. "De" irreal (tabela do fabricante) é ignorado. */
+export function produto(p) {
+  const item = p?.items?.[0];
+  const o = item?.sellers?.map((s) => s.commertialOffer).find((x) => x?.AvailableQuantity > 0 && x.Price > 0);
+  if (!o) return null;
+  const por = o.Price;
+  const de = o.PriceWithoutDiscount > por ? o.PriceWithoutDiscount : o.ListPrice > por && o.ListPrice <= por * 2.2 ? o.ListPrice : por;
+  const pct = Math.round((1 - por / de) * 100);
+  const imagem = String(item.images?.[0]?.imageUrl ?? '');
+  return {
+    nome: String(p.productName ?? '').slice(0, 80),
+    marca: String(p.brand ?? '').slice(0, 40),
+    de: pct >= 5 ? de : por,
+    por,
+    pct: pct >= 5 ? pct : 0,
+    link: new URL(String(p.link ?? '/'), SAVEGNAGO).href,
+    imagem: imagem.startsWith('https://') ? imagem : '',
+  };
 }
 
+const produtos = (resposta) => (resposta?.products ?? []).map(produto).filter(Boolean);
+const porDesconto = (a, b) => b.pct - a.pct || a.por - b.por;
+export const maioresDescontos = (respostas) => respostas.flatMap((r) => produtos(r).filter((p) => p.pct).sort(porDesconto).slice(0, 3)).sort(porDesconto).slice(0, 12);
+
+/** Resposta da busca do Savegnago → até 3 produtos mais baratos que servem para o item. */
+export function daBusca(resposta, item) {
+  return produtos(resposta)
+    .filter((p) => serve(p.nome, item) && mesmoTipo(p.nome, item))
+    .map((p) => ({ nome: p.nome, preco: p.por, promo: p.pct > 0 }))
+    .sort((a, b) => a.preco - b.preco)
+    .slice(0, 3);
+}
+
+const buscar = (termo) => pegar(`${SAVEGNAGO}/api/io/_v/api/intelligent-search/product_search/?query=${encodeURIComponent(termo)}&count=20&sc=1`);
+const DESTAQUES = ['leite integral', 'café', 'arroz 5kg', 'feijão', 'detergente', 'papel higiênico', 'azeite', 'peito de frango'];
+const cache = (res, erros) => res.setHeader('Cache-Control', erros.length ? 'no-store' : 's-maxage=3600');
+
 export default async function handler(req, res) {
+  // Radar: busca livre ou os maiores descontos.
+  const termo = String(req.query.busca ?? '').slice(0, 80).trim();
+  if (termo || req.query.destaques) {
+    const buscas = await Promise.allSettled((termo ? [termo] : DESTAQUES).map(buscar));
+    const ok = buscas.filter((b) => b.status === 'fulfilled').map((b) => b.value);
+    const erros = ok.length ? [] : ['Savegnago'];
+    cache(res, erros);
+    return res.status(200).json({ produtos: termo ? produtos(ok[0]).sort(porDesconto).slice(0, 12) : maioresDescontos(ok), erros });
+  }
   const itens = [...new Set([req.query.q ?? []].flat().map((q) => String(q).slice(0, 80).trim()).filter(Boolean))].slice(0, 15);
   const [post, ...buscas] = await Promise.allSettled([
     pegar(MATAONET),
-    ...itens.map((i) => pegar(`${SAVEGNAGO}/api/io/_v/api/intelligent-search/product_search/?query=${encodeURIComponent(i)}&count=20&sc=1`)),
+    ...itens.map(buscar),
   ]);
   const erros = [];
   if (post.status === 'rejected') erros.push('Mortari');
   if (buscas.some((b) => b.status === 'rejected')) erros.push('Savegnago');
   // Resposta com falha não fica no cache.
-  res.setHeader('Cache-Control', erros.length ? 'no-store' : 's-maxage=3600');
+  cache(res, erros);
   res.status(200).json({
     mortari: post.status === 'fulfilled' ? doPost(post.value[0]) : null,
     savegnago: buscas.flatMap((b, k) => (b.status === 'fulfilled' ? daBusca(b.value, itens[k]) : [])),

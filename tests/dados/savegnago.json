@@ -1,0 +1,100 @@
+{
+ "products": [
+  {
+   "productName": "Lava-Louças Líquido Ypê Clear - Transparente - 500ml- Rende Mais - Com 6 unidades",
+   "brand": "YPE",
+   "link": "/lava-loucas-liquido-ype-clear-6-uni-10des-500-ml/p",
+   "items": [
+    {
+     "images": [
+      {
+       "imageUrl": "https://savegnagoio.vtexassets.com/arquivos/ids/397775/LavaLoucasLiquidoYpeClear6un1.jpg?v=639008896607430000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 15.25,
+        "ListPrice": 16.8,
+        "PriceWithoutDiscount": 15.25,
+        "AvailableQuantity": 10000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productName": "Lava-Louças Líquido Ypê Neutro - Amarelo - 500Ml - Rende Mais - Com 6 unidades",
+   "brand": "YPE",
+   "link": "/deterg-liq-ype-500ml-c-6-10-desc/p",
+   "items": [
+    {
+     "images": [
+      {
+       "imageUrl": "https://savegnagoio.vtexassets.com/arquivos/ids/452371/LavaLoucasLiquidoYpeNeutro6u1.jpg?v=639288752219500000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 15.25,
+        "ListPrice": 16.8,
+        "PriceWithoutDiscount": 15.25,
+        "AvailableQuantity": 10000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productName": "Detergente Ypê Clear 500ml",
+   "brand": "YPE",
+   "link": "/detergente-liquido-ype-500ml-clear/p",
+   "items": [
+    {
+     "images": [
+      {
+       "imageUrl": "https://savegnagoio.vtexassets.com/arquivos/ids/462578/LavaLoucasLiquidoYpeClearTra1.jpg?v=639138603177830000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 2.85,
+        "ListPrice": 3.09,
+        "PriceWithoutDiscount": 2.85,
+        "AvailableQuantity": 10000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "productName": "Detergente Líquido Minuano 1300 500ml Clear",
+   "brand": "MINUANO",
+   "link": "/detergente-liquido-minuano-500ml-fresh/p",
+   "items": [
+    {
+     "images": [
+      {
+       "imageUrl": "https://savegnagoio.vtexassets.com/arquivos/ids/361958/DetergenteLiquidoMinuano1300500mlFr.jpg?v=638999359645370000"
+      }
+     ],
+     "sellers": [
+      {
+       "commertialOffer": {
+        "Price": 2.85,
+        "ListPrice": 2.85,
+        "PriceWithoutDiscount": 2.85,
+        "AvailableQuantity": 10000
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

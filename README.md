@@ -16,5 +16,5 @@ npm test
 - No ar: https://helian-despensa.vercel.app
 - Sem conta, os dados ficam no navegador. Com login Google, sincronizam entre aparelhos. Backup em Ajustes.
 - Guia de uso: [docs/COMO-USAR.md](docs/COMO-USAR.md). Nuvem e deploy: [docs/FIREBASE.md](docs/FIREBASE.md).
-- Folhetos: **Atualizar ofertas** (`api/ofertas.js`) traz o tabloide do Mortari e os preços do site do Savegnago; também dá para colar ou compartilhar texto do WhatsApp. Ficam só no aparelho.
+- Folhetos: **Atualizar ofertas** (`api/ofertas.js`) traz o tabloide do Mortari e os preços do site do Savegnago; também dá para colar ou compartilhar texto do WhatsApp. Ficam só no aparelho. A mesma aba tem o radar: canais dos mercados e busca de preços no site do Savegnago.
 - `propostas/`: os três estudos de visual; o Extrato foi o escolhido.

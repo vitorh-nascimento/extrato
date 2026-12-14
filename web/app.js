@@ -1,5 +1,6 @@
 import * as d from './dados.js';
 import * as folhas from './folhetos.js';
+import { secoesDoRadar } from './radar.js';
 import { $, el, botao, link, avisar, loja, formulario, janela, entrada, escolha, reduzirFoto, baixar, email } from './ui.js';
 
 const { reais, dataCurta, nomeMes } = d;
@@ -300,6 +301,8 @@ function folhetosTela() {
   const daLista = folhas.ofertasDaLista(e.lista, folhetos);
   return [
     titulo('Folhetos'),
+    ...secoesDoRadar(),
+    el('h2', { textContent: 'Tabloides e ofertas salvas' }),
     acoes(botao('Atualizar ofertas', atualizarFolhetos, { className: 'principal' }), botao('Colar oferta', () => formFolheto())),
     el('p', { className: 'nota', textContent: 'Atualizar traz o tabloide do Mortari (imagens) e os preços do site do Savegnago para os itens da sua lista.' }),
     daLista.length ? secao('Preços para a sua lista', el('ul', { className: 'lista' }, daLista.map(({ item, ofertas: [o] }) => {

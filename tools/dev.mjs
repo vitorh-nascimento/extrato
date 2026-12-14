@@ -20,7 +20,8 @@ createServer(async (req, res) => {
     if (url.pathname === '/api/ofertas') {
       res.status = (s) => { res.statusCode = s; return res; };
       res.json = (o) => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(o)); };
-      return await ofertas({ query: { q: url.searchParams.getAll('q') } }, res);
+      const query = { ...Object.fromEntries(url.searchParams), q: url.searchParams.getAll('q') };
+      return await ofertas({ query }, res);
     }
     const arquivo = join(RAIZ, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
     if (!arquivo.startsWith(RAIZ + sep)) throw new Error('fora da pasta');

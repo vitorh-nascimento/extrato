@@ -1,6 +1,6 @@
 // Rede primeiro, cache só quando offline: atualização chega sem trocar versão.
 const CACHE = 'extrato';
-const ARQUIVOS = ['./', 'styles.css', 'app.js', 'ui.js', 'dados.js', 'logic.js', 'folhetos.js', 'sync.js', 'firebase-config.js', 'manifest.webmanifest', 'icon.svg'];
+const ARQUIVOS = ['./', 'styles.css', 'app.js', 'ui.js', 'dados.js', 'logic.js', 'folhetos.js', 'radar.js', 'sync.js', 'firebase-config.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)));
