@@ -57,13 +57,15 @@ export function limpar(dados, hoje) {
       validade: f.validade,
       link: linkSeguro(f.link),
       foto: /^data:image\//.test(f.foto) ? f.foto : '',
+      imagens: (Array.isArray(f.imagens) ? f.imagens : []).map((u) => linkSeguro(u)).filter((u) => u.startsWith('https://mataonet.com.br/')).slice(0, 20),
       ofertas: (Array.isArray(f.ofertas) ? f.ofertas : [])
-        .map((o) => ({ nome: texto(o?.nome), preco: preco(o?.preco) }))
+        .map((o) => ({ nome: texto(o?.nome, 120), preco: preco(o?.preco), ...(o?.promo ? { promo: true } : {}) }))
         .filter((o) => o.nome && o.preco),
     }));
 }
 
-const palavras = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+// "5kg" e "5 kg" são a mesma coisa.
+const palavras = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/(\d)(?=[a-z])/g, '$1 ')
   .split(/[^a-z0-9]+/).filter(Boolean).map((p) => (p.length > 3 ? p.replace(/s$/, '') : p));
 
 /** A oferta serve para o item quando tem todas as palavras do nome dele. */
@@ -73,9 +75,12 @@ export function serve(oferta, item) {
   return doItem.length > 0 && doItem.every((p) => da.has(p));
 }
 
+/** "Arroz" não é "Vinagre de arroz": em catálogo, a primeira palavra tem de bater. */
+export const mesmoTipo = (oferta, item) => palavras(oferta)[0] === palavras(item)[0];
+
 /** Para cada item da lista com oferta, da mais barata para a mais cara. */
 export function ofertasDaLista(lista, folhetos) {
-  const todas = folhetos.flatMap((f) => f.ofertas.map((o) => ({ ...o, mercado: f.mercado, validade: f.validade })));
+  const todas = folhetos.flatMap((f) => f.ofertas.map((o) => ({ ...o, mercado: f.mercado, validade: f.validade, catalogo: f.id === 'auto-savegnago' })));
   return lista
     .map((item) => ({ item, ofertas: todas.filter((o) => serve(o.nome, item.nome)).sort((a, b) => a.preco - b.preco) }))
     .filter((x) => x.ofertas.length);

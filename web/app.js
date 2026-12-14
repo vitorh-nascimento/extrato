@@ -219,7 +219,7 @@ function gravarFolhetos(lista) {
   return true;
 }
 
-function formFolheto() {
+function formFolheto(colado = '') {
   const mercados = [...new Set([...loja.e.compras, ...lerFolhetos()].map((c) => c.mercado).filter(Boolean))];
   const mercado = entrada({ required: true, maxLength: 80, autocomplete: 'off' });
   mercado.setAttribute('list', 'mercados');
@@ -229,7 +229,7 @@ function formFolheto() {
     campos: [
       ['mercado', 'Mercado', mercado, true],
       ['validade', 'Vale até', entrada({ type: 'date', value: d.emDias(7), min: d.isoData(), required: true })],
-      ['ofertas', 'Ofertas', el('textarea', { rows: 6 }), true],
+      ['ofertas', 'Ofertas', el('textarea', { rows: 6, value: colado }), true],
       ['link', 'Link do folheto (opcional)', entrada({ type: 'url', placeholder: 'https://' }), true],
       ['foto', 'Imagem do folheto (opcional)', entrada({ type: 'file', accept: 'image/*' }), true],
     ],
@@ -252,6 +252,37 @@ function formFolheto() {
   }).append(el('datalist', { id: 'mercados' }, mercados.map((m) => new Option(m, m))));
 }
 
+// Busca o tabloide do Mortari e os preços do site do Savegnago para os itens da lista.
+async function atualizarFolhetos(ev) {
+  const b = ev.currentTarget;
+  b.disabled = true;
+  b.textContent = 'Atualizando…';
+  try {
+    const q = new URLSearchParams(loja.e.lista.map((l) => ['q', l.nome]));
+    const r = await fetch(`/api/ofertas?${q}`, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(r.status);
+    const { mortari, savegnago, erros } = await r.json();
+    const novos = [
+      mortari,
+      savegnago.length ? { id: 'auto-savegnago', mercado: 'Savegnago', validade: d.isoData(), link: 'https://www.savegnago.com.br/', ofertas: savegnago } : null,
+    ].filter(Boolean);
+    // Troca só a importação anterior da mesma fonte; o que foi colado à mão fica.
+    const trocar = new Set(novos.map((f) => f.id));
+    const vigentes = folhas.limpar(novos, d.isoData());
+    if (!gravarFolhetos([...vigentes, ...lerFolhetos().filter((f) => !trocar.has(f.id))])) return;
+    avisar(erros.length ? `Não consegui consultar: ${erros.join(' e ')}.`
+      : `${savegnago.length} preço(s) do Savegnago. ${vigentes.some((f) => f.id === 'auto-mortari') ? 'Tabloide do Mortari atualizado.' : 'Sem tabloide vigente do Mortari.'}`);
+  } catch {
+    avisar('Não consegui atualizar agora. Confira a internet e tente de novo.');
+  } finally {
+    b.disabled = false;
+    b.textContent = 'Atualizar ofertas';
+  }
+}
+
+const verImagens = (f) => janela(`${f.mercado} · até ${dataCurta(f.validade)}`,
+  [f.foto, ...f.imagens].filter(Boolean).map((src, k) => el('img', { src, alt: `Folheto de ${f.mercado}, página ${k + 1}`, className: 'foto', loading: 'lazy' })));
+
 function porNaLista(oferta) {
   // Quem já está na lista fica como está: preço de folheto não é preço pago.
   const jaTem = loja.e.lista.find((l) => folhas.serve(oferta.nome, l.nome));
@@ -268,24 +299,28 @@ function folhetosTela() {
   const folhetos = lerFolhetos();
   const daLista = folhas.ofertasDaLista(e.lista, folhetos);
   return [
-    titulo('Folhetos', botao('Novo folheto', formFolheto, { className: 'principal' })),
-    daLista.length ? secao('Da sua lista em oferta', el('ul', { className: 'lista' }, daLista.map(({ item, ofertas: [o] }) => {
+    titulo('Folhetos'),
+    acoes(botao('Atualizar ofertas', atualizarFolhetos, { className: 'principal' }), botao('Colar oferta', () => formFolheto())),
+    el('p', { className: 'nota', textContent: 'Atualizar traz o tabloide do Mortari (imagens) e os preços do site do Savegnago para os itens da sua lista.' }),
+    daLista.length ? secao('Preços para a sua lista', el('ul', { className: 'lista' }, daLista.map(({ item, ofertas: [o] }) => {
       const antes = d.resumoPreco(e, item.nome);
       return el('li', {}, el('div', { className: 'cresce' }, el('b', { textContent: item.nome }),
         el('small', {}, `${o.nome} no ${o.mercado}, até ${dataCurta(o.validade)}`,
-          antes && o.preco < antes.menor.preco ? el('span', { className: 'desce', textContent: ` · abaixo do seu menor (${reais(antes.menor.preco)})` }) : '')),
+          // No catálogo, sem tamanho no nome do item, o produto pode ser de outra embalagem.
+          antes && o.preco < antes.menor.preco && (!o.catalogo || /\d/.test(item.nome)) ? el('span', { className: 'desce', textContent: ` · abaixo do seu menor (${reais(antes.menor.preco)})` }) : '')),
         el('b', { textContent: reais(o.preco) }));
     }))) : null,
     folhetos.length ? folhetos.map((f) => secao(`${f.mercado} · até ${dataCurta(f.validade)}`,
       acoes(
-        f.foto ? botao('Ver imagem', () => janela(f.mercado, [el('img', { src: f.foto, alt: `Folheto de ${f.mercado}`, className: 'foto' })])) : null,
-        f.link ? el('a', { href: f.link, target: '_blank', rel: 'noopener noreferrer', className: 'btn', textContent: 'Abrir folheto' }) : null,
+        f.foto || f.imagens.length ? botao(f.imagens.length ? `Ver tabloide (${f.imagens.length})` : 'Ver imagem', () => verImagens(f)) : null,
+        f.link ? el('a', { href: f.link, target: '_blank', rel: 'noopener noreferrer', className: 'btn', textContent: f.id === 'auto-savegnago' ? 'Abrir o site' : 'Abrir folheto' }) : null,
         botao('Apagar', () => { if (confirm(`Apagar o folheto de ${f.mercado}?`)) gravarFolhetos(lerFolhetos().filter((x) => x.id !== f.id)); }, { className: 'fraco' })),
+      f.id === 'auto-savegnago' ? el('p', { className: 'nota', textContent: 'Preços do site do Savegnago. Na loja de Matão podem ser diferentes.' }) : null,
       f.ofertas.length ? el('ul', { className: 'lista compra' }, f.ofertas.map((o) => el('li', {},
-        el('div', { className: 'cresce' }, el('span', { textContent: o.nome })),
+        el('div', { className: 'cresce' }, el('span', { textContent: o.nome }), o.promo ? el('small', { className: 'desce', textContent: ' em promoção' }) : null),
         el('b', { textContent: reais(o.preco) }),
-        botao('+ lista', () => porNaLista(o), { ariaLabel: `Pôr ${o.nome} na lista` })))) : null))
-      : vazio('Nenhum folheto válido. Cole aqui as ofertas que chegam no WhatsApp: o app avisa quando um item da sua lista está em oferta.'),
+        f.id === 'auto-savegnago' ? null : botao('+ lista', () => porNaLista(o), { ariaLabel: `Pôr ${o.nome} na lista` })))) : null))
+      : vazio('Nenhum folheto válido. Toque em “Atualizar ofertas” ou cole as que chegam no WhatsApp.'),
     secao('Onde ver folhetos em Matão', acoes(...folhas.FONTES.map(([nome, href]) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', className: 'btn', textContent: nome }))),
       el('p', { className: 'nota', textContent: 'São páginas de terceiros e algumas ofertas são de outras cidades. Confirme no mercado. Os folhetos salvos ficam só neste aparelho e somem quando vencem.' })),
   ];
@@ -603,7 +638,12 @@ addEventListener('hashchange', () => {
   desenhar();
   scrollTo(0, 0);
 });
+// Mensagem compartilhada do WhatsApp para o app instalado (share_target do manifesto).
+const chegou = new URLSearchParams(location.search);
+const compartilhado = ['title', 'text', 'url'].map((k) => chegou.get(k)).filter(Boolean).join('\n');
+if (compartilhado) history.replaceState(null, '', `${location.pathname}#/folhetos`);
 // Primeiro uso, sem nada salvo: abre no passo a passo.
 if (!location.hash && !loja.e.atualizado) location.replace('#/guia');
 desenhar();
+if (compartilhado) formFolheto(compartilhado);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
