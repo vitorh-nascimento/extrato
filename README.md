@@ -3,7 +3,7 @@
 Controle do mercado de casa: meta do mês, lista, estoque, preços e recibos. HTML, CSS e JS puros, sem build e sem dependências.
 
 ```powershell
-python -m http.server 8014 --bind 127.0.0.1 --directory web
+node tools/dev.mjs
 ```
 
 Abra http://127.0.0.1:8014. Abrir o arquivo direto do disco não funciona, porque o app usa módulos ES.
