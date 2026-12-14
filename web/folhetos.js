@@ -47,14 +47,6 @@ export function lerOfertas(bruto) {
   return ofertas.slice(0, 200);
 }
 
-/** Campos que só existem em oferta lida por IA: página, preço antigo e recorte da foto. */
-function daLeitura(o) {
-  if (!Number.isInteger(o?.p)) return {};
-  const c = o.caixa;
-  const recorte = Array.isArray(c) && c.length === 4 && c.every((n) => n >= 0 && n <= 1) && c[2] > 0 && c[3] > 0 && o.razao > 0;
-  return { p: o.p, ...(preco(o.de) ? { de: preco(o.de) } : {}), ...(recorte ? { caixa: c.map(Number), razao: +o.razao } : {}) };
-}
-
 /** Aceita o que está salvo (entrada não confiável) e descarta o que venceu. */
 export function limpar(dados, hoje) {
   return (Array.isArray(dados) ? dados : [])
@@ -67,7 +59,7 @@ export function limpar(dados, hoje) {
       foto: /^data:image\//.test(f.foto) ? f.foto : '',
       imagens: (Array.isArray(f.imagens) ? f.imagens : []).map((u) => linkSeguro(u)).filter((u) => u.startsWith('https://mataonet.com.br/')).slice(0, 20),
       ofertas: (Array.isArray(f.ofertas) ? f.ofertas : [])
-        .map((o) => ({ nome: texto(o?.nome, 120), preco: preco(o?.preco), ...(o?.promo ? { promo: true } : {}), ...daLeitura(o) }))
+        .map((o) => ({ nome: texto(o?.nome, 120), preco: preco(o?.preco), ...(o?.promo ? { promo: true } : {}) }))
         .filter((o) => o.nome && o.preco),
     }));
 }

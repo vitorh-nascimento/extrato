@@ -1,9 +1,8 @@
 # Extrato
 
-Controle do mercado de casa: meta do mês, lista, estoque, preços e recibos. HTML, CSS e JS puros, sem build. A única dependência é o SDK do Claude, usado no servidor para ler folhetos.
+Controle do mercado de casa: meta do mês, lista, estoque, preços e recibos. HTML, CSS e JS puros, sem build e sem dependências.
 
 ```powershell
-npm install
 node tools/dev.mjs
 ```
 

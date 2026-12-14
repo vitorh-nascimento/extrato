@@ -171,6 +171,3 @@ dialog .fim { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-conte
 .etiqueta { align-self: flex-start; background: var(--claro); color: var(--azul); font-size: .75rem; font-weight: 700; padding: 2px 8px; }
 .etiquetas { margin-top: 12px; }
 .etiquetas button[aria-pressed=true] { background: var(--azul); color: #fff; }
-.produtos .corte, .produtos .semfoto { height: 120px; display: flex; align-items: center; justify-content: center; }
-.produtos .corte div { max-width: 100%; max-height: 100%; background-repeat: no-repeat; }
-.produtos .semfoto { color: var(--fraca); font-size: .8rem; }
