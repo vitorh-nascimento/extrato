@@ -6,7 +6,7 @@ Para a nuvem, repetir o padrão do `quem-fica` e do `tridia`: `firebase-config.j
 
 ## Mantém
 
-HTML, CSS e módulos ES, sem build. `app/logic.js` continua sendo a regra de negócio. `localStorage` segue como modo sem conta.
+HTML, CSS e módulos ES, sem build. `web/logic.js` continua sendo a regra de negócio. `localStorage` segue como modo sem conta.
 
 ## Entra
 

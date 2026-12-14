@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { statusEstoque, diasParaVencer, estimarValidade, reporLista, finalizarCompra, sanear, estadoVazio } from '../app/logic.js';
+import { statusEstoque, diasParaVencer, estimarValidade, reporLista, finalizarCompra, sanear, estadoVazio } from '../web/logic.js';
 
 const hoje = new Date(2026, 0, 30);
 let seq = 0;

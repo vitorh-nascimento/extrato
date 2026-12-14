@@ -27,7 +27,8 @@ export function avisar(msg) {
 // ---------- estado ----------
 
 function ler() {
-  const bruto = localStorage.getItem(CHAVE);
+  // Quem usava o app antigo no mesmo endereço mantém os itens e a lista.
+  const bruto = localStorage.getItem(CHAVE) ?? localStorage.getItem('helian-despensa');
   if (!bruto) return vazio();
   try { return limpar(JSON.parse(bruto)); } catch {
     localStorage.setItem(`${CHAVE}.corrompido`, bruto);

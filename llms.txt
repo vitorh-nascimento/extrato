@@ -1,7 +1,0 @@
-# Helian Despensa
-
-> Webapp gratuito em português para lista de compras e controle de estoque doméstico. Sem cadastro; os dados ficam no navegador do usuário.
-
-## Páginas
-
-- [Página inicial](https://SEU-DOMINIO.example/): o que o app faz e perguntas frequentes.

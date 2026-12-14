@@ -1,9 +1,9 @@
 // Núcleo das três propostas: dados salvos no navegador, ações e formulários.
-// Regras de estoque vêm de ../app/logic.js. O visual é todo de cada proposta.
+// Regras de estoque vêm de ../web/logic.js. O visual é todo de cada proposta.
 import {
   CATEGORIAS, UNIDADES, LOCAIS, sanear, statusEstoque, diasParaVencer, estimarValidade,
   reporLista, finalizarCompra, isoData, novoId,
-} from '../app/logic.js';
+} from '../web/logic.js';
 
 export { CATEGORIAS, LOCAIS, statusEstoque, diasParaVencer, isoData };
 
