@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b2b28">
+<title>Cupom · lista de compras</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 2h20v28l-3.3-3-3.4 3-3.3-3-3.3 3-3.4-3L6 30z' fill='%23fffdf4' stroke='%23222' stroke-width='2'/%3E%3Cpath d='M11 9h10M11 15h10M11 21h6' stroke='%23d5321c' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="comum.css">
+<style>
+  :root { --mesa: #2b2b28; --papel: #fffdf4; --tinta: #1d1c18; --fraca: #67645a; --carimbo: #c22b18; color-scheme: light; }
+  body { background: var(--mesa); color: var(--tinta); font: 15px/1.45 "Cascadia Mono", "SF Mono", ui-monospace, Consolas, "Roboto Mono", monospace; }
+  .rolo { max-width: 440px; margin: 0 auto; padding: 12px 12px 120px; }
+  .voltar { color: #d8d6cc; display: inline-flex; min-height: 44px; align-items: center; }
+  .cupom { background: var(--papel); padding: 22px 18px 26px; position: relative;
+    --dente: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+    -webkit-mask: var(--dente) bottom / 14px 8px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat;
+    mask: var(--dente) bottom / 14px 8px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat; }
+  h1 { font-size: 2rem; text-align: center; text-transform: uppercase; letter-spacing: .3em; margin-right: -.3em; }
+  .centro { text-align: center; color: var(--fraca); }
+  h2, h3 { font-size: .85rem; text-transform: uppercase; }
+  .corte { border: 0; border-top: 2px dashed var(--tinta); margin: 14px 0; }
+  form.entrada { display: flex; gap: 8px; }
+  form.entrada input { flex: 1; border: 0; border-bottom: 2px solid var(--tinta); background: transparent; border-radius: 0; font-size: 1.1rem; padding: 0 2px; }
+  button { background: transparent; border: 2px solid var(--tinta); border-radius: 2px; padding: 0 12px; text-transform: uppercase; font-size: .85rem; }
+  button:active { transform: translateY(2px); }
+  @media (hover: hover) { button:hover { background: var(--tinta); color: var(--papel); } }
+  :focus-visible { outline: 3px solid var(--carimbo); outline-offset: 2px; }
+  .principal { background: var(--tinta); color: var(--papel); }
+  .sugestoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .sugestoes button { border-style: dashed; text-transform: none; }
+  li.linha { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  li.linha label { display: grid; place-items: center; width: 32px; height: 48px; }
+  input[type=checkbox] { accent-color: var(--tinta); }
+  .nome { border: 0; padding: 4px 0; text-align: left; text-transform: none; font-size: inherit; display: block; width: 100%; }
+  @media (hover: hover) { .nome:hover { background: transparent; color: var(--carimbo); } }
+  .pontos { display: flex; align-items: baseline; gap: 6px; }
+  .pontos::after { content: ""; flex: 1; border-bottom: 2px dotted #b9b5a6; order: 1; }
+  .pontos b { order: 2; font-weight: 400; }
+  .nome small { display: block; color: var(--fraca); }
+  .pego .pontos span, .pego .pontos b { text-decoration: line-through; color: var(--fraca); }
+  .total { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; }
+  .par { display: flex; justify-content: space-between; gap: 8px; }
+  .estouro { color: var(--carimbo); border: 3px solid var(--carimbo); transform: rotate(-3deg); text-align: center; padding: 4px; margin-top: 10px; font-weight: 700; text-transform: uppercase; }
+  .barras { height: 46px; margin-top: 18px; background: repeating-linear-gradient(90deg, var(--tinta) 0 2px, #0000 2px 4px, var(--tinta) 4px 7px, #0000 7px 8px, var(--tinta) 8px 9px, #0000 9px 13px); }
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .larga { grid-column: 1 / -1; }
+  .item-casa { display: flex; align-items: center; gap: 8px; border-bottom: 1px dashed #cfcbbd; }
+  .item-casa .nome { flex: 1; }
+  .alerta { color: var(--carimbo); }
+  nav { position: fixed; inset: auto 0 0; display: flex; justify-content: center; background: var(--mesa); padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); gap: 6px; border-top: 1px solid #55554f; }
+  nav button { flex: 1; max-width: 144px; color: var(--papel); border-color: #6d6c64; }
+  nav [aria-pressed=true] { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+  dialog { background: var(--papel); border: 0; border-radius: 4px; }
+  dialog input, dialog select { border: 2px solid var(--tinta); border-radius: 2px; background: #fff; }
+  #aviso { background: var(--carimbo); color: #fff; }
+  @keyframes imprime { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  .imprime { animation: imprime .5s steps(14); }
+</style>
+</head>
+<body>
+<div class="rolo">
+  <a class="voltar" href="./">&larr; propostas</a>
+
+  <main class="cupom imprime" id="aba-lista">
+    <h1>Cupom</h1>
+    <p class="centro" id="hoje"></p>
+    <hr class="corte">
+    <form class="entrada" id="form">
+      <input id="novo" aria-label="Adicionar à lista" placeholder="2 leite" autocomplete="off" maxlength="80">
+      <button class="principal">Incluir</button>
+    </form>
+    <div class="sugestoes" id="sugestoes"></div>
+    <hr class="corte">
+    <div id="itens"></div>
+    <hr class="corte">
+    <p class="total"><span>Total</span><span id="total"></span></p>
+    <p class="par"><span>No carrinho</span><span id="carrinho"></span></p>
+    <p class="par"><span>Sobra da meta do mês</span><span id="sobra"></span></p>
+    <p class="estouro" id="estouro" hidden>Passa da meta do mês</p>
+    <div class="acoes">
+      <button type="button" class="principal larga" id="finalizar">Fechar compra</button>
+      <button type="button" id="repor">Repor faltas</button>
+      <button type="button" id="email">Enviar e-mail</button>
+    </div>
+    <div class="barras" aria-hidden="true"></div>
+  </main>
+
+  <main class="cupom" id="aba-casa" hidden>
+    <h1>Em casa</h1>
+    <hr class="corte">
+    <div id="casa"></div>
+    <div class="acoes"><button type="button" class="principal larga" id="novo-casa">Novo item</button></div>
+  </main>
+
+  <main class="cupom" id="aba-gaveta" hidden>
+    <h1>Gaveta</h1>
+    <p class="centro">Recibos guardados</p>
+    <hr class="corte">
+    <ul id="recibos"></ul>
+    <div class="acoes"><button type="button" class="principal larga" id="novo-recibo">Guardar recibo</button></div>
+    <hr class="corte">
+    <label class="par">Meta do mês (R$) <input id="meta" type="number" min="0" step="50" style="width:120px"></label>
+    <hr class="corte">
+    <p class="centro">Os dados ficam só neste navegador.</p>
+    <div class="acoes" id="dados"></div>
+  </main>
+</div>
+<nav aria-label="Seções">
+  <button type="button" data-aba="lista" aria-pressed="true">Lista</button>
+  <button type="button" data-aba="casa" aria-pressed="false">Em casa</button>
+  <button type="button" data-aba="gaveta" aria-pressed="false">Gaveta</button>
+</nav>
+<div id="aviso" role="status"></div>
+
+<script type="module">
+import * as n from './nucleo.js';
+const { $, el, botao, reais } = n;
+const loja = n.criarLoja('helian-proposta-cupom', desenhar);
+
+function linha(c) {
+  const check = el('input', { type: 'checkbox', checked: c.ok, onchange: () => { c.ok = check.checked; loja.salvar(); } });
+  check.dataset.foco = c.id;
+  check.setAttribute('aria-label', `Peguei ${c.nome}`);
+  const nome = botao('', () => n.formItem(loja, 'lista', c), { className: 'nome' });
+  nome.append(el('span', { className: 'pontos' }, el('span', { textContent: c.nome }), el('b', { textContent: c.preco ? reais(c.preco * c.qtd) : '?' })),
+    el('small', { textContent: `${c.qtd} ${c.un}${c.preco ? ` x ${reais(c.preco)}` : ' · toque para pôr o preço'}` }));
+  const tirar = botao('×', () => { loja.e.lista = loja.e.lista.filter((x) => x !== c); loja.salvar(); });
+  tirar.setAttribute('aria-label', `Remover ${c.nome}`);
+  return el('li', { className: `linha${c.ok ? ' pego' : ''}` }, el('label', {}, check), nome, tirar);
+}
+
+function desenhar() {
+  const e = loja.e;
+  $('#hoje').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+  const naLista = new Set(e.lista.map((c) => c.nome));
+  const sug = e.estoque.map((i) => [i, n.acabaEm(e, i)]).filter(([i, d]) => !naLista.has(i.nome) && d !== null && d <= 10);
+  $('#sugestoes').replaceChildren(...sug.map(([i, d]) => botao(`+ ${i.nome} (acaba em ${d}d)`, () => { n.adicionarNaLista(e, i.nome); loja.salvar(); })));
+
+  const cats = [...new Set(e.lista.map((c) => c.cat))].sort();
+  $('#itens').replaceChildren(...cats.map((cat) => el('section', {}, el('h2', { textContent: cat }),
+    el('ul', {}, ...e.lista.filter((c) => c.cat === cat).map(linha)))));
+  if (!cats.length) {
+    $('#itens').append(el('p', { className: 'centro', textContent: 'Nada na lista. Escreva acima ou veja um exemplo.' }));
+    if (!e.estoque.length) $('#itens').append(el('div', { className: 'sugestoes' }, botao('Carregar exemplo', () => { loja.e = n.exemplo(); loja.salvar(); })));
+  }
+
+  const sobra = e.orcamento - n.gastoNoMes(e);
+  $('#total').textContent = reais(n.totalLista(e));
+  $('#carrinho').textContent = reais(n.totalLista(e, true));
+  $('#sobra').textContent = reais(sobra);
+  $('#estouro').hidden = !(n.totalLista(e) > sobra);
+  $('#finalizar').disabled = !e.lista.some((c) => c.ok);
+
+  const locais = n.LOCAIS.filter((l) => e.estoque.some((i) => i.local === l));
+  $('#casa').replaceChildren(...locais.map((local) => el('section', {}, el('h2', { textContent: local }), el('ul', {},
+    ...e.estoque.filter((i) => i.local === local).map((i) => {
+      const dias = n.diasParaVencer(i.validade);
+      const nome = botao('', () => n.formItem(loja, 'estoque', i), { className: 'nome' });
+      nome.append(el('span', { textContent: i.nome }), el('small', {
+        className: i.qtd && dias <= 7 ? 'alerta' : '',
+        textContent: i.qtd <= i.min ? 'repor' : dias <= 7 ? `vence em ${dias}d` : `mín. ${i.min}`,
+      }));
+      const menos = botao('−', () => { n.usar(e, i); loja.salvar(); });
+      menos.setAttribute('aria-label', `Usei 1 de ${i.nome}`);
+      menos.dataset.foco = `m${i.id}`;
+      const mais = botao('+', () => { i.qtd += 1; loja.salvar(); });
+      mais.setAttribute('aria-label', `Somar 1 em ${i.nome}`);
+      mais.dataset.foco = `p${i.id}`;
+      return el('li', { className: 'item-casa' }, nome, menos, el('span', { textContent: `${i.qtd} ${i.un}` }), mais);
+    })))));
+  if (!locais.length) $('#casa').append(el('p', { className: 'centro', textContent: 'Nada cadastrado ainda.' }));
+
+  $('#recibos').replaceChildren(...(e.recibos.length ? e.recibos.map((r) => {
+    const b = botao('', () => n.verRecibo(loja, r), { className: 'nome' });
+    b.append(el('span', { className: 'pontos' }, el('span', { textContent: `${n.dataCurta(r.data)} ${r.mercado}${r.foto ? ' (foto)' : ''}` }), el('b', { textContent: reais(r.total) })));
+    return el('li', {}, b);
+  }) : [el('li', { className: 'centro', textContent: 'Gaveta vazia.' })]));
+  if (document.activeElement !== $('#meta')) $('#meta').value = e.orcamento;
+}
+
+$('#form').onsubmit = (ev) => { ev.preventDefault(); if (n.adicionarNaLista(loja.e, $('#novo').value)) { $('#novo').value = ''; loja.salvar(); } };
+$('#repor').onclick = () => { const q = n.repor(loja.e); loja.salvar(); n.avisar(q ? `${q} item(ns) na lista.` : 'Nada novo para repor.'); };
+$('#finalizar').onclick = () => { const r = n.finalizar(loja.e); loja.salvar(); n.avisar(`${r.itens} item(ns) foram para casa. ${reais(r.total)}.`); };
+$('#email').onclick = () => n.emailLista(loja.e);
+$('#novo-casa').onclick = () => n.formItem(loja, 'estoque');
+$('#novo-recibo').onclick = () => n.formRecibo(loja);
+$('#meta').onchange = (ev) => { loja.e.orcamento = Math.max(0, +ev.target.value || 0); loja.salvar(); };
+$('#dados').append(...n.botoesDados(loja));
+$('#aba-lista').onanimationend = (ev) => ev.target.classList.remove('imprime');
+n.abas();
+desenhar();
+</script>
+</body>
+</html>

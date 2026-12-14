@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff6a3d">
+<title>Prateleira · sua cozinha</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='8' width='20' height='22' rx='6' fill='%23ffd23f' stroke='%23331a12' stroke-width='2.5'/%3E%3Crect x='9' y='2' width='14' height='6' rx='2' fill='%23ff6a3d' stroke='%23331a12' stroke-width='2.5'/%3E%3Cpath d='M12 18h.1M20 18h.1M12 23q4 3 8 0' stroke='%23331a12' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="comum.css">
+<style>
+  :root { --ceu: #ffe8c9; --tinta: #331a12; --coral: #ff6a3d; --gema: #ffd23f; --folha: #1f7a4d; --branco: #fffaf2; --madeira: #a9652f; color-scheme: light; }
+  body { background: var(--ceu) linear-gradient(#f4d6ac 2px, transparent 2px) 0 0 / 100% 64px; color: var(--tinta); font: 600 15px/1.4 "Trebuchet MS", "Segoe UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 14px 14px 130px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  header h1 { font-size: 1.8rem; font-weight: 900; }
+  header a { color: var(--tinta); min-height: 44px; display: inline-flex; align-items: center; }
+  h2 { font-size: 1.15rem; font-weight: 900; margin: 22px 0 8px; }
+  button { background: var(--branco); border: 0; border-radius: 10px; padding: 0 16px; font-weight: 800; transition: transform .1s; }
+  button:active { transform: scale(.95); }
+  .vence button, .acoes button, form button { background: var(--gema); }
+  .acoes .principal, form .principal { background: var(--coral); }
+  .principal { background: var(--coral); }
+  :focus-visible { outline: 4px solid var(--folha); outline-offset: 3px; }
+  .cartao { background: var(--branco); border-radius: 12px; padding: 14px 16px; margin: 12px 0 18px; }
+  .placar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .placar div { border-radius: 12px; padding: 12px 14px; }
+  .placar b { display: block; font-size: clamp(1.5rem, 6vw, 2.4rem); font-weight: 900; line-height: 1.1; }
+  .placar .salvo { background: var(--folha); color: #fff; }
+  .placar .sobra { background: var(--gema); }
+  .prateleira { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 8px; padding: 6px 8px 0; align-items: end;
+    background: linear-gradient(var(--madeira), var(--madeira)) bottom / 100% 10px no-repeat; padding-bottom: 10px; }
+  .pote { background: none; border: 0; padding: 0; display: grid; justify-items: center; gap: 4px; border-radius: 16px; }
+  .vidro { width: 66px; height: 82px; border: 3px solid var(--tinta); border-radius: 14px 14px 18px 18px; background: #fff; position: relative; margin-top: 8px; }
+  .vidro::before { content: ""; position: absolute; left: 8px; right: 8px; top: -11px; height: 11px; background: var(--coral); border: 3px solid var(--tinta); border-radius: 6px 6px 0 0; }
+  .vidro i { position: absolute; inset: auto 0 0; border-radius: 0 0 14px 14px; background: var(--c); transition: height .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .vidro span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.4rem; font-weight: 900; }
+  .pote small { font-size: .78rem; line-height: 1.2; text-align: center; min-height: 2.4em; overflow-wrap: anywhere; }
+  .selo { font-size: .7rem; background: var(--tinta); color: #fff; border-radius: 99px; padding: 1px 8px; }
+  .selo.ruim { background: #c0240d; }
+  .vence li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 2px dashed #e0c4a0; }
+  .vence li:last-child { border: 0; }
+  .cresce { flex: 1; }
+  .cresce small { display: block; font-weight: 500; }
+  form.entrada { display: flex; gap: 8px; }
+  input:not([type=checkbox], [type=file]), select { border: 3px solid var(--tinta); border-radius: 14px; background: #fff; padding: 0 12px; }
+  form.entrada input { flex: 1; }
+  input[type=checkbox] { width: 30px; height: 30px; accent-color: var(--folha); }
+  .feito .cresce { text-decoration: line-through; opacity: .6; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+  .album button { width: 100%; display: grid; gap: 4px; padding: 8px 8px 12px; background: #fff; }
+  .album li:nth-child(odd) { transform: rotate(-2deg); } .album li:nth-child(even) { transform: rotate(1.5deg); }
+  .album img, .album .sem { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; background: var(--ceu); display: grid; place-items: center; }
+  nav { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(420px, calc(100vw - 20px)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--tinta); padding: 8px; border-radius: 26px; }
+  nav button { background: transparent; color: #fff; }
+  nav button:active { transform: none; }
+  nav [aria-pressed=true] { background: var(--gema); color: var(--tinta); }
+  dialog { border: 4px solid var(--tinta); border-radius: 24px; background: var(--branco); color: var(--tinta); }
+  #aviso { background: var(--folha); color: #fff; border-radius: 99px; bottom: 110px; }
+  @keyframes festa { 40% { transform: scale(1.08) rotate(-2deg); } }
+  .festa { animation: festa .4s; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Prateleira</h1><a href="./">Propostas</a></header>
+
+  <section id="aba-cozinha">
+    <div class="placar">
+      <div class="salvo"><b id="salvo"></b><span id="salvo-texto"></span></div>
+      <div class="sobra"><b id="sobra"></b><span id="sobra-texto"></span></div>
+    </div>
+    <div id="alerta"></div>
+    <div id="prateleiras"></div>
+    <div class="acoes"><button type="button" class="principal" id="novo-casa">Guardar item novo</button></div>
+  </section>
+
+  <section id="aba-sacola" hidden>
+    <h2>Sacola <span id="estimado"></span></h2>
+    <form class="entrada" id="form"><input id="novo" aria-label="Pôr na sacola" placeholder="Ex.: 2 leite" autocomplete="off" maxlength="80"><button class="principal">Pôr</button></form>
+    <div class="cartao"><ul class="vence" id="lista"></ul></div>
+    <div class="acoes">
+      <button type="button" class="principal" id="finalizar">Guardar nas prateleiras</button>
+      <button type="button" id="repor">Puxar o que falta</button>
+      <button type="button" id="email">Enviar por e-mail</button>
+    </div>
+  </section>
+
+  <section id="aba-album" hidden>
+    <h2>Álbum de recibos</h2>
+    <ul class="album" id="recibos"></ul>
+    <div class="acoes"><button type="button" class="principal" id="novo-recibo">Colar um recibo</button></div>
+    <h2>Meta e backup</h2>
+    <div class="cartao">
+      <label>Meta do mês (R$) <input id="meta" type="number" min="0" step="50" style="width:130px"></label>
+      <p style="margin-top:10px">Os dados ficam só neste navegador.</p>
+      <div class="acoes" id="dados"></div>
+    </div>
+  </section>
+</main>
+<nav aria-label="Seções">
+  <button type="button" data-aba="cozinha" aria-pressed="true">Cozinha</button>
+  <button type="button" data-aba="sacola" aria-pressed="false">Sacola <span id="n-lista"></span></button>
+  <button type="button" data-aba="album" aria-pressed="false">Álbum</button>
+</nav>
+<div id="aviso" role="status"></div>
+
+<script type="module">
+import * as n from './nucleo.js';
+const { $, el, botao, reais } = n;
+const loja = n.criarLoja('helian-proposta-prateleira', desenhar);
+const COR = { Despensa: '#ffd23f', Geladeira: '#8fd3f4', Freezer: '#b9c6ff', 'Armário de Limpeza': '#8ee3b0', Banheiro: '#ffb3c6', Outro: '#d9c2a3' };
+const plural = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
+
+function usarUm(i) {
+  const salvo = n.usar(loja.e, i);
+  loja.salvar();
+  if (salvo) {
+    n.avisar(`Salvo do lixo: ${reais(salvo)}.`);
+    $('.salvo').classList.remove('festa'); void $('.salvo').offsetWidth; $('.salvo').classList.add('festa');
+  }
+}
+
+/** Toque no pote: usar, repor ou editar. */
+function abrirPote(i) {
+  const fechar = (fn) => () => { d.close(); fn(); };
+  const d = el('dialog', {}, el('h2', { textContent: `${i.nome}: ${i.qtd} ${i.un}` }),
+    el('div', { className: 'acoes' },
+      botao('Usei 1', fechar(() => usarUm(i)), { className: 'principal', disabled: !i.qtd }),
+      botao('Guardei mais 1', fechar(() => { i.qtd += 1; loja.salvar(); })),
+      botao('Pôr na sacola', fechar(() => { n.adicionarNaLista(loja.e, i.nome); loja.salvar(); n.avisar('Foi para a sacola.'); })),
+      botao('Editar', fechar(() => n.formItem(loja, 'estoque', i))),
+      botao('Fechar', () => d.close())));
+  d.onclose = () => d.remove();
+  document.body.append(d);
+  d.showModal();
+}
+
+function pote(i) {
+  const dias = n.diasParaVencer(i.validade);
+  const vidro = el('div', { className: 'vidro' }, el('i'), el('span', { textContent: String(i.qtd) }));
+  vidro.style.setProperty('--c', COR[i.local]);
+  vidro.firstChild.style.height = `${Math.min(100, (i.qtd / (Math.max(i.min, 1) * 2)) * 100)}%`;
+  const selo = i.qtd <= i.min ? ['acabando', 'ruim'] : dias <= 7 ? [dias < 0 ? 'vencido' : `${dias}d`, 'ruim'] : null;
+  const b = botao('', () => abrirPote(i), { className: 'pote' });
+  b.dataset.foco = i.id;
+  b.append(vidro, el('small', { textContent: i.nome }));
+  if (selo) b.append(el('span', { className: `selo ${selo[1]}`, textContent: selo[0] }));
+  return b;
+}
+
+function desenhar() {
+  const e = loja.e;
+  const s = n.salvos(e);
+  $('#salvo').textContent = reais(s.valor);
+  $('#salvo-texto').textContent = `salvos do lixo, ${plural(s.vezes, 'vez', 'vezes')}`;
+  const sobra = e.orcamento - n.gastoNoMes(e);
+  $('#sobra').textContent = reais(Math.abs(sobra));
+  $('#sobra-texto').textContent = sobra >= 0 ? 'ainda no orçamento do mês' : 'além do orçamento do mês';
+
+  const venc = n.vencendo(e);
+  $('#alerta').replaceChildren(...(venc.length ? [el('h2', { textContent: 'Coma primeiro' }), el('div', { className: 'cartao' }, el('ul', { className: 'vence' },
+    ...venc.map((i) => {
+      const dias = n.diasParaVencer(i.validade);
+      const b = botao('Usei', () => usarUm(i));
+      b.dataset.foco = `v${i.id}`;
+      return el('li', {}, el('span', { className: 'cresce' }, i.nome, el('small', { textContent: dias < 0 ? 'venceu, confira antes' : dias === 0 ? 'vence hoje' : `vence em ${plural(dias, 'dia', 'dias')}` })), b);
+    })))] : []));
+
+  const locais = n.LOCAIS.filter((l) => e.estoque.some((i) => i.local === l));
+  $('#prateleiras').replaceChildren(...locais.flatMap((l) => [el('h2', { textContent: l }),
+    el('div', { className: 'prateleira' }, ...e.estoque.filter((i) => i.local === l).map(pote))]));
+  if (!locais.length) {
+    $('#prateleiras').append(el('div', { className: 'cartao' }, el('p', { textContent: 'Sua cozinha está vazia. Guarde o primeiro item ou veja um exemplo.' }),
+      el('div', { className: 'acoes' }, botao('Carregar exemplo', () => { loja.e = n.exemplo(); loja.salvar(); }))));
+  }
+
+  $('#n-lista').textContent = e.lista.length || '';
+  $('#estimado').textContent = e.lista.length ? `· ${reais(n.totalLista(e))}` : '';
+  $('#lista').replaceChildren(...(e.lista.length ? e.lista.map((c) => {
+    const check = el('input', { type: 'checkbox', checked: c.ok, onchange: () => { c.ok = check.checked; loja.salvar(); } });
+    check.dataset.foco = c.id;
+    check.setAttribute('aria-label', `Peguei ${c.nome}`);
+    const editar = botao('Editar', () => n.formItem(loja, 'lista', c));
+    editar.setAttribute('aria-label', `Editar ${c.nome}`);
+    return el('li', { className: c.ok ? 'feito' : '' }, check,
+      el('span', { className: 'cresce' }, c.nome, el('small', { textContent: `${c.qtd} ${c.un}${c.preco ? ` · ${reais(c.preco * c.qtd)}` : ''}` })), editar);
+  }) : [el('li', { textContent: 'Sacola vazia.' })]));
+  $('#finalizar').disabled = !e.lista.some((c) => c.ok);
+
+  $('#recibos').replaceChildren(...(e.recibos.length ? e.recibos.map((r) => {
+    const b = botao('', () => n.verRecibo(loja, r));
+    b.append(r.foto ? el('img', { src: r.foto, alt: '' }) : el('span', { className: 'sem', textContent: 'sem foto' }),
+      el('span', { textContent: r.mercado }), el('span', { textContent: `${reais(r.total)} · ${n.dataCurta(r.data)}` }));
+    return el('li', {}, b);
+  }) : [el('li', { textContent: 'Nenhum recibo colado.' })]));
+  if (document.activeElement !== $('#meta')) $('#meta').value = e.orcamento;
+}
+
+$('#form').onsubmit = (ev) => { ev.preventDefault(); if (n.adicionarNaLista(loja.e, $('#novo').value)) { $('#novo').value = ''; loja.salvar(); } };
+$('#repor').onclick = () => { const q = n.repor(loja.e); loja.salvar(); n.avisar(q ? `${q} item(ns) na sacola.` : 'Nada faltando.'); };
+$('#finalizar').onclick = () => { const r = n.finalizar(loja.e); loja.salvar(); n.avisar(`${r.itens} item(ns) nas prateleiras.`); };
+$('#email').onclick = () => n.emailLista(loja.e);
+$('#novo-casa').onclick = () => n.formItem(loja, 'estoque');
+$('#novo-recibo').onclick = () => n.formRecibo(loja);
+$('#meta').onchange = (ev) => { loja.e.orcamento = Math.max(0, +ev.target.value || 0); loja.salvar(); };
+$('#dados').append(...n.botoesDados(loja));
+n.abas();
+desenhar();
+</script>
+</body>
+</html>

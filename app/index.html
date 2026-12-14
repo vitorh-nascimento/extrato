@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#0c0a08">
+  <title>Minha despensa · Helian Despensa</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="wrap app">
+    <header class="topo">
+      <a class="marca" href="../">Helian Despensa</a>
+      <div>
+        <button type="button" id="exportar">Exportar</button>
+        <button type="button" id="importar">Importar</button>
+        <input type="file" id="arquivo" accept="application/json" hidden>
+      </div>
+    </header>
+    <h1 id="titulo">Estoque</h1>
+
+    <section id="aba-estoque" aria-label="Estoque">
+      <div class="resumo">
+        <div><b id="n-total">0</b><span>itens</span></div>
+        <div><b id="n-baixo">0</b><span>para repor</span></div>
+        <div><b id="n-vence">0</b><span>vencendo</span></div>
+      </div>
+      <div class="barra">
+        <input type="search" id="busca" placeholder="Buscar item" aria-label="Buscar item">
+        <button type="button" class="primary" id="novo-estoque">Novo item</button>
+      </div>
+      <ul class="itens" id="estoque"></ul>
+    </section>
+
+    <section id="aba-lista" aria-label="Lista de compras" hidden>
+      <div class="barra">
+        <button type="button" id="repor">Repor o que está baixo</button>
+        <button type="button" id="novo-lista">Adicionar item</button>
+        <button type="button" class="primary" id="finalizar">Finalizar compra</button>
+      </div>
+      <p id="total" aria-live="polite"></p>
+      <ul class="itens" id="lista"></ul>
+    </section>
+  </main>
+
+  <nav class="abas" aria-label="Seções">
+    <button type="button" data-aba="estoque" aria-pressed="true">Estoque</button>
+    <button type="button" data-aba="lista" aria-pressed="false">Lista <span id="n-lista"></span></button>
+  </nav>
+
+  <div id="aviso" role="status"></div>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+    <h2 id="dialogo-titulo">Item</h2>
+    <form method="dialog" id="form">
+      <label class="larga">Nome <input name="nome" required maxlength="80" autocomplete="off"></label>
+      <label>Categoria <select name="cat"></select></label>
+      <label>Unidade <select name="un"></select></label>
+      <label>Quantidade <input name="qtd" type="number" min="0" step="any" required></label>
+      <label>Preço unitário (R$) <input name="preco" type="number" min="0" step="0.01"></label>
+      <label class="so-estoque">Mínimo <input name="min" type="number" min="0" step="any"></label>
+      <label class="so-estoque">Local <select name="local"></select></label>
+      <label class="so-estoque larga">Validade (vazio = estimada) <input name="validade" type="date"></label>
+      <button type="button" id="excluir">Excluir</button>
+      <button type="submit" class="primary">Salvar</button>
+      <button type="button" class="larga" id="cancelar">Cancelar</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Cada usuário lê e grava só o próprio estado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/despensa/estado {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['json', 'atualizado'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 950000
+        && request.resource.data.atualizado is number;
+    }
+  }
+}
