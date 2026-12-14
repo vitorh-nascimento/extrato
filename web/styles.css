@@ -34,7 +34,9 @@ input[type=checkbox] { width: 26px; height: 26px; min-height: 26px; flex: none; 
 .topo .dentro { max-width: 1080px; margin: 0 auto; }
 .marca { display: flex; justify-content: space-between; align-items: center; min-height: 60px; }
 .marca a { color: #fff; min-height: 44px; display: inline-flex; align-items: center; }
-.marca a:first-child { font: italic 700 1.6rem var(--serifa); text-decoration: none; }
+.marca .ajuda { display: flex; align-items: center; gap: 14px; }
+.marca button { background: #fff; border-color: #fff; }
+.marca > a { font: italic 700 1.6rem var(--serifa); text-decoration: none; }
 .menu { display: flex; gap: 2px; flex-wrap: wrap; }
 .menu a { color: #dfe3ff; text-decoration: none; font-weight: 600; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
 .menu a[aria-current] { background: #fff; color: var(--azul); }

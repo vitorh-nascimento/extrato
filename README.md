@@ -13,6 +13,7 @@ npm test
 ```
 
 - `web/`: o app, e a única pasta que o `vercel.json` publica.
-- Sem conta, os dados ficam no navegador. Backup em Ajustes.
+- No ar: https://helian-despensa.vercel.app
+- Sem conta, os dados ficam no navegador. Com login Google, sincronizam entre aparelhos. Backup em Ajustes.
 - Guia de uso: [docs/COMO-USAR.md](docs/COMO-USAR.md). Nuvem e deploy: [docs/FIREBASE.md](docs/FIREBASE.md).
 - `propostas/`: os três estudos de visual; o Extrato foi o escolhido.

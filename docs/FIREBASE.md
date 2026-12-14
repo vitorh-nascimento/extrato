@@ -1,45 +1,34 @@
-# Ligar a sincronização e publicar
+# Nuvem e deploy
 
-A sincronização ainda não foi testada com um projeto real. Teste com duas contas antes de usar com dados importantes.
+No ar em https://helian-despensa.vercel.app, com login Google e sincronização pelo projeto Firebase `helian-despensa` (Firestore em `southamerica-east1`, plano gratuito).
 
-## Vercel
+## Publicar mudanças
 
-1. Na pasta do projeto, rode `npx vercel` para uma prévia.
-2. Rode `npx vercel --prod` para publicar. O `vercel.json` já publica só a pasta `web/`.
+```
+npx vercel --prod
+npx firebase-tools deploy --only firestore,auth
+```
 
-## Firebase
+O primeiro publica a pasta `web/`. O segundo só é preciso quando `firestore.rules` ou `firebase.json` mudarem.
 
-1. No console do Firebase, crie um projeto só para este app.
-2. Ative **Authentication** com o provedor Google.
-3. Crie o banco **Firestore**.
-4. Registre um app web e cole a configuração em `web/firebase-config.js`, no formato `export default { apiKey: '...', authDomain: '...', projectId: '...', appId: '...' };`.
-5. Publique as regras:
+## Como sincroniza
 
-   ```
-   npx firebase-tools login
-   npx firebase-tools deploy --only firestore:rules --project SEU-PROJETO
-   ```
+- O `localStorage` é a cópia de trabalho; o estado vai para `users/{uid}/despensa/estado`.
+- Fotos de recibo não sobem (limite de 1 MiB por documento). Para isso falta o Cloud Storage, que exige o plano Blaze.
+- Se dois aparelhos mudarem os dados ao mesmo tempo, vale a gravação mais recente.
 
-6. Em Authentication › Settings, adicione o domínio da Vercel aos domínios autorizados.
+## Testar sem tocar no projeto real
 
-## Login no iPhone
+Precisa de Java. Com o app servido em `127.0.0.1:8014`:
 
-O Safari pode bloquear o login quando o `authDomain` é `firebaseapp.com`. Como no Quem Fica:
+```
+npx firebase-tools emulators:start --project demo-despensa
+```
 
-1. Em `firebase-config.js`, use o domínio da Vercel em `authDomain`.
-2. Em `vercel.json`, acrescente, trocando `SEU-PROJETO`:
+Abra http://127.0.0.1:8014/?emu. O botão Entrar usa uma conta de teste. O CSP do `index.html` bloqueia os emuladores; para o teste, desative o CSP no navegador de automação.
 
-   ```json
-   "rewrites": [
-     { "source": "/__/auth/:path*", "destination": "https://SEU-PROJETO.firebaseapp.com/__/auth/:path*" },
-     { "source": "/__/firebase/:path*", "destination": "https://SEU-PROJETO.firebaseapp.com/__/firebase/:path*" }
-   ]
-   ```
+## Login
 
-3. No Google Cloud Console, adicione `https://SEU-DOMINIO/__/auth/handler` aos redirecionamentos do cliente OAuth.
+O `authDomain` é o domínio da Vercel, e o `vercel.json` repassa `/__/auth` ao Firebase (o Safari do iPhone precisa disso). Se trocar de domínio, atualize `web/firebase-config.js`, `firebase.json` e os domínios autorizados no console do Firebase.
 
-## O que fica de fora
-
-- **Fotos de recibo:** só no aparelho. Para sincronizar, falta o Cloud Storage (plano Blaze).
-- **Conflito:** se dois aparelhos mudarem os dados ao mesmo tempo, vale a gravação mais recente.
-- **E-mail automático:** hoje o app abre o seu programa de e-mail.
+O login não funciona em `localhost`, que não está nos domínios autorizados.

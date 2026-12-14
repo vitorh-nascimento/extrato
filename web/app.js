@@ -481,8 +481,10 @@ const TELAS = { inicio, extrato: extratoTela, compra: compraTela, estoque: estoq
 let temNuvem = false;
 let logado = false;
 let estadoSync = 'Sincronização não configurada. Os dados ficam só neste navegador.';
+$('#entrar').onclick = () => dispatchEvent(new CustomEvent('despensa:entrar'));
 addEventListener('despensa:sync', (ev) => {
   ({ temNuvem, logado, texto: estadoSync } = ev.detail);
+  $('#entrar').hidden = !temNuvem || logado;
   if (rota() === 'ajustes') desenhar();
 });
 
