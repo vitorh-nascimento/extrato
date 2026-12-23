@@ -1,10 +1,10 @@
 // Estado e regras do Extrato. Sem DOM: tudo aqui roda nos testes.
 import {
   CATEGORIAS, UNIDADES, LOCAIS, sanear, statusEstoque, diasParaVencer, estimarValidade,
-  reporLista, finalizarCompra, isoData, novoId,
+  reporLista, finalizarCompra, isoData, novoId, categoriaPorNome,
 } from './logic.js';
 
-export { CATEGORIAS, UNIDADES, LOCAIS, statusEstoque, diasParaVencer, estimarValidade, isoData, novoId };
+export { CATEGORIAS, UNIDADES, LOCAIS, statusEstoque, diasParaVencer, estimarValidade, isoData, novoId, categoriaPorNome };
 
 export const CHAVE = 'despensa.v1';
 const arred = (n) => Math.round(n * 100) / 100;
@@ -18,7 +18,7 @@ const soma = (l, f) => arred(l.reduce((s, x) => s + f(x), 0));
 export const emDias = (n, base = new Date()) => { const d = new Date(base); d.setDate(d.getDate() + n); return isoData(d); };
 
 export const vazio = () => ({
-  v: 1, atualizado: 0, estoque: [], lista: [], compras: [], recibos: [], usos: [],
+  v: 2, atualizado: 0, estoque: [], lista: [], compras: [], recibos: [], usos: [],
   orcamento: 0, limites: {}, autoRepor: true, guiaFechado: false, fez: {},
 });
 
@@ -28,6 +28,11 @@ export const vazio = () => ({
  */
 export function limpar(d) {
   const { estoque, lista } = sanear(d);
+  // Uma vez só (dados anteriores à v2): corrige a categoria pelo nome. Depois vale a escolha manual.
+  const antigo = !(d.v >= 2);
+  const corrigir = (i) => { if (antigo) i.cat = categoriaPorNome(i.nome) ?? i.cat; return i; };
+  estoque.forEach(corrigir);
+  lista.forEach(corrigir);
   return {
     ...vazio(),
     atualizado: num(d.atualizado) ? +d.atualizado : 0,
@@ -39,7 +44,7 @@ export function limpar(d) {
     fez: Object.fromEntries(['compra', 'precos', 'exportar'].filter((k) => d.fez?.[k] === true).map((k) => [k, true])),
     compras: arr(d.compras).map((c) => ({
       id: texto(c?.id) || novoId(), data: data(c?.data), mercado: texto(c?.mercado), total: num(c?.total),
-      itens: arr(c?.itens).map((i) => ({
+      itens: arr(c?.itens).map((i) => corrigir({
         nome: texto(i?.nome), cat: categoria(i?.cat ?? estoque.find((e) => mesmo(e.nome, texto(i?.nome)))?.cat),
         qtd: num(i?.qtd), un: texto(i?.un, 8), preco: num(i?.preco),
       })).filter((i) => i.nome),
@@ -67,7 +72,7 @@ export function adicionarNaLista(e, entrada) {
   const jaTem = e.lista.find((l) => mesmo(l.nome, achou?.nome ?? nome));
   if (jaTem) { jaTem.qtd = arred(jaTem.qtd + quantos); return jaTem; }
   const novo = {
-    id: novoId(), nome: achou?.nome ?? nome, cat: achou?.cat ?? 'Outros', un: achou?.un ?? 'un',
+    id: novoId(), nome: achou?.nome ?? nome, cat: (achou?.cat !== 'Outros' && achou?.cat) || categoriaPorNome(achou?.nome ?? nome) || 'Outros', un: achou?.un ?? 'un',
     preco: achou?.preco ?? 0, qtd: quantos, ok: false,
   };
   e.lista.push(novo);

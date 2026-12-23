@@ -1,7 +1,7 @@
 // Regras puras da despensa (sem DOM), portadas do MarketService do Controle de Vida.
 
 export const CATEGORIAS = [
-  'Mercearia', 'Carnes & Aves', 'Laticínios & Ovos', 'Hortifrúti', 'Padaria', 'Bebidas',
+  'Mercearia', 'Carnes & Aves', 'Laticínios & Ovos', 'Hortifrúti', 'Padaria', 'Bebidas', 'Congelados',
   'Limpeza & Lavanderia', 'Higiene & Cuidados Pessoais', 'Utilidades & Bazar', 'Pet Shop', 'Farmácia', 'Outros',
 ];
 export const UNIDADES = ['un', 'kg', 'g', 'L', 'ml', 'pct', 'rolo', 'caixa', 'frasco', 'lata', 'dz'];
@@ -12,11 +12,36 @@ export const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.n
 
 const LOCAL_POR_CATEGORIA = {
   'Carnes & Aves': 'Freezer',
+  'Congelados': 'Freezer',
   'Laticínios & Ovos': 'Geladeira',
   'Hortifrúti': 'Geladeira',
   'Limpeza & Lavanderia': 'Armário de Limpeza',
   'Higiene & Cuidados Pessoais': 'Banheiro',
 };
+
+// Termos sem acento; o plural com "s" ou "es" é aceito.
+const TERMOS = Object.entries({
+  'Mercearia': 'achocolatado|toddy|nescau|chocolate|leite condensado|creme de leite|leite em po|leite de coco|doce de leite|ovo de pascoa|biscoito|bolacha|arroz|feijao|macarrao|acucar|sal|oleo|azeite|vinagre|cafe|farinha|molho|extrato de tomate|milho|ervilha|atum|sardinha|fermento|gelatina|maionese|ketchup|granola|aveia|cereal|batata palha',
+  'Carnes & Aves': 'carne|frango|peixe|linguica|salsicha|bacon|picanha|alcatra|patinho|acem|costela|file',
+  'Laticínios & Ovos': 'leite|iogurte|queijo|requeijao|manteiga|margarina|mussarela|ricota|coalhada|ovo',
+  'Hortifrúti': 'maracuja|banana|maca|laranja|limao|limoes|mamao|mamoes|abacaxi|uva|morango|manga|melancia|melao|meloes|tomate|cebola|alho|batata|cenoura|alface|couve|rucula|espinafre|salsinha|coentro|pimentao|pimentoes|abobrinha|abobora|pepino|mandioca|abacate',
+  'Padaria': 'pao|paes|pao de queijo|bolo|baguete|rosca',
+  'Bebidas': 'suco|refrigerante|refri|cerveja|vinho|agua|energetico|guarana|coca cola',
+  'Congelados': 'sorvete|picole|pizza|lasanha|nugget|hamburguer|polpa',
+  'Limpeza & Lavanderia': 'detergente|sabao|amaciante|agua sanitaria|desinfetante|esponja|alvejante|limpador|multiuso|saco de lixo',
+  'Higiene & Cuidados Pessoais': 'shampoo|xampu|condicionador|sabonete|creme dental|pasta de dente|escova de dente|fio dental|papel higienico|desodorante|absorvente|fralda',
+  'Utilidades & Bazar': 'papel aluminio|papel filme|guardanapo|pilha|lampada|vela|fosforo',
+  'Pet Shop': 'racao|areia sanitaria|areia higienica',
+  'Farmácia': 'remedio|dipirona|paracetamol|curativo',
+}).flatMap(([cat, termos]) => termos.split('|').map((t) => ({ cat, re: new RegExp(`\\b${t}(?:s|es)?\\b`), tam: t.length })));
+
+/** Categoria pelo nome, ou null. Vale o termo que aparece primeiro; no empate, o mais longo. */
+export function categoriaPorNome(nome) {
+  const n = String(nome).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const achados = TERMOS.map((t) => ({ ...t, pos: n.search(t.re) })).filter((t) => t.pos >= 0);
+  achados.sort((a, b) => a.pos - b.pos || b.tam - a.tam);
+  return achados[0]?.cat ?? null;
+}
 
 export const estadoVazio = () => ({ estoque: [], lista: [] });
 

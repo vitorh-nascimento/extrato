@@ -40,7 +40,7 @@ async function consultar(termo) {
 
 function porNaLista(p) {
   if (loja.e.lista.some((l) => d.mesmo(l.nome, p.nome))) return avisar('Esse produto já está na lista.');
-  loja.e.lista.push({ id: d.novoId(), nome: p.nome, cat: 'Outros', un: 'un', qtd: 1, preco: p.por, ok: false });
+  loja.e.lista.push({ id: d.novoId(), nome: p.nome, cat: d.categoriaPorNome(p.nome) ?? 'Outros', un: 'un', qtd: 1, preco: p.por, ok: false });
   loja.salvar();
   avisar('Adicionado à lista.');
 }
@@ -49,7 +49,7 @@ function porNaDespensa(p) {
   const tem = loja.e.estoque.find((i) => d.mesmo(i.nome, p.nome));
   if (tem) tem.qtd += 1;
   else {
-    const item = { id: d.novoId(), nome: p.nome, cat: 'Outros', un: 'un', qtd: 1, min: 1, preco: p.por, local: 'Despensa', validade: '' };
+    const item = { id: d.novoId(), nome: p.nome, cat: d.categoriaPorNome(p.nome) ?? 'Outros', un: 'un', qtd: 1, min: 1, preco: p.por, local: 'Despensa', validade: '' };
     item.validade = d.estimarValidade(item);
     loja.e.estoque.push(item);
   }

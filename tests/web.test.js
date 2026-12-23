@@ -93,3 +93,23 @@ test('importa backup do app antigo e da proposta Extrato', () => {
   const e = d.exemplo(hoje);
   assert.deepEqual(d.limpar(JSON.parse(JSON.stringify(e))).compras, e.compras);
 });
+
+test('categoria pelo nome', () => {
+  const casos = {
+    'Maracujá': 'Hortifrúti', 'Pote de sorvete de creme': 'Congelados', 'Creme de Leite': 'Mercearia',
+    'Leite Condensado': 'Mercearia', 'Leite em Pó': 'Mercearia', 'Chocolate Meio Amargo': 'Mercearia',
+    'Leite de caixinha': 'Laticínios & Ovos', 'Achocolatado Em Pó Light Toddy Pote 380G': 'Mercearia',
+    'Biscoito Champanhe': 'Mercearia', 'Suco de maracujá': 'Bebidas', 'Pão de queijo': 'Padaria',
+    'Iogurte de chocolate': 'Laticínios & Ovos', 'Água sanitária': 'Limpeza & Lavanderia', 'Ovos': 'Laticínios & Ovos',
+  };
+  for (const [nome, cat] of Object.entries(casos)) assert.equal(d.categoriaPorNome(nome), cat, nome);
+  assert.equal(d.categoriaPorNome('Parafuso'), null);
+});
+
+test('dado antigo tem a categoria corrigida uma vez só', () => {
+  const lista = [{ id: '1', nome: 'Leite Condensado', cat: 'Laticínios & Ovos', un: 'un', qtd: 4, preco: 7.98 }];
+  const novo = d.limpar({ v: 1, estoque: [], lista });
+  assert.equal(novo.lista[0].cat, 'Mercearia');
+  novo.lista[0].cat = 'Outros';
+  assert.equal(d.limpar(JSON.parse(JSON.stringify(novo))).lista[0].cat, 'Outros');
+});
