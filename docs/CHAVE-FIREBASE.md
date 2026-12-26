@@ -39,7 +39,7 @@ Não use `*.vercel.app`: qualquer pessoa pode ter um endereço ali. `localhost` 
 
 ## 3. Testar
 
-Rode `node tools/testar-chave.mjs` de novo. Tudo deve aparecer como `ok`. Depois confira:
+Rode `node tools/testar-chave.mjs` de novo. Tudo deve aparecer como `ok`. O teste cobre o login; o Firestore responde igual com ou sem chave, e quem o protege são as regras. Depois confira:
 
 - [ ] Sair e entrar com Google no computador.
 - [ ] Sair e entrar com Google no Safari do iPhone, que usa outro caminho de login.
