@@ -17,8 +17,7 @@ const APIS = [
   ['Login', `https://identitytoolkit.googleapis.com/v1/projects?key=${config.apiKey}`],
   // Renovação do login, com um token inválido de propósito: nunca abre sessão.
   ['Renovar login', `https://securetoken.googleapis.com/v1/token?key=${config.apiKey}`, 'grant_type=refresh_token&refresh_token=invalido'],
-  // Documento que não existe e que as regras negam: "PERMISSION_DENIED" quer dizer que a chave passou.
-  ['Firestore', `https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/teste-chave/nada?key=${config.apiKey}`],
+  // O Firestore fica de fora: ele responde igual sem chave ou com chave inválida. Quem o protege são as regras.
 ];
 
 // Usa node:https porque o fetch não garante o envio do Referer.
@@ -31,14 +30,13 @@ const pedir = (url, referer, corpo) => new Promise((ok, erro) => {
   req.on('timeout', () => req.destroy(new Error('tempo esgotado'))).on('error', erro).end(corpo);
 });
 
-// O status não basta: 403 também é a resposta das regras do Firestore. Só o motivo diz se a chave foi recusada.
+// O Google recusa a chave com um motivo próprio ou com um ACCESS_DENIED genérico.
 export function classificar({ status, texto }) {
   const motivo = texto.match(/API_KEY_[A-Z_]+/)?.[0];
-  if (motivo === 'API_KEY_HTTP_REFERRER_BLOCKED' || /requests from referer .* are blocked/i.test(texto)) return 'recusado';
+  if (motivo === 'API_KEY_HTTP_REFERRER_BLOCKED' || texto.includes('"ACCESS_DENIED"') || /requests from referer .* are blocked/i.test(texto)) return 'recusado';
   if (motivo) return `erro: ${motivo}`;
   if (status === 200) return 'aceito';
   if (status === 400 && texto.includes('INVALID_REFRESH_TOKEN')) return 'aceito';
-  if (status === 403 && texto.includes('Missing or insufficient permissions')) return 'aceito';
   return `erro: HTTP ${status}`;
 }
 
