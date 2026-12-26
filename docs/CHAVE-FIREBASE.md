@@ -6,10 +6,13 @@ A chave em `web/firebase-config.js` é pública. Limitar reduz abuso; quem prote
 
 **Não mexa na chave antes disto.** Até a versão 11.10.0, o Firebase escondia o endereço do site nas chamadas de login, e a chave limitada poderia recusar o próprio app. O Firebase corrigiu isso na 12.15.0; o app passou para a 13.5.1.
 
-1. Publique o app.
-2. Feche e abra o app em cada aparelho.
-3. Confira se o login e a sincronização seguem funcionando.
-4. Rode o teste. Antes da mudança, ele mostra `FALHA` para os sites desconhecidos:
+1. Libere o endereço do app no login. Sem isto, o Google recusa a entrada:
+   - No [Firebase](https://console.firebase.google.com/project/helian-despensa/authentication/settings), em **Authorized domains** (Domínios autorizados), adicione `helian-extrato.vercel.app`.
+   - No [Google Cloud](https://console.cloud.google.com/apis/credentials?project=helian-despensa), abra o cliente OAuth da Web, que costuma se chamar "Web client (auto created by Google Service)". Em **Authorized redirect URIs** (URIs de redirecionamento autorizados), adicione `https://helian-extrato.vercel.app/__/auth/handler`. Não apague os que já estão lá.
+2. Publique o app.
+3. Feche e abra o app em cada aparelho.
+4. Confira se o login e a sincronização seguem funcionando.
+5. Rode o teste. Antes da mudança, ele mostra `FALHA` para os sites desconhecidos:
 
 ```
 node tools/testar-chave.mjs
@@ -24,8 +27,8 @@ node tools/testar-chave.mjs
 5. Adicione estes quatro endereços:
 
 ```
-helian-despensa.vercel.app
-helian-despensa.vercel.app/*
+helian-extrato.vercel.app
+helian-extrato.vercel.app/*
 helian-despensa.firebaseapp.com
 helian-despensa.firebaseapp.com/*
 ```

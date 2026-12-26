@@ -1,6 +1,6 @@
 # Nuvem e deploy
 
-No ar em https://helian-despensa.vercel.app, com login Google e sincronização pelo projeto Firebase `helian-despensa` (Firestore em `southamerica-east1`, plano gratuito).
+No ar em https://helian-extrato.vercel.app, com login Google e sincronização pelo projeto Firebase `helian-despensa` (Firestore em `southamerica-east1`, plano gratuito).
 
 ## Publicar mudanças
 

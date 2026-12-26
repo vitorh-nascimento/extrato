@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import config from '../web/firebase-config.js';
 
 const ORIGENS = [
-  ['site do app', 'https://helian-despensa.vercel.app/', true],
+  ['site do app', 'https://helian-extrato.vercel.app/', true],
   ['páginas de login', 'https://helian-despensa.firebaseapp.com/', true],
   ['site desconhecido', 'https://site-desconhecido.example/', false],
   ['outro site na Vercel', 'https://site-desconhecido.vercel.app/', false],
@@ -43,15 +43,12 @@ export function classificar({ status, texto }) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  let certo = true;
-  for (const [nome, referer, permitido] of ORIGENS) {
-    for (const [api, url, corpo] of APIS) {
-      const r = await pedir(url, referer, corpo).then(classificar, (e) => `erro: ${e.message}`);
-      const bom = r === (permitido ? 'aceito' : 'recusado');
-      certo &&= bom;
-      console.log(`${bom ? 'ok   ' : 'FALHA'} ${nome.padEnd(21)} ${api.padEnd(14)} ${r}`);
-    }
-  }
+  const linhas = await Promise.all(ORIGENS.flatMap(([nome, referer, permitido]) => APIS.map(async ([api, url, corpo]) => {
+    const r = await pedir(url, referer, corpo).then(classificar, (e) => `erro: ${e.message}`);
+    return { nome, api, r, bom: r === (permitido ? 'aceito' : 'recusado') };
+  })));
+  for (const { nome, api, r, bom } of linhas) console.log(`${bom ? 'ok   ' : 'FALHA'} ${nome.padEnd(21)} ${api.padEnd(14)} ${r}`);
+  const certo = linhas.every((l) => l.bom);
   console.log(certo ? '\nA chave só aceita os sites do app.' : '\nA chave ainda não está limitada como deveria.');
   process.exitCode = certo ? 0 : 1;
 }
