@@ -1,6 +1,6 @@
 # Nuvem e deploy
 
-No ar em https://helian-despensa.vercel.app, com login Google e sincronização pelo projeto Firebase `helian-despensa` (Firestore em `southamerica-east1`, plano gratuito).
+No ar em https://helian-extrato.vercel.app, com login Google e sincronização pelo projeto Firebase `helian-despensa` (Firestore em `southamerica-east1`, plano gratuito).
 
 ## Publicar mudanças
 
@@ -31,6 +31,6 @@ Abra http://127.0.0.1:8014/?emu. O botão Entrar usa uma conta de teste. O CSP d
 
 ## Login
 
-O `authDomain` é o domínio da Vercel, e o `vercel.json` repassa `/__/auth` ao Firebase (o Safari do iPhone precisa disso). Se trocar de domínio, atualize `web/firebase-config.js`, `firebase.json` e os domínios autorizados no console do Firebase.
+O `authDomain` é o domínio da Vercel, e o `vercel.json` repassa `/__/auth` ao Firebase (o Safari do iPhone precisa disso). Se trocar de domínio, atualize `web/firebase-config.js`, `firebase.json`, os domínios autorizados no console do Firebase e os sites aceitos pela chave ([passo a passo](CHAVE-FIREBASE.md)).
 
 O login não funciona em `localhost`, que não está nos domínios autorizados.

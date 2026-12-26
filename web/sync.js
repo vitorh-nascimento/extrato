@@ -4,7 +4,7 @@ import config from './firebase-config.js';
 import { limpar, vazio } from './dados.js';
 import { loja, avisar } from './ui.js';
 
-const SDK = 'https://www.gstatic.com/firebasejs/11.10.0/';
+const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
 const DONO = 'despensa.uid';
 // ?emu em localhost usa os emuladores do Firebase (teste sem tocar no projeto real).
 const EMU = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('emu');
