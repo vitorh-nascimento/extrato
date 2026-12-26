@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { doPost, daBusca, produto, maioresDescontos } from '../api/ofertas.js';
+import handler, { LIMITE, espera, doPost, daBusca, produto, maioresDescontos } from '../api/ofertas.js';
 import { limpar, serve } from '../web/folhetos.js';
 
 test('post do Matãonet vira tabloide com validade e imagens', () => {
@@ -35,4 +35,27 @@ test('resposta real do Savegnago vira cartões com foto', () => {
   const real = JSON.parse(readFileSync(new URL('./dados/savegnago.json', import.meta.url)));
   for (const p of real.products.map(produto)) assert.ok(p.nome && p.por > 0 && p.imagem.startsWith('https://savegnagoio.vtexassets.com/'));
   assert.ok(maioresDescontos([real]).every((p) => p.pct >= 5));
+});
+
+test('acima do limite por IP responde 429 sem consultar os sites', async (t) => {
+  const consulta = t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => ({ products: [] }) }));
+  const chamar = async (ip) => {
+    const r = { cabecalhos: {}, setHeader(k, v) { this.cabecalhos[k] = v; }, status(s) { this.codigo = s; return this; }, json(o) { this.corpo = o; } };
+    await handler({ query: { busca: 'arroz' }, headers: { 'x-real-ip': ip } }, r);
+    return r;
+  };
+  for (let i = 0; i < LIMITE; i++) assert.equal((await chamar('192.0.2.1')).codigo, 200);
+  const negada = await chamar('192.0.2.1');
+  assert.equal(negada.codigo, 429);
+  assert.equal(negada.cabecalhos['Cache-Control'], 'no-store');
+  assert.ok(Number(negada.cabecalhos['Retry-After']) > 0);
+  assert.equal(consulta.mock.callCount(), LIMITE);
+  assert.equal((await chamar('192.0.2.2')).codigo, 200);
+});
+
+test('limite zera depois de um minuto', () => {
+  const t0 = Date.now() + 3_600_000;
+  for (let i = 0; i < LIMITE; i++) assert.equal(espera('a', t0), 0);
+  assert.equal(espera('a', t0 + 15_000), 45);
+  assert.equal(espera('a', t0 + 60_000), 0);
 });

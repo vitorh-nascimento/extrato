@@ -63,7 +63,32 @@ const buscar = (termo) => pegar(`${SAVEGNAGO}/api/io/_v/api/intelligent-search/p
 const DESTAQUES = ['leite integral', 'café', 'arroz 5kg', 'feijão', 'detergente', 'papel higiênico', 'azeite', 'peito de frango'];
 const cache = (res, erros) => res.setHeader('Cache-Control', erros.length ? 'no-store' : 's-maxage=3600');
 
+// Limite por IP. A contagem vive na memória de cada instância da função: segura abuso simples,
+// não ataque distribuído. O que sai do cache da Vercel não chega aqui e não conta.
+const JANELA = 60_000;
+export const LIMITE = 20;
+let inicio = 0;
+const chamadas = new Map();
+
+/** Segundos a esperar, ou 0 se a chamada pode seguir. */
+export function espera(ip, agora = Date.now()) {
+  if (agora - inicio >= JANELA) {
+    inicio = agora;
+    chamadas.clear();
+  }
+  const n = (chamadas.get(ip) ?? 0) + 1;
+  chamadas.set(ip, n);
+  return n > LIMITE ? Math.ceil((inicio + JANELA - agora) / 1000) : 0;
+}
+
 export default async function handler(req, res) {
+  // x-real-ip é escrito pela Vercel; o visitante não consegue forjar.
+  const segundos = espera(req.headers['x-real-ip'] ?? 'local');
+  if (segundos) {
+    res.setHeader('Retry-After', String(segundos));
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(429).json({ erro: 'Muitas buscas seguidas.' });
+  }
   // Radar: busca livre ou os maiores descontos.
   const termo = String(req.query.busca ?? '').slice(0, 80).trim();
   if (termo || req.query.destaques) {

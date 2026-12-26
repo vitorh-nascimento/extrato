@@ -30,8 +30,8 @@ async function consultar(termo) {
     produtos = resposta.produtos;
     if (resposta.erros.length) estado = 'O site do Savegnago não respondeu. Tente de novo.';
     else if (!produtos.length) estado = 'Nada encontrado.';
-  } catch {
-    estado = 'Não consegui buscar agora. Confira a internet e toque em Buscar.';
+  } catch (erro) {
+    estado = erro.message === '429' ? 'Muitas buscas seguidas. Espere um minuto e toque em Buscar.' : 'Não consegui buscar agora. Confira a internet e toque em Buscar.';
   }
   if (vez !== radar.vez) return; // chegou uma busca mais nova
   Object.assign(radar, { produtos, estado });

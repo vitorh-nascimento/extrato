@@ -273,8 +273,8 @@ async function atualizarFolhetos(ev) {
     if (!gravarFolhetos([...vigentes, ...lerFolhetos().filter((f) => !trocar.has(f.id))])) return;
     avisar(erros.length ? `Não consegui consultar: ${erros.join(' e ')}.`
       : `${savegnago.length} preço(s) do Savegnago. ${vigentes.some((f) => f.id === 'auto-mortari') ? 'Tabloide do Mortari atualizado.' : 'Sem tabloide vigente do Mortari.'}`);
-  } catch {
-    avisar('Não consegui atualizar agora. Confira a internet e tente de novo.');
+  } catch (erro) {
+    avisar(erro.message === '429' ? 'Muitas buscas seguidas. Espere um minuto e tente de novo.' : 'Não consegui atualizar agora. Confira a internet e tente de novo.');
   } finally {
     b.disabled = false;
     b.textContent = 'Atualizar ofertas';
