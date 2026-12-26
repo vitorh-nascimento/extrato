@@ -37,7 +37,9 @@ input[type=checkbox] { width: 26px; height: 26px; min-height: 26px; flex: none; 
 .marca a { color: #fff; min-height: 44px; display: inline-flex; align-items: center; }
 .marca .ajuda { display: flex; align-items: center; gap: 14px; }
 .marca button { background: #fff; border-color: #fff; }
-.marca > a { font: italic 700 1.6rem var(--serifa); text-decoration: none; }
+.marca > a { font: italic 700 1.6rem var(--serifa); text-decoration: none; gap: 7px; white-space: nowrap; }
+.marca small { color: #fff; font: 400 .75rem "Helvetica Neue", "Segoe UI", Arial, sans-serif; opacity: .85; padding-top: .55rem; }
+@media (max-width: 480px) { .marca > a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.1; } .marca small { padding-top: 0; } }
 .menu { display: flex; gap: 2px; flex-wrap: wrap; }
 .menu a { color: #dfe3ff; text-decoration: none; font-weight: 600; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
 .menu a[aria-current] { background: #fff; color: var(--azul); }
