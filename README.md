@@ -1,4 +1,4 @@
-# Extrato
+# Falta em Casa
 
 Controle do mercado de casa: meta do mês, lista, estoque, preços e recibos. HTML, CSS e JS puros, sem build e sem dependências.
 
