@@ -11,6 +11,8 @@ npx firebase-tools deploy --only firestore,auth
 
 O primeiro publica a pasta `web/`. O segundo só é preciso quando `firestore.rules` ou `firebase.json` mudarem.
 
+O `firebase.json` não traz o `supportEmail` do login com Google, para não expor um e-mail pessoal. O e-mail de suporte é definido no console do Firebase, em Authentication. Depois de um deploy de `auth`, confira lá se ele continua preenchido e teste o login.
+
 ## Como sincroniza
 
 - O `localStorage` é a cópia de trabalho; o estado vai para `users/{uid}/despensa/estado`.

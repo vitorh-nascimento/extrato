@@ -5,7 +5,6 @@
     "providers": {
       "googleSignIn": {
         "oAuthBrandDisplayName": "Extrato",
-        "supportEmail": "vitor.testeestudos@gmail.com",
         "authorizedRedirectUris": ["https://helian-despensa.vercel.app/__/auth/handler"]
       }
     }
