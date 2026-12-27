@@ -32,6 +32,12 @@ Para só conhecer, toque em **Carregar exemplo**. Para começar de verdade, apag
 - **Baixar CSV** abre no Excel ou no Google Planilhas.
 - **Ajustes › Exportar backup** salva tudo em um arquivo. Faça isso de vez em quando: sem conta, os dados ficam só neste navegador.
 
+## Apagar
+
+- **Ajustes › Apagar tudo**, sem estar na conta: limpa só este aparelho. A cópia da nuvem, se houver, volta quando você entrar.
+- **Ajustes › Apagar tudo**, com a conta conectada: limpa também a nuvem, e os outros aparelhos da conta perdem os dados ao sincronizar.
+- **Ajustes › Excluir conta e dados**: apaga a nuvem, o login e este aparelho. O Google pode pedir seu login de novo. Outros aparelhos mantêm a cópia local.
+
 ## Instalar no celular
 
 - Android: menu do Chrome › **Instalar app**.

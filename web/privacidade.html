@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#122bb5">
+  <meta name="description" content="O que o Falta em Casa guarda, onde fica, com quem é compartilhado e como excluir a conta e os dados.">
+  <title>Política de privacidade · Falta em Casa</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="dentro">
+      <div class="marca"><a href="./">Falta em Casa</a></div>
+    </div>
+  </header>
+  <main id="conteudo" class="doc" tabindex="-1">
+    <h1>Política de privacidade</h1>
+    <p class="nota">Atualizada em 27 de dezembro de 2026.</p>
+    <p>O Falta em Casa é um app gratuito para controlar o mercado de casa. Não tem anúncios nem ferramenta de estatística de visitas, e seus dados não são vendidos. Dá para usar sem conta. Esta página segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+    <h2>Quem cuida dos seus dados</h2>
+    <p>O responsável pelo Falta em Casa. Para qualquer pedido sobre seus dados, escreva para <a href="mailto:vitor.nascimentoprofessional@outlook.com">vitor.nascimentoprofessional@outlook.com</a>.</p>
+
+    <h2>O que fica no seu aparelho</h2>
+    <p>Com ou sem conta, o navegador guarda no aparelho:</p>
+    <ul>
+      <li>estoque, lista, compras, preços, metas, recibos e o registro do que você usou ou jogou fora;</li>
+      <li>fotos de recibos, em tamanho reduzido;</li>
+      <li>folhetos e ofertas que você salvou, até vencerem;</li>
+      <li>uma cópia dos arquivos do app, para abrir sem internet;</li>
+      <li>se você entrar, a sessão do login e o código da conta.</li>
+    </ul>
+    <p>Fotos e folhetos salvos não vão para a nuvem.</p>
+
+    <h2>O que vai para a nuvem se você entrar</h2>
+    <p>O login é opcional e usa a conta Google. Ao entrar:</p>
+    <ul>
+      <li><strong>Conta:</strong> o Firebase Authentication, do Google, guarda e-mail, nome, foto do perfil, um código da conta e as datas de criação e do último acesso. O app usa o código, para separar seus dados, e o e-mail, para mostrar com qual conta você entrou.</li>
+      <li><strong>Seus dados do app:</strong> estoque, lista, compras, preços, metas, recibos sem as fotos e o registro de uso vão para o Cloud Firestore, do Google, na região de São Paulo. As regras do banco só deixam a sua conta ler e gravar esses dados pelo app. Quem administra o projeto tem acesso técnico ao banco.</li>
+    </ul>
+    <p>Se dois aparelhos mudarem os dados, vale a gravação mais recente. Sair da conta não apaga nada: a cópia do aparelho e a da nuvem continuam.</p>
+
+    <h2>O que sai do aparelho mesmo sem conta</h2>
+    <ul>
+      <li><strong>Abrir o app:</strong> os arquivos vêm da Vercel, que hospeda o site, e o componente de login vem de servidores do Google. Como em qualquer site, eles recebem seu endereço IP e dados do navegador.</li>
+      <li><strong>Ofertas:</strong> ao abrir Folhetos, o app pede ofertas em destaque. Em “Atualizar ofertas” vão os nomes dos itens da sua lista (até 15), e em “Buscar”, o texto que você digitou. O pedido passa pelo nosso servidor na Vercel, que consulta o site do Savegnago com esses nomes, sem dizer quem pediu. A resposta pode ficar em cache por 1 hora. O endereço IP é usado, na memória do servidor, só para limitar pedidos seguidos.</li>
+      <li><strong>Imagens de ofertas:</strong> vêm direto dos sites do Savegnago (hospedados na VTEX) e do Matãonet, que recebem seu endereço IP.</li>
+      <li><strong>Texto compartilhado com o app:</strong> quando você usa “Compartilhar” em outro app e escolhe o Falta em Casa, o texto chega no endereço da página e passa pela Vercel. O folheto que você salvar fica só no aparelho.</li>
+    </ul>
+    <p>A Vercel e o Google podem registrar esses acessos por segurança e processar dados fora do Brasil. Os links para mercados e folhetos abrem sites de terceiros, com políticas próprias.</p>
+    <p>E-mail, planilha, backup e “Compartilhar” só saem quando você toca no botão, pelo app que você escolher.</p>
+
+    <h2>O que o app não pede</h2>
+    <p>CPF, endereço, telefone, localização, contatos ou dados de cartão e banco. Os valores que você anota são só os das compras. As fotos de recibos podem mostrar outros dados impressos na nota, e por isso ficam só no aparelho.</p>
+
+    <h2>Por que tratamos esses dados</h2>
+    <p>Para fazer o app funcionar como você pediu: guardar, sincronizar e buscar ofertas (execução de contrato, art. 7º, V, da LGPD). Os registros de acesso servem para manter o serviço seguro (legítimo interesse, art. 7º, IX).</p>
+
+    <h2 id="excluir">Como apagar os dados ou excluir a conta</h2>
+    <p>Se quiser uma cópia, use antes <strong>Ajustes › Exportar backup</strong>.</p>
+    <ul>
+      <li><strong>Apagar tudo, sem estar na conta:</strong> em Ajustes, limpa só o aparelho. Se você já usou uma conta, a cópia da nuvem continua e volta quando você entrar.</li>
+      <li><strong>Apagar tudo, com a conta conectada:</strong> limpa o aparelho e a nuvem. Os outros aparelhos da conta perdem os mesmos dados ao sincronizar, menos os folhetos salvos neles. A conta continua existindo.</li>
+      <li><strong>Excluir conta e dados:</strong> apaga os dados da nuvem, o login e tudo neste aparelho.</li>
+    </ul>
+    <p>Para excluir a conta:</p>
+    <ol>
+      <li>Entre no app com a sua conta e abra <a href="./#/ajustes">Ajustes</a>.</li>
+      <li>Em “Conta e nuvem”, toque em <strong>Excluir conta e dados</strong> e confirme.</li>
+      <li>Se o Google pedir seu login de novo, entre com a mesma conta. No celular, toque no botão mais uma vez quando voltar ao app.</li>
+    </ol>
+    <p>Outros aparelhos em que você usou a conta saem dela, mas mantêm a cópia local. Neles, use “Apagar tudo”.</p>
+    <p>Sem acesso ao app? Escreva para <a href="mailto:vitor.nascimentoprofessional@outlook.com?subject=Excluir%20minha%20conta%20do%20Falta%20em%20Casa">vitor.nascimentoprofessional@outlook.com</a>, a partir do e-mail da conta, com o assunto “Excluir minha conta do Falta em Casa”.</p>
+
+    <h2>Por quanto tempo guardamos</h2>
+    <p>Os dados da nuvem ficam até você apagar ou excluir a conta. Depois da exclusão, o Google informa que retira os dados de login dos sistemas e das cópias de segurança em até 180 dias, e que mantém endereços IP de login por algumas semanas (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">privacidade no Firebase</a>). No aparelho, os dados ficam até você apagar ou limpar os dados do navegador.</p>
+
+    <h2>Seus direitos</h2>
+    <p>Você pode ver e corrigir seus dados no app, levar uma cópia em “Exportar backup” e excluir tudo pelos passos acima. Para outros pedidos, escreva para o e-mail desta página. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h2>Mudanças nesta política</h2>
+    <p>Quando algo mudar, esta página e a data no topo são atualizadas.</p>
+    <p><a class="btn" href="./">Voltar ao app</a></p>
+  </main>
+</body>
+</html>

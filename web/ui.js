@@ -1,5 +1,6 @@
 // Peças de interface: DOM seguro (textContent), avisos, formulários e salvamento.
 import { CHAVE, vazio, limpar } from './dados.js';
+import { CHAVE as FOLHETOS } from './folhetos.js';
 
 export const $ = (s) => document.querySelector(s);
 
@@ -26,12 +27,17 @@ export function avisar(msg) {
 
 // ---------- estado ----------
 
+/** Conta que já sincronizou neste aparelho. */
+export const DONO = 'despensa.uid';
+const ANTIGA = 'helian-despensa';
+const CORROMPIDO = `${CHAVE}.corrompido`;
+
 function ler() {
   // Quem usava o app antigo no mesmo endereço mantém os itens e a lista.
-  const bruto = localStorage.getItem(CHAVE) ?? localStorage.getItem('helian-despensa');
+  const bruto = localStorage.getItem(CHAVE) ?? localStorage.getItem(ANTIGA);
   if (!bruto) return vazio();
   try { return limpar(JSON.parse(bruto)); } catch {
-    localStorage.setItem(`${CHAVE}.corrompido`, bruto);
+    localStorage.setItem(CORROMPIDO, bruto);
     return vazio();
   }
 }
@@ -59,6 +65,18 @@ export const loja = {
     loja.salvar();
     avisar('Sem espaço no navegador: nada foi alterado.');
     return false;
+  },
+  /**
+   * Zera este aparelho. Com `nuvem`, o estado vazio é gravado e segue para a conta. Sem ela, o aparelho
+   * também esquece a conta: senão o vazio, por ser mais novo, apagaria a nuvem no próximo login.
+   */
+  apagar({ nuvem = false } = {}) {
+    for (const k of [FOLHETOS, ANTIGA, CORROMPIDO, CHAVE]) localStorage.removeItem(k);
+    loja.e = vazio();
+    if (nuvem) return loja.salvar();
+    localStorage.removeItem(DONO);
+    loja.desenhar();
+    return true;
   },
 };
 addEventListener('storage', (ev) => { if (ev.key === CHAVE) { loja.e = ler(); loja.desenhar(); } });
