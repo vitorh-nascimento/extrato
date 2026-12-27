@@ -5,7 +5,8 @@ import { pathToFileURL } from 'node:url';
 import config from '../web/firebase-config.js';
 
 const ORIGENS = [
-  ['site do app', 'https://helian-extrato.vercel.app/', true],
+  ['site do app', 'https://falta-em-casa.vercel.app/', true],
+  ['endereço antigo', 'https://helian-extrato.vercel.app/', true],
   ['páginas de login', 'https://helian-despensa.firebaseapp.com/', true],
   ['site desconhecido', 'https://site-desconhecido.example/', false],
   ['outro site na Vercel', 'https://site-desconhecido.vercel.app/', false],

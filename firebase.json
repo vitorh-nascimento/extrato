@@ -5,7 +5,7 @@
     "providers": {
       "googleSignIn": {
         "oAuthBrandDisplayName": "Falta em Casa",
-        "authorizedRedirectUris": ["https://helian-extrato.vercel.app/__/auth/handler"]
+        "authorizedRedirectUris": ["https://falta-em-casa.vercel.app/__/auth/handler", "https://helian-extrato.vercel.app/__/auth/handler"]
       }
     }
   }
