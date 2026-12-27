@@ -18,6 +18,15 @@ O `firebase.json` não traz o `supportEmail` do login com Google, para não expo
 - O `localStorage` é a cópia de trabalho; o estado vai para `users/{uid}/despensa/estado`.
 - Fotos de recibo não sobem (limite de 1 MiB por documento). Para isso falta o Cloud Storage, que exige o plano Blaze.
 - Se dois aparelhos mudarem os dados ao mesmo tempo, vale a gravação mais recente.
+- **Apagar tudo** com login grava um estado vazio, que segue para a nuvem. Sem login, o aparelho também esquece a conta (`despensa.uid`), para o vazio não apagar a nuvem no próximo login.
+
+## Exclusão de conta
+
+**Excluir conta e dados** confirma o login (o Firebase exige menos de 5 minutos), apaga o documento, limpa o aparelho e por último apaga o login. As regras do Firestore não consultam se a conta ainda existe, e um login já aberto vale por até 1 hora. Por isso, quando o documento some, os outros aparelhos saem da conta em vez de gravar de novo.
+
+Pedido por e-mail, sem acesso ao app: no console do Firebase, copie o UID em Authentication, apague `users/{uid}/despensa/estado` no Firestore e depois o usuário.
+
+A política fica em `web/privacidade.html`. Se mudar o que o app guarda ou envia, atualize o texto e a data.
 
 ## Testar sem tocar no projeto real
 

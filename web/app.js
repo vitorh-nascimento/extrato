@@ -1,7 +1,7 @@
 import * as d from './dados.js';
 import * as folhas from './folhetos.js';
 import { secoesDoRadar } from './radar.js';
-import { $, el, botao, link, avisar, loja, formulario, janela, entrada, escolha, reduzirFoto, baixar, email } from './ui.js';
+import { $, el, botao, link, avisar, loja, DONO, formulario, janela, entrada, escolha, reduzirFoto, baixar, email } from './ui.js';
 
 const { reais, dataCurta, nomeMes } = d;
 // Só da sessão: mês exibido, filtros e busca.
@@ -545,6 +545,16 @@ function metasTela() {
 function marcarExportado() { loja.e.fez.exportar = true; loja.salvar(); }
 function exportarCsv() { baixar(`extrato-${d.isoData()}.csv`, d.csv(loja.e), 'text/csv;charset=utf-8'); marcarExportado(); }
 
+function apagarTudo() {
+  // Só há o que apagar na nuvem depois da primeira sincronização da conta neste aparelho.
+  const nuvem = logado && !!localStorage.getItem(DONO);
+  if (!confirm(`Apagar estoque, lista, compras, metas, recibos e folhetos deste aparelho? ${nuvem
+    ? 'Sua conta está conectada: a cópia da nuvem também é apagada, e os outros aparelhos da conta perdem esses dados ao sincronizar.'
+    : 'Se você já usou uma conta, a cópia da nuvem continua lá e volta quando você entrar.'} Não dá para desfazer.`)) return;
+  loja.apagar({ nuvem });
+  avisar(nuvem ? 'Apagado neste aparelho. A nuvem é apagada em seguida, com internet.' : 'Dados apagados deste aparelho.');
+}
+
 function ajustesTela() {
   const e = loja.e;
   const arquivo = entrada({ type: 'file', accept: 'application/json', hidden: true });
@@ -569,14 +579,10 @@ function ajustesTela() {
       botao('Importar backup', () => arquivo.click()), arquivo)),
     secao('Conta e nuvem', el('p', { id: 'sync-status', textContent: estadoSync }),
       acoes(botao('Entrar com Google', () => dispatchEvent(new CustomEvent('despensa:entrar')), { hidden: !temNuvem || logado }),
-        botao('Sair', () => dispatchEvent(new CustomEvent('despensa:sair')), { hidden: !logado }))),
-    secao('Dados de teste', acoes(exemploBotao(), botao('Apagar tudo', () => {
-      if (!confirm('Apagar estoque, lista, compras, metas e recibos deste aparelho?')) return;
-      loja.e = d.vazio();
-      localStorage.removeItem(folhas.CHAVE);
-      loja.salvar();
-      avisar('Dados apagados.');
-    }, { className: 'perigo' }))),
+        botao('Sair', () => dispatchEvent(new CustomEvent('despensa:sair')), { hidden: !logado }),
+        botao('Excluir conta e dados', () => dispatchEvent(new CustomEvent('despensa:excluir')), { hidden: !logado, className: 'perigo' })),
+      el('p', { className: 'nota' }, 'O que o app guarda e como excluir: ', el('a', { href: 'privacidade.html', textContent: 'política de privacidade' }), '.')),
+    secao('Dados de teste', acoes(exemploBotao(), botao('Apagar tudo', apagarTudo, { className: 'perigo' }))),
   ];
 }
 
