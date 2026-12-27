@@ -1,6 +1,6 @@
 # Nuvem e deploy
 
-No ar em https://helian-extrato.vercel.app, com login Google e sincronização pelo projeto Firebase `helian-despensa` (Firestore em `southamerica-east1`, plano gratuito).
+No ar em https://falta-em-casa.vercel.app (o endereço antigo, https://helian-extrato.vercel.app, também abre o app), com login Google e sincronização pelo projeto Firebase `helian-despensa` (Firestore em `southamerica-east1`, plano gratuito).
 
 ## Publicar mudanças
 
