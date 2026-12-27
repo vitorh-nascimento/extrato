@@ -1,4 +1,4 @@
-// Estado e regras do Extrato. Sem DOM: tudo aqui roda nos testes.
+// Estado e regras do Falta em Casa. Sem DOM: tudo aqui roda nos testes.
 import {
   CATEGORIAS, UNIDADES, LOCAIS, sanear, statusEstoque, diasParaVencer, estimarValidade,
   reporLista, finalizarCompra, isoData, novoId, categoriaPorNome,
