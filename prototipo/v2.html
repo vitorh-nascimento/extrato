@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EEnKJt0AGgFCekE3Mhnto129VFxYPZooJBkCU0AFo0g='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Falta em Casa: novo design</title>
+<meta name="claude:search" content="Protótipo navegável do app Falta em Casa, para cuidar do mercado de casa. A pessoa toca em Usei 1, o item volta para a lista, marca o que pegou no mercado, fecha a compra e vê quanto sobra da meta do mês. Tem estoque por lugar da casa, extrato, preços, folhetos, recibos, metas, política de privacidade e termos. O símbolo é uma casa aberta com prateleiras que esvaziam e enchem. Dados de exemplo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#122bb5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23122bb5'/%3E%3Cpath fill='%23f6f3ed' d='M45.200 20.300a4.500 4.500 0 0 1 5.600 0l24.500 19.600a4.500 4.500 0 0 1 1.700 3.500V70a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6V43.400a4.500 4.500 0 0 1 1.700-3.500z'/%3E%3Cpath fill='%23122bb5' d='M34 42h12.500v12.500H34zM34 57h12.500v12.500H34zM49.500 57H62v12.500H49.500z'/%3E%3Cpath fill='%23ffcf3f' d='M49.500 42H62v12.500H49.500z'/%3E%3C/svg%3E">
+<style>
+/* Figtree: Copyright 2022 The Figtree Project Authors, SIL Open Font License 1.1, openfontlicense.org */
+@font-face{font-family:Figtree;src:url(data:font/woff2;base64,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) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#10121e);--ink:light-dark(#0d1026,#f2f3fb);--mute:light-dark(#545972,#b0b5cd);--line:light-dark(#dfe1ec,#2c3047);--soft:light-dark(#eceffb,#212539);--campo:light-dark(#8a8fa8,#737a98);
+--p:light-dark(#122bb5,#4560f0);--pi:#fff;--liga:light-dark(#122bb5,#aebaff);--ruim:light-dark(#a8261a,#ffa99c);--bom:light-dark(#14663a,#86dba6);
+--s:light-dark(#122bb5,#10248f);--si:#fff;--creme:#f6f3ed;--gema:#ffcf3f;--out:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* cada lugar da casa: cor de fundo (--l) e cor do traço e do texto (--li) */
+[data-l=Despensa]{--l:#ae4519;--li:#fff}
+[data-l=Geladeira]{--l:#9fd8e8;--li:#08303f}
+[data-l=Freezer]{--l:#eef3ff;--li:#1a2f6b}
+[data-l=Limpeza]{--l:#0c7455;--li:#fff}
+[data-l=Banheiro]{--l:#f7b6c2;--li:#4d1224}
+[data-l=Outro]{--l:#d8d3c7;--li:#2b2823}
+.painel[data-l]{--s:var(--l);--si:var(--li)}
+
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overscroll-behavior:none}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+button,a,summary{touch-action:manipulation}button{user-select:none;-webkit-user-select:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h2{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+a{color:var(--liga)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--liga);outline-offset:2px}
+#view:focus,#folhaT:focus{outline:none}
+.painel :focus-visible{outline-color:var(--si)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.num,.val{font-variant-numeric:tabular-nums}
+
+/* estrutura */
+.app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+.rol{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.painel{background:var(--s);color:var(--si);padding:calc(6px + env(safe-area-inset-top,0px)) 16px 16px;transition:background-color .25s}
+.topo{display:flex;align-items:center;gap:8px;min-height:52px}
+.topo>:first-child{margin-right:auto}
+.topo .vol{margin:0 0 0 -10px}
+.marca{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1;display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.marca small{color:inherit;font-size:13px;font-weight:500;letter-spacing:0;display:inline-flex;align-items:baseline;gap:4px}
+.marca svg{height:11px;width:25.500px}
+.tb{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.tb.cheio{background:var(--si);color:var(--s)}
+.painel[data-l=Despensa] .tb.cheio,.painel[data-l=Limpeza] .tb.cheio{color:var(--l)}
+.view{padding:0 16px 88px}
+.pe{position:relative;background:var(--bg);border-top:1px solid var(--line);z-index:3}
+.abas{display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+.abas a{min-height:60px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--mute);font-weight:600;font-size:14px;text-decoration:none;position:relative}
+.abas a[aria-current]{color:var(--liga);font-weight:700}
+.abas .n{position:absolute;top:5px;left:calc(50% + 8px);background:var(--gema);color:#0d1026;border-radius:9px;min-width:20px;height:18px;padding:0 5px;font-size:13px;line-height:18px;font-weight:700;text-align:center}
+.abas .n:empty{display:none}
+
+/* peças */
+.b{min-height:48px;padding:8px 16px;border-radius:12px;background:var(--soft);font-weight:700;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);transition:transform .14s var(--out)}
+.b.p{background:var(--p);color:var(--pi)}.b.r{color:var(--ruim)}.b.w{width:100%}
+.b:disabled{opacity:.5;cursor:default}
+.b:active:not(:disabled),.tb:active{transform:scale(.97)}
+.txt{min-height:44px;font-weight:700;color:var(--liga);display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;flex:none}
+.painel .txt{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.fila{display:flex;flex-wrap:wrap;gap:8px}.fila>.b{flex:1 1 auto}
+.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;min-height:44px}
+.h span{color:var(--mute);font-size:15px;white-space:nowrap}
+.l{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 0;border-bottom:1px solid var(--line);width:100%}
+.l .c{flex:1;display:block;min-height:44px;align-content:center;overflow-wrap:anywhere}
+.l b,.l strong{display:block;font-weight:700;line-height:1.25}
+small,.m{color:var(--mute);font-size:15px;font-weight:500;line-height:1.35}
+small{display:block}
+.av{color:var(--ruim);font-weight:700}.ok{color:var(--bom);font-weight:700}
+.val{text-align:right;white-space:nowrap}
+.tile{width:48px;height:48px;border-radius:12px;background:var(--l);color:var(--li);display:grid;place-items:end center;padding-bottom:4px;flex:none}
+.nota{color:var(--mute);font-size:15px;margin-top:12px;text-wrap:pretty}
+.barra{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:5px;background:var(--p)}
+.barra.passou i{background:var(--ruim)}
+.painel .barra{background:rgb(255 255 255/.24)}.painel .barra i{background:var(--creme)}.painel .barra.passou i{background:var(--gema)}
+.larga{display:none}
+.vazio{padding:28px 0 8px;display:grid;gap:14px;justify-items:start}.vazio h2{font-size:22px}.vazio p{color:var(--mute);max-width:44ch}
+
+/* produto: contorno sempre inteiro, cheio até o nível */
+.prod{position:relative;display:block;width:var(--t,34px);height:var(--t,34px);flex:none;color:var(--li)}
+.prod svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.prod .co{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.prod .ch{clip-path:inset(calc(100% - var(--n)*1%) -4px -4px -4px);transition:clip-path .7s var(--out)}
+.prod.falta .co{stroke-dasharray:3.500 3.500}
+.prod.falta::after{content:'';position:absolute;left:50%;bottom:-7px;width:18px;height:9px;margin-left:-9px;border-radius:2px;background:var(--gema);box-shadow:0 0 0 1.500px #0d1026}
+.fantasma{position:fixed;z-index:50;pointer-events:none;margin:0}
+
+/* a casa aberta */
+.saldo{margin:2px 0 12px}
+.saldo p{font-weight:600}
+.saldo .val{display:block;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.035em;text-align:left}
+.casa{max-width:420px;margin:0 auto}
+.telhado{position:relative;height:62px}
+.telhado svg{position:absolute;inset:0;width:100%;height:100%}
+.telhado p{position:absolute;left:0;right:0;bottom:7px;text-align:center;color:#122bb5;font-weight:700;font-size:15px}
+.comodos{display:grid;grid-template-columns:1fr 1.500fr 1fr;grid-template-rows:76px 104px;gap:5px;background:var(--creme);padding:0 6px 6px;border-radius:0 0 14px 14px;grid-template-areas:"f d b" "g d l"}
+.com{position:relative;background:var(--l);color:var(--li);border-radius:8px;padding:3px 5px 7px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate;transition:transform .14s var(--out)}
+.com:active{transform:scale(.98)}
+.com .nm{font-size:13px;font-weight:700;line-height:18px;padding-left:2px}
+.com[data-l=Despensa]{grid-area:d}.com[data-l=Geladeira]{grid-area:g}.com[data-l=Freezer]{grid-area:f}.com[data-l=Limpeza]{grid-area:l}.com[data-l=Banheiro]{grid-area:b}
+.comodos.mais{grid-template-rows:76px 104px 62px;grid-template-areas:"f d b" "g d l" "o o o"}.com[data-l=Outro]{grid-area:o}
+.tabua{display:flex;justify-content:space-evenly;align-items:flex-end;border-bottom:3px solid currentColor;min-height:32px}
+.com[data-l=Despensa] .tabua{min-height:62px;--t:38px}.com[data-l=Despensa]{--t:38px}
+.com[data-l=Geladeira],.com[data-l=Limpeza]{--t:29px}
+.com .mn{font-weight:800;font-size:15px;align-self:center}
+/* o desenho de fundo de cada lugar */
+[data-l=Despensa].fundo{background-image:repeating-linear-gradient(90deg,transparent 0 30px,#0000001f 30px 32px)}
+[data-l=Geladeira].fundo{background-image:radial-gradient(90% 60% at 50% 0,#fffc,transparent)}
+[data-l=Freezer].fundo{background-image:radial-gradient(circle at 50% -5px,#b9cbff 9px,transparent 10px);background-size:19px 100%}
+[data-l=Limpeza].fundo{background-image:radial-gradient(circle,transparent 5px,#ffffff59 5.500px 6.500px,transparent 7px),radial-gradient(circle,transparent 2.500px,#ffffff59 3px 4px,transparent 4.500px);background-size:47px 41px,29px 31px;background-position:4px 2px,20px 14px}
+[data-l=Banheiro].fundo{background-image:linear-gradient(#ffffff85 2px,transparent 2px),linear-gradient(90deg,#ffffff85 2px,transparent 2px);background-size:21px 21px}
+.legal{margin-top:32px;padding-top:8px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.legal nav{display:flex;flex-wrap:wrap;column-gap:20px}
+.faixa{background:var(--soft);border-radius:14px;padding:14px;margin-top:16px;display:grid;gap:12px}
+.login{display:grid;gap:12px;padding-top:18px;max-width:480px}.login .liga{font-size:15px;min-height:56px}.login .nota{margin:0}
+.google{min-height:50px;border-radius:12px;background:light-dark(#fff,#131314);color:light-dark(#1f1f1f,#e3e3e3);border:1px solid light-dark(#747775,#8e918f);font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px}
+.faixa .b:not(.p){background:var(--bg)}
+.doc{max-width:68ch}.doc h2{margin:26px 0 6px}.doc p+p,.doc ul+p,.doc dl+p{margin-top:10px}
+.doc li{padding-left:18px;position:relative;margin-top:8px}.doc li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:3px;background:var(--p)}
+.doc .txt{display:inline;min-height:0;white-space:normal;text-decoration:underline;text-underline-offset:3px}
+.emp div{padding:10px 0;border-bottom:1px solid var(--line)}.emp dt{font-weight:700}
+.recado{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:12px;font-weight:600}
+
+/* estoque: faixa dos lugares e a prateleira de perto */
+.lugares{display:flex;margin:0 -10px;overflow-x:auto;scrollbar-width:none;gap:2px}
+.lugares button{flex:1 0 auto;min-width:44px;min-height:66px;border-radius:12px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:13px;font-weight:600;padding:4px 0}
+.lugares button[aria-pressed=true]{background:var(--si);color:var(--s);font-weight:700}
+.painel[data-l=Despensa] .lugares [aria-pressed=true],.painel[data-l=Limpeza] .lugares [aria-pressed=true],.painel:not([data-l]) .lugares [aria-pressed=true]{background:#fff;color:#0d1026}
+.lugares .ic{width:28px;height:28px;stroke-width:2}
+.cena{position:relative;margin:10px -16px -16px;padding:14px 12px 16px;overflow:hidden;perspective:900px}
+.cena .tabua{--t:54px;min-height:70px;border-bottom-width:5px;padding-bottom:0;justify-content:space-around}
+.cena .tabua button{min-width:54px;border-radius:8px}
+.cena .falta::after{width:26px;height:12px;margin-left:-13px;bottom:-10px}
+.cena .mn{font-size:17px}
+.porta{position:absolute;inset:0;pointer-events:none;background:var(--l);visibility:hidden;border:3px solid var(--li)}
+.abre .porta{animation:.42s cubic-bezier(.5,0,.2,1) both}
+.abre [data-p=Despensa]{right:50%;animation-name:esq;background-image:repeating-linear-gradient(90deg,transparent 0 24px,#0000002e 24px 26px)}
+.abre [data-p=Despensa]+.porta{left:50%;animation-name:dir;background-image:repeating-linear-gradient(90deg,transparent 0 24px,#0000002e 24px 26px)}
+.abre [data-p=Geladeira]{transform-origin:0 50%;animation-name:gira;background-image:linear-gradient(var(--li),var(--li));background-size:6px 46%;background-repeat:no-repeat;background-position:calc(100% - 18px) 50%}
+.abre [data-p=Freezer]{animation-name:desce;background-image:linear-gradient(var(--li),var(--li));background-size:34% 6px;background-repeat:no-repeat;background-position:50% 22%}
+.abre [data-p=Limpeza]{animation-name:sobe;background-image:repeating-linear-gradient(transparent 0 10px,#fff5 10px 12px)}
+.abre [data-p=Banheiro]{animation-name:dir;background-image:linear-gradient(115deg,transparent 40%,#fff9 40% 48%,transparent 48% 53%,#fff9 53% 56%,transparent 56%)}
+.abre [data-p=Outro]{animation-name:sobe}
+@keyframes esq{from{visibility:visible}to{visibility:visible;transform:translateX(-101%)}}
+@keyframes dir{from{visibility:visible}to{visibility:visible;transform:translateX(101%)}}
+@keyframes desce{from{visibility:visible}to{visibility:visible;transform:translateY(101%)}}
+@keyframes sobe{from{visibility:visible}to{visibility:visible;transform:translateY(-101%)}}
+@keyframes gira{from{visibility:visible}to{visibility:visible;transform:rotateY(-92deg)}}
+.busca{display:grid;gap:10px;margin-top:14px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{flex:1;min-height:44px;border-radius:9px;font-weight:600;text-align:center;padding:0 6px}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* lista */
+.estante{--li:#fff;margin:10px 0 2px}
+.estante .tabua{--t:36px;min-height:42px;border-color:var(--creme);border-width:4px;justify-content:space-evenly;color:var(--creme)}
+.novo{display:flex;gap:8px;margin-top:14px}
+.novo input{flex:1}
+.painel .novo input{background:#fff;color:#0d1026;border-color:#fff}
+.painel .novo input::placeholder{color:#545972}
+.painel .novo .b{background:var(--gema);color:#0d1026}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px 2px}
+.chips.solta{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}
+.pesar{grid-column:1/-1;justify-self:start;margin:-6px 0 0 46px}
+.chips .b{flex:none;font-weight:600;min-height:44px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:6px;border-bottom:1px solid var(--line);padding:4px 0}
+.det{grid-column:1/-1;padding:0 0 8px 46px;margin-top:-4px;cursor:pointer}
+.peg{display:flex;align-items:center;gap:12px;min-height:60px;padding:4px 0}
+.peg b{display:block;font-size:18px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.cx{width:34px;height:34px;border-radius:10px;border:2.500px solid var(--campo);flex:none;display:grid;place-items:center;color:var(--pi)}
+.cx .ic{opacity:0;stroke-width:3.500}
+.pego .cx{background:var(--p);border-color:var(--p)}.pego .cx .ic{opacity:1}
+.pego .peg b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.pr{display:flex;align-items:center;gap:3px;color:var(--mute);font-size:15px}
+.pr .preco{width:74px;min-height:48px;text-align:right;font-weight:700;padding:0 8px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mm{width:36px;height:48px;display:grid;place-items:center;color:var(--mute);margin-right:-8px;border-radius:10px}
+.soma{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.soma .val{display:block;text-align:left;font-size:27px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.soma small{font-size:14px}
+.soma .b{min-height:56px;padding:8px 18px;font-size:17px;flex:none}
+
+/* gastos */
+.mes{display:flex;align-items:center;margin:0 -10px}
+.mes b{font-size:17px;font-weight:700;min-width:8.500em;text-align:center}
+.mes button:disabled{opacity:.35}
+.meses{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin-top:6px}
+.meses button{display:grid;align-content:end;justify-items:center;gap:4px;height:178px;font-size:14px;font-weight:600;color:var(--mute);border-radius:8px}
+.meses i{display:block;width:100%;max-width:54px;min-height:3px;border-radius:6px 6px 0 0;background:light-dark(#b9c3f3,#39457f)}
+.meses [aria-pressed=true]{color:var(--ink);font-weight:700}.meses [aria-pressed=true] i{background:var(--p)}
+.cat{padding:11px 0;border-bottom:1px solid var(--line)}
+.cat p{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.dois>div{border-bottom:1px solid var(--line);padding:12px 0}
+.dois dt{color:var(--mute);font-size:15px}.dois dd{font-size:23px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tend{width:64px;height:28px;flex:none;fill:none;stroke:var(--liga);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.foto{width:48px;height:60px;border-radius:8px;object-fit:cover;background:var(--soft);display:grid;place-items:center;color:var(--mute);flex:none}
+.grande{max-width:100%;max-height:52dvh;display:block;margin:8px auto;border-radius:8px}
+.pas{width:36px;height:36px;border-radius:50%;border:2px solid var(--campo);display:grid;place-items:center;font-weight:700;flex:none}
+.feito .pas{background:var(--p);border-color:var(--p);color:var(--pi)}
+
+/* campos e folhas */
+label.f{display:grid;gap:5px;font-weight:600;align-content:end}
+input:not([type=checkbox],[type=file]),select,textarea{width:100%;min-height:48px;border:1.500px solid var(--campo);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px}
+textarea{padding:10px 12px;min-height:130px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+input[type=file]{max-width:100%;font-size:15px;color:var(--mute)}
+input[type=file]::file-selector-button{font:700 16px Figtree,sans-serif;min-height:44px;border:0;border-radius:12px;padding:0 14px;margin-right:10px;background:var(--soft);color:var(--ink)}
+.liga{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-weight:600;border-bottom:1px solid var(--line);cursor:pointer}
+.liga input{width:28px;height:28px;flex:none;accent-color:var(--p)}
+form.g{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:14px}
+form.g>.w,form.g>.fila,form.g>.erro,form.g>.nota{grid-column:1/-1}
+.erro{color:var(--ruim);font-weight:700}.erro:empty{display:none}
+.nota:empty{display:none}
+dialog{border:0;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain;transition:transform .28s cubic-bezier(.32,.72,0,1)}
+dialog::backdrop{background:#0d1026a6}
+@starting-style{dialog[open]{transform:translateY(60%)}}
+.dt{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:64px;z-index:2}
+.dt h2{font-size:22px;font-weight:800;overflow-wrap:anywhere}
+.dt .tb{margin-right:-10px}
+.menu .l{min-height:62px;text-decoration:none;color:inherit}
+.aviso{position:absolute;left:12px;right:12px;bottom:calc(100% + 10px);background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s var(--out),visibility 0s .2s}
+.aviso.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.aviso button{flex:none;min-height:44px;padding:0 12px;border-radius:10px;font-weight:800;color:light-dark(#ffcf3f,#122bb5)}
+.aviso span{padding:8px 0}
+
+@media(max-width:374px){.lugares{gap:0;margin:0 -13px}.lugares button{letter-spacing:-.02em}.saldo .val{font-size:39px}.pr .preco{width:68px}.item{column-gap:3px}.soma .b{padding:8px 14px;font-size:16px}.l{gap:10px}}
+@media(max-height:700px) and (max-width:899px){.saldo .val{font-size:36px}.saldo{margin:0 0 6px}.telhado{height:50px}.comodos{grid-template-rows:68px 96px}.topo{min-height:46px}}
+@media(min-width:900px){
+.rol{display:grid;grid-template-columns:440px minmax(0,1fr);align-items:start}
+.painel{position:sticky;top:0;min-height:100%;padding:16px 28px 28px}
+.view{padding:12px 40px 48px;max-width:800px}
+.pe{display:grid;grid-template-columns:440px minmax(0,1fr);align-items:center}
+.abas{grid-row:1;grid-column:1;border-right:1px solid var(--line)}.soma{grid-column:2;grid-row:1;border:0;padding:4px 40px;max-width:800px}
+.aviso{left:480px;right:auto;min-width:360px;max-width:560px}
+.cena{margin:14px -28px 0;padding:22px 24px 26px}.lugares{margin:0 -14px}.telhado{height:70px}.larga{display:block;margin-top:32px}
+.comodos{grid-template-rows:92px 124px}.com{--t:36px}.com[data-l=Geladeira],.com[data-l=Limpeza]{--t:36px}.com[data-l=Despensa]{--t:46px}.com[data-l=Despensa] .tabua{min-height:78px}
+dialog{margin:auto;border-radius:18px;padding-bottom:20px}
+}
+@media(hover:hover) and (pointer:fine){.b:hover:not(:disabled){filter:brightness(.96)}.b.p:hover:not(:disabled){filter:brightness(1.12)}.tb:hover:not(:disabled){background:rgb(128 128 160/.2)}.tb.cheio:hover{background:var(--si);filter:brightness(.94)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="app">
+<div class="rol" id="rol"><header class="painel" id="painel"></header><main class="view" id="view" tabindex="-1"></main></div>
+<div class="pe"><div class="aviso" id="aviso"><span id="avisoTxt" role="status"></span><button type="button" data-a="desfazer" id="desfazer" hidden>Desfazer</button></div>
+<div id="soma"></div><nav class="abas" id="abas" aria-label="Telas"></nav></div>
+</div>
+<div class="sr" role="status" id="fala"></div>
+<dialog id="folha" aria-labelledby="folhaT"></dialog>
+<script>
+{
+'use strict';
+/* ========== REGRAS DO APP: copiadas de web/logic.js e web/dados.js; só usar() mudou, para aceitar a quantidade ========== */
+const L = (() => {
+// Regras puras da despensa (sem DOM), portadas do MarketService do Controle de Vida.
+
+const CATEGORIAS = [
+  'Mercearia', 'Carnes & Aves', 'Laticínios & Ovos', 'Hortifrúti', 'Padaria', 'Bebidas', 'Congelados',
+  'Limpeza & Lavanderia', 'Higiene & Cuidados Pessoais', 'Utilidades & Bazar', 'Pet Shop', 'Farmácia', 'Outros',
+];
+const UNIDADES = ['un', 'kg', 'g', 'L', 'ml', 'pct', 'rolo', 'caixa', 'frasco', 'lata', 'dz'];
+const LOCAIS = ['Despensa', 'Geladeira', 'Freezer', 'Armário de Limpeza', 'Banheiro', 'Outro'];
+
+// randomUUID só existe em HTTPS/localhost.
+const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`);
+
+const LOCAL_POR_CATEGORIA = {
+  'Carnes & Aves': 'Freezer',
+  'Congelados': 'Freezer',
+  'Laticínios & Ovos': 'Geladeira',
+  'Hortifrúti': 'Geladeira',
+  'Limpeza & Lavanderia': 'Armário de Limpeza',
+  'Higiene & Cuidados Pessoais': 'Banheiro',
+};
+
+// Termos sem acento; o plural com "s" ou "es" é aceito.
+const TERMOS = Object.entries({
+  'Mercearia': 'achocolatado|toddy|nescau|chocolate|leite condensado|creme de leite|leite em po|leite de coco|doce de leite|ovo de pascoa|biscoito|bolacha|arroz|feijao|macarrao|acucar|sal|oleo|azeite|vinagre|cafe|farinha|molho|extrato de tomate|milho|ervilha|atum|sardinha|fermento|gelatina|maionese|ketchup|granola|aveia|cereal|batata palha',
+  'Carnes & Aves': 'carne|frango|peixe|linguica|salsicha|bacon|picanha|alcatra|patinho|acem|costela|file',
+  'Laticínios & Ovos': 'leite|iogurte|queijo|requeijao|manteiga|margarina|mussarela|ricota|coalhada|ovo',
+  'Hortifrúti': 'maracuja|banana|maca|laranja|limao|limoes|mamao|mamoes|abacaxi|uva|morango|manga|melancia|melao|meloes|tomate|cebola|alho|batata|cenoura|alface|couve|rucula|espinafre|salsinha|coentro|pimentao|pimentoes|abobrinha|abobora|pepino|mandioca|abacate',
+  'Padaria': 'pao|paes|pao de queijo|bolo|baguete|rosca',
+  'Bebidas': 'suco|refrigerante|refri|cerveja|vinho|agua|energetico|guarana|coca cola',
+  'Congelados': 'sorvete|picole|pizza|lasanha|nugget|hamburguer|polpa',
+  'Limpeza & Lavanderia': 'detergente|sabao|amaciante|agua sanitaria|desinfetante|esponja|alvejante|limpador|multiuso|saco de lixo',
+  'Higiene & Cuidados Pessoais': 'shampoo|xampu|condicionador|sabonete|creme dental|pasta de dente|escova de dente|fio dental|papel higienico|desodorante|absorvente|fralda',
+  'Utilidades & Bazar': 'papel aluminio|papel filme|guardanapo|pilha|lampada|vela|fosforo',
+  'Pet Shop': 'racao|areia sanitaria|areia higienica',
+  'Farmácia': 'remedio|dipirona|paracetamol|curativo',
+}).flatMap(([cat, termos]) => termos.split('|').map((t) => ({ cat, re: new RegExp(`\\b${t}(?:s|es)?\\b`), tam: t.length })));
+
+/** Categoria pelo nome, ou null. Vale o termo que aparece primeiro; no empate, o mais longo. */
+function categoriaPorNome(nome) {
+  const n = String(nome).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const achados = TERMOS.map((t) => ({ ...t, pos: n.search(t.re) })).filter((t) => t.pos >= 0);
+  achados.sort((a, b) => a.pos - b.pos || b.tam - a.tam);
+  return achados[0]?.cat ?? null;
+}
+
+const estadoVazio = () => ({ estoque: [], lista: [] });
+
+const arredonda = (n) => Math.round(n * 100) / 100;
+const chave = (nome) => nome.trim().toLocaleLowerCase('pt-BR');
+
+const isoData = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+function statusEstoque(item) {
+  if (item.qtd <= 0) return 'ESGOTADO';
+  return item.qtd <= item.min ? 'BAIXO' : 'OK';
+}
+
+/** Dias até vencer (negativo = vencido); null sem validade. */
+function diasParaVencer(validade, hoje = new Date()) {
+  if (!validade) return null;
+  return Math.round((Date.parse(validade) - Date.parse(isoData(hoje))) / 86400000);
+}
+
+function estimarValidade({ nome, cat, local }, hoje = new Date()) {
+  const n = chave(nome);
+  let dias = 180;
+  if (/limpeza|higiene|utilidades/i.test(cat) || /limpeza|banheiro/i.test(local)) dias = 365;
+  else if (local === 'Freezer' || n.includes('congelad')) dias = 90;
+  else if (local === 'Geladeira') {
+    if (/alface|rúcula|couve|espinafre|salsinha|coentro/.test(n)) dias = 5;
+    else if (cat === 'Carnes & Aves') dias = 4;
+    else if (/\bovos?\b/.test(n)) dias = 21;
+    else if (/\bleite\b/.test(n) && !/condensado|creme/.test(n)) dias = 7;
+    else dias = 15;
+  } else if (cat === 'Padaria' || cat === 'Hortifrúti') dias = 7;
+  const d = new Date(hoje);
+  d.setDate(d.getDate() + dias);
+  return isoData(d);
+}
+
+/** Põe na lista o que está baixo/esgotado e ainda não está nela. Retorna quantos entraram. */
+function reporLista(estado, novoId) {
+  const naLista = new Set(estado.lista.map((l) => chave(l.nome)));
+  let n = 0;
+  for (const it of estado.estoque) {
+    if (statusEstoque(it) === 'OK' || naLista.has(chave(it.nome))) continue;
+    estado.lista.push({
+      id: novoId(), nome: it.nome, cat: it.cat, un: it.un, preco: it.preco, ok: false,
+      qtd: Math.max(arredonda((it.min || 1) * 2 - it.qtd), 1),
+    });
+    naLista.add(chave(it.nome));
+    n++;
+  }
+  return n;
+}
+
+/** Move os itens marcados da lista para o estoque. Retorna { itens, total }. */
+function finalizarCompra(estado, novoId, hoje = new Date()) {
+  const comprados = estado.lista.filter((l) => l.ok);
+  let total = 0;
+  for (const c of comprados) {
+    total += c.preco * c.qtd;
+    let it = estado.estoque.find((e) => chave(e.nome) === chave(c.nome) && e.un === c.un);
+    if (!it) {
+      it = { id: novoId(), nome: c.nome, cat: c.cat, un: c.un, local: LOCAL_POR_CATEGORIA[c.cat] ?? 'Despensa', qtd: 0, min: 1, preco: 0, validade: '' };
+      estado.estoque.push(it);
+    }
+    // Se ainda há sobra, mantém a validade mais antiga (a que vence primeiro).
+    if (it.qtd <= 0 || !it.validade) it.validade = estimarValidade(it, hoje);
+    it.qtd = arredonda(it.qtd + c.qtd);
+    if (c.preco > 0) it.preco = c.preco;
+  }
+  estado.lista = estado.lista.filter((l) => !l.ok);
+  return { itens: comprados.length, total: arredonda(total) };
+}
+
+/** Valida backup importado ou dado salvo (entrada não confiável). Lança Error se inválido. */
+function sanear(dado) {
+  if (!dado || !Array.isArray(dado.estoque) || !Array.isArray(dado.lista)) throw new Error('Arquivo de backup inválido.');
+  const texto = (v, max = 80) => String(v ?? '').slice(0, max).trim();
+  const num = (v) => (Number.isFinite(+v) && +v > 0 ? Math.min(+v, 1e6) : 0);
+  const base = (x) => {
+    const nome = texto(x?.nome);
+    if (!nome) throw new Error('Arquivo de backup tem item sem nome.');
+    return {
+      id: texto(x.id) || novoId(), nome,
+      cat: CATEGORIAS.includes(x.cat) ? x.cat : 'Outros',
+      un: UNIDADES.includes(x.un) ? x.un : 'un',
+      qtd: num(x.qtd), preco: num(x.preco),
+    };
+  };
+  return {
+    estoque: dado.estoque.map((x) => ({
+      ...base(x), min: num(x.min),
+      local: LOCAIS.includes(x.local) ? x.local : 'Outro',
+      validade: /^\d{4}-\d{2}-\d{2}$/.test(x.validade) ? x.validade : '',
+    })),
+    lista: dado.lista.map((x) => ({ ...base(x), ok: x.ok === true })),
+  };
+}
+
+return { CATEGORIAS, UNIDADES, LOCAIS, novoId, categoriaPorNome, estadoVazio, isoData, statusEstoque, diasParaVencer, estimarValidade, reporLista, finalizarCompra, sanear };
+})();
+const d = (() => {
+// Estado e regras do Falta em Casa. Sem DOM: tudo aqui roda nos testes.
+const {
+  CATEGORIAS, UNIDADES, LOCAIS, sanear, statusEstoque, diasParaVencer, estimarValidade,
+  reporLista, finalizarCompra, isoData, novoId, categoriaPorNome,
+} = L;
+
+
+const CHAVE = 'falta-em-casa.v2.prototipo';
+const arred = (n) => Math.round(n * 100) / 100;
+const mesmo = (a, b) => a.toLocaleLowerCase('pt-BR') === b.toLocaleLowerCase('pt-BR');
+const num = (v) => (Number.isFinite(+v) && +v > 0 ? Math.min(+v, 1e7) : 0);
+const texto = (v, max = 80) => String(v ?? '').slice(0, max).trim();
+const data = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : isoData());
+const categoria = (v) => (CATEGORIAS.includes(v) ? v : 'Outros');
+const arr = (v) => (Array.isArray(v) ? v : []);
+const soma = (l, f) => arred(l.reduce((s, x) => s + f(x), 0));
+const emDias = (n, base = new Date()) => { const d = new Date(base); d.setDate(d.getDate() + n); return isoData(d); };
+
+const vazio = () => ({
+  v: 2, atualizado: 0, estoque: [], lista: [], compras: [], recibos: [], usos: [],
+  orcamento: 0, limites: {}, autoRepor: true, guiaFechado: false, fez: {},
+});
+
+/**
+ * Aceita o estado salvo, um backup deste app, do app antigo ou das propostas.
+ * Entrada não confiável; só acrescenta campos que faltam.
+ */
+function limpar(d) {
+  const { estoque, lista } = sanear(d);
+  // Uma vez só (dados anteriores à v2): corrige a categoria pelo nome. Depois vale a escolha manual.
+  const antigo = !(d.v >= 2);
+  const corrigir = (i) => { if (antigo) i.cat = categoriaPorNome(i.nome) ?? i.cat; return i; };
+  estoque.forEach(corrigir);
+  lista.forEach(corrigir);
+  return {
+    ...vazio(),
+    atualizado: num(d.atualizado) ? +d.atualizado : 0,
+    estoque, lista,
+    orcamento: num(d.orcamento),
+    limites: Object.fromEntries(Object.entries(d.limites ?? {}).filter(([c, v]) => CATEGORIAS.includes(c) && num(v)).map(([c, v]) => [c, num(v)])),
+    autoRepor: d.autoRepor !== false,
+    guiaFechado: d.guiaFechado === true,
+    fez: Object.fromEntries(['compra', 'precos', 'exportar'].filter((k) => d.fez?.[k] === true).map((k) => [k, true])),
+    compras: arr(d.compras).map((c) => ({
+      id: texto(c?.id) || novoId(), data: data(c?.data), mercado: texto(c?.mercado), total: num(c?.total),
+      itens: arr(c?.itens).map((i) => corrigir({
+        nome: texto(i?.nome), cat: categoria(i?.cat ?? estoque.find((e) => mesmo(e.nome, texto(i?.nome)))?.cat),
+        qtd: num(i?.qtd), un: texto(i?.un, 8), preco: num(i?.preco),
+      })).filter((i) => i.nome),
+    })),
+    recibos: arr(d.recibos).map((r) => ({
+      id: texto(r?.id) || novoId(), data: data(r?.data), mercado: texto(r?.mercado), total: num(r?.total),
+      compra: texto(r?.compra),
+      foto: /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r?.foto) ? r.foto : '',
+    })),
+    usos: arr(d.usos).map((u) => ({
+      nome: texto(u?.nome), data: data(u?.data), qtd: num(u?.qtd), salvo: num(u?.salvo), perdido: num(u?.perdido),
+    })).filter((u) => u.nome).slice(-3000),
+  };
+}
+
+// ---------- lista e estoque ----------
+
+function adicionarNaLista(e, entrada) {
+  const [, qtd, resto] = String(entrada).trim().match(/^(\d+(?:[.,]\d+)?)?\s*(.*)$/);
+  const nome = texto(resto);
+  if (!nome) return null;
+  const n = nome.toLocaleLowerCase('pt-BR');
+  const achou = e.estoque.find((i) => mesmo(i.nome, nome)) ?? e.estoque.find((i) => i.nome.toLocaleLowerCase('pt-BR').startsWith(n));
+  const quantos = qtd ? num(qtd.replace(',', '.')) || 1 : 1;
+  const jaTem = e.lista.find((l) => mesmo(l.nome, achou?.nome ?? nome));
+  if (jaTem) { jaTem.qtd = arred(jaTem.qtd + quantos); return jaTem; }
+  const novo = {
+    id: novoId(), nome: achou?.nome ?? nome, cat: (achou?.cat !== 'Outros' && achou?.cat) || categoriaPorNome(achou?.nome ?? nome) || 'Outros', un: achou?.un ?? 'un',
+    preco: achou?.preco ?? 0, qtd: quantos, ok: false,
+  };
+  e.lista.push(novo);
+  return novo;
+}
+
+const repor = (e) => reporLista(e, novoId);
+
+/** Fecha a compra dos itens marcados. totalPago cobre desconto ou taxa; vazio usa a soma dos itens. */
+function finalizar(e, { mercado = '', totalPago = 0, dia } = {}, hoje = new Date()) {
+  const itens = e.lista.filter((l) => l.ok).map(({ nome, cat, qtd, un, preco }) => ({ nome, cat, qtd, un, preco }));
+  if (!itens.length) return null;
+  const r = finalizarCompra(e, novoId, hoje);
+  const compra = { id: novoId(), data: dia ? data(dia) : isoData(hoje), mercado: texto(mercado), total: num(totalPago) || r.total, itens };
+  e.compras.push(compra);
+  return compra;
+}
+
+/** Repõe na lista os itens de uma compra antiga. */
+function repetirCompra(e, compra) {
+  let n = 0;
+  for (const i of compra.itens) {
+    if (e.lista.some((l) => mesmo(l.nome, i.nome))) continue;
+    e.lista.push({ id: novoId(), ...i, preco: ultimoPreco(e, i.nome) || i.preco, ok: false });
+    n++;
+  }
+  return n;
+}
+
+/** Consome qtd, 1 se não disser (ou o que restar). perdeu = foi para o lixo. */
+function usar(e, item, { perdeu = false, qtd = 1 } = {}, hoje = new Date()) {
+  const q = Math.min(qtd, item.qtd);
+  if (!q) return { salvo: 0, perdido: 0, repos: false };
+  const dias = diasParaVencer(item.validade, hoje);
+  const valor = arred(item.preco * q);
+  const salvo = !perdeu && dias !== null && dias >= 0 && dias <= 7 ? valor : 0;
+  const perdido = perdeu ? valor : 0;
+  item.qtd = arred(item.qtd - q);
+  e.usos.push({ nome: item.nome, data: isoData(hoje), qtd: perdeu ? 0 : q, salvo, perdido });
+  let repos = false;
+  if (e.autoRepor && statusEstoque(item) !== 'OK' && !e.lista.some((l) => mesmo(l.nome, item.nome))) {
+    e.lista.push({
+      id: novoId(), nome: item.nome, cat: item.cat, un: item.un, preco: item.preco, ok: false,
+      qtd: Math.max(arred((item.min || 1) * 2 - item.qtd), 1),
+    });
+    repos = true;
+  }
+  return { salvo, perdido, repos };
+}
+
+/** Dias até acabar pelo consumo dos últimos 30 dias; null sem histórico. */
+function acabaEm(e, item, hoje = new Date()) {
+  const desde = emDias(-30, hoje);
+  const gasto = soma(e.usos.filter((u) => u.data >= desde && mesmo(u.nome, item.nome)), (u) => u.qtd);
+  return gasto ? Math.floor(item.qtd / (gasto / 30)) : null;
+}
+
+const vencendo = (e, dias = 7, hoje = new Date()) => e.estoque
+  .filter((i) => i.qtd > 0 && i.validade && diasParaVencer(i.validade, hoje) <= dias)
+  .sort((a, b) => a.validade.localeCompare(b.validade));
+const paraRepor = (e) => e.estoque.filter((i) => statusEstoque(i) !== 'OK');
+
+// ---------- dinheiro ----------
+
+const mesDe = (d = new Date()) => isoData(d).slice(0, 7);
+function somarMes(ym, n) {
+  const [a, m] = ym.split('-').map(Number);
+  return mesDe(new Date(a, m - 1 + n, 1));
+}
+const comprasDoMes = (e, ym = mesDe()) => e.compras.filter((c) => c.data.startsWith(ym))
+  .sort((a, b) => a.data.localeCompare(b.data));
+const gastoNoMes = (e, ym = mesDe()) => soma(comprasDoMes(e, ym), (c) => c.total);
+const totalLista = (e, soMarcados = false) => soma(e.lista.filter((c) => !soMarcados || c.ok), (c) => c.preco * c.qtd);
+
+/** Extrato do mês: mais recente primeiro, com o saldo da meta depois de cada compra. */
+function extrato(e, ym = mesDe()) {
+  let saldo = e.orcamento;
+  return comprasDoMes(e, ym).map((c) => {
+    saldo = arred(saldo - c.total);
+    return { compra: c, saldo };
+  }).reverse();
+}
+
+const meses = (e, ate = mesDe(), n = 6) => Array.from({ length: n }, (_, i) => {
+  const ym = somarMes(ate, i - n + 1);
+  return { ym, total: gastoNoMes(e, ym) };
+});
+
+/** Gasto por categoria no mês. A diferença entre o pago e os itens vira "Sem detalhe". */
+function porCategoria(e, ym = mesDe()) {
+  const t = new Map();
+  for (const c of comprasDoMes(e, ym)) {
+    let detalhado = 0;
+    for (const i of c.itens) {
+      const v = i.preco * i.qtd;
+      detalhado += v;
+      t.set(i.cat, (t.get(i.cat) ?? 0) + v);
+    }
+    // Desconto reparte para baixo; taxa ou compra sem itens fica sem detalhe.
+    if (c.total - detalhado > 0.009) t.set('Sem detalhe', (t.get('Sem detalhe') ?? 0) + c.total - detalhado);
+  }
+  return [...t].map(([cat, total]) => ({ cat, total: arred(total), limite: e.limites[cat] ?? 0 }))
+    .filter((x) => x.total > 0).sort((a, b) => b.total - a.total);
+}
+
+/** Mês atual: no ritmo dos dias já passados, em quanto fecha; e quanto fica com a lista comprada. */
+function previsao(e, hoje = new Date()) {
+  const gasto = gastoNoMes(e, mesDe(hoje));
+  const dia = hoje.getDate();
+  const diasNoMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();
+  return { gasto, ritmo: arred((gasto / dia) * diasNoMes), comLista: arred(gasto + totalLista(e)) };
+}
+
+// ---------- preços ----------
+
+const historicoPreco = (e, nome) => [...e.compras]
+  .sort((a, b) => a.data.localeCompare(b.data))
+  .flatMap((c) => c.itens.filter((i) => i.preco && mesmo(i.nome, nome)).map((i) => ({ data: c.data, preco: i.preco, mercado: c.mercado })));
+const ultimoPreco = (e, nome) => historicoPreco(e, nome).at(-1)?.preco ?? 0;
+
+function resumoPreco(e, nome) {
+  const h = historicoPreco(e, nome);
+  if (!h.length) return null;
+  const valores = h.map((p) => p.preco);
+  const menor = h.reduce((m, p) => (p.preco <= m.preco ? p : m));
+  const [antes, agora] = valores.length > 1 ? valores.slice(-2) : [valores[0], valores[0]];
+  return {
+    nome, h, agora, antes, menor,
+    maior: Math.max(...valores),
+    media: arred(valores.reduce((s, v) => s + v, 0) / valores.length),
+    pct: Math.round((agora / antes - 1) * 100),
+  };
+}
+
+function nomesComPreco(e) {
+  const nomes = new Map();
+  for (const c of e.compras) for (const i of c.itens) if (i.preco) nomes.set(i.nome.toLocaleLowerCase('pt-BR'), i.nome);
+  return [...nomes.values()].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+}
+
+/** Quanto a lista atual custaria em cada mercado, pelo último preço pago lá. */
+function cestaPorMercado(e) {
+  const mercados = [...new Set(e.compras.map((c) => c.mercado).filter(Boolean))];
+  return mercados.map((mercado) => {
+    let total = 0;
+    let com = 0;
+    for (const l of e.lista) {
+      const p = historicoPreco(e, l.nome).filter((x) => x.mercado === mercado).at(-1);
+      if (p) { total += p.preco * l.qtd; com++; }
+    }
+    return { mercado, total: arred(total), com, de: e.lista.length };
+  }).filter((m) => m.com).sort((a, b) => b.com - a.com || a.total - b.total);
+}
+
+const desperdicio = (e) => ({
+  salvo: soma(e.usos, (u) => u.salvo),
+  vezes: e.usos.filter((u) => u.salvo).length,
+  perdido: soma(e.usos, (u) => u.perdido),
+});
+
+// ---------- guia e saídas ----------
+
+function passos(e) {
+  return [
+    ['meta', 'Defina a meta do mês', 'Quanto você quer gastar no mercado. Todo o extrato é medido contra esse valor.', 'metas', 'Definir meta', e.orcamento > 0],
+    ['estoque', 'Cadastre o que tem em casa', 'Comece pelo que compra toda semana, com quantidade e mínimo.', 'estoque', 'Abrir estoque', e.estoque.length > 0],
+    ['lista', 'Monte a lista de compras', 'Escreva “2 leite” ou toque em “Repor o que falta”.', 'compra', 'Abrir compra', e.lista.length > 0 || e.compras.length > 0],
+    ['mercado', 'No mercado, marque e anote o preço', 'Marque cada item pego e corrija o preço que viu na prateleira.', 'compra', 'Ir às compras', e.lista.some((l) => l.ok) || e.fez.compra === true],
+    ['fechar', 'Feche a compra e guarde o recibo', 'Informe o mercado e o total pago. A foto do recibo é opcional.', 'compra', 'Fechar compra', e.fez.compra === true],
+    ['precos', 'Compare os preços', 'Veja o que subiu e onde cada item saiu mais barato.', 'precos', 'Ver preços', e.fez.precos === true],
+    ['backup', 'Envie ou salve um relatório', 'E-mail, planilha CSV ou backup completo.', 'ajustes', 'Ver opções', e.fez.exportar === true],
+  ].map(([id, titulo, detalhe, rota, acao, feito]) => ({ id, titulo, detalhe, rota, acao, feito }));
+}
+
+/** CSV com ; e vírgula decimal (Excel em português). Neutraliza fórmulas. */
+function csv(e) {
+  const celula = (v) => {
+    let s = typeof v === 'number' ? v.toFixed(2).replace('.', ',') : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return `"${s.replaceAll('"', '""')}"`;
+  };
+  const linhas = [['Data', 'Mercado', 'Item', 'Categoria', 'Qtd', 'Unidade', 'Preço unitário', 'Subtotal', 'Total da compra']];
+  for (const c of [...e.compras].sort((a, b) => a.data.localeCompare(b.data))) {
+    if (!c.itens.length) linhas.push([c.data, c.mercado, '', '', '', '', '', '', c.total]);
+    for (const i of c.itens) linhas.push([c.data, c.mercado, i.nome, i.cat, i.qtd, i.un, i.preco, arred(i.preco * i.qtd), c.total]);
+  }
+  return `\uFEFF${linhas.map((l) => l.map(celula).join(';')).join('\r\n')}`;
+}
+
+const reais = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const dataCurta = (iso) => iso.split('-').reverse().slice(0, 2).join('/');
+const nomeMes = (ym, opcoes = { month: 'long', year: 'numeric' }) => new Date(`${ym}-15T12:00`).toLocaleDateString('pt-BR', opcoes).replace('.', '');
+
+function textoRelatorio(e, ym = mesDe()) {
+  const gasto = gastoNoMes(e, ym);
+  return [
+    `Extrato do mercado: ${nomeMes(ym)}`,
+    `Gasto ${reais(gasto)}${e.orcamento ? ` de ${reais(e.orcamento)}` : ''}`,
+    '', 'Compras:', ...comprasDoMes(e, ym).map((c) => `- ${dataCurta(c.data)} ${c.mercado || 'Mercado'}: ${reais(c.total)}`),
+    '', 'Por categoria:', ...porCategoria(e, ym).map((c) => `- ${c.cat}: ${reais(c.total)}`),
+  ];
+}
+const textoLista = (e) => (e.lista.length
+  ? ['Lista de compras', '', ...e.lista.map((c) => `- ${c.qtd} ${c.un} ${c.nome}`), '', `Estimado: ${reais(totalLista(e))}`]
+  : ['A lista está vazia.']);
+
+// ---------- exemplo ----------
+
+function exemplo(hoje = new Date()) {
+  const e = vazio();
+  e.orcamento = 900;
+  e.limites = { Mercearia: 320, 'Laticínios & Ovos': 180 };
+  const it = (nome, cat, local, un, qtd, min, preco, vence) =>
+    e.estoque.push({ id: novoId(), nome, cat, local, un, qtd, min, preco, validade: emDias(vence, hoje) });
+  it('Arroz 5 kg', 'Mercearia', 'Despensa', 'pct', 1, 1, 28.9, 160);
+  it('Feijão carioca', 'Mercearia', 'Despensa', 'kg', 0, 2, 8.49, 120);
+  it('Café 500 g', 'Mercearia', 'Despensa', 'pct', 1, 2, 24.9, 200);
+  it('Macarrão', 'Mercearia', 'Despensa', 'pct', 3, 2, 4.6, 300);
+  it('Leite integral', 'Laticínios & Ovos', 'Geladeira', 'L', 5, 4, 5.79, 4);
+  it('Iogurte natural', 'Laticínios & Ovos', 'Geladeira', 'un', 4, 2, 3.2, 2);
+  it('Ovos', 'Laticínios & Ovos', 'Geladeira', 'dz', 1, 1, 12.9, 12);
+  it('Banana', 'Hortifrúti', 'Geladeira', 'kg', 1.5, 1, 6.99, 3);
+  it('Frango (peito)', 'Carnes & Aves', 'Freezer', 'kg', 2, 1, 21.9, 60);
+  it('Detergente', 'Limpeza & Lavanderia', 'Armário de Limpeza', 'un', 2, 2, 2.79, 300);
+  it('Papel higiênico', 'Higiene & Cuidados Pessoais', 'Banheiro', 'rolo', 10, 4, 1.6, 700);
+  const fator = { 'Mercado do Bairro': 1.04, 'Atacado Central': 0.94 };
+  [[-160, 0], [-146, 1], [-128, 0], [-113, 1], [-97, 0], [-82, 1], [-66, 0], [-51, 1], [-36, 0], [-21, 1], [-11, 0], [-3, 1]].forEach(([dias, m], k) => {
+    const mercado = Object.keys(fator)[m];
+    const itens = e.estoque.filter((_, j) => (j + k) % 3 !== 0).map((i, j) => ({
+      nome: i.nome, cat: i.cat, un: i.un, qtd: Math.max(i.min, 1) + ((j + k) % 2),
+      preco: arred(i.preco * fator[mercado] * (0.9 + k * 0.008 + ((j + k) % 4) * 0.012)),
+    }));
+    e.compras.push({ id: novoId(), data: emDias(dias, hoje), mercado, total: soma(itens, (i) => i.preco * i.qtd), itens });
+  });
+  for (const [nome, qtd] of [['Leite integral', 18], ['Iogurte natural', 9], ['Café 500 g', 2], ['Frango (peito)', 3], ['Papel higiênico', 12]]) {
+    e.usos.push({ nome, qtd, data: emDias(-5, hoje), salvo: 0, perdido: 0 });
+  }
+  e.usos.push({ nome: 'Iogurte natural', qtd: 1, data: emDias(-2, hoje), salvo: 3.2, perdido: 0 });
+  e.usos.push({ nome: 'Banana', qtd: 0, data: emDias(-9, hoje), salvo: 0, perdido: 6.99 });
+  const ultima = e.compras.at(-1);
+  e.recibos.push({ id: novoId(), data: ultima.data, mercado: ultima.mercado, total: ultima.total, compra: ultima.id, foto: '' });
+  repor(e);
+  return e;
+}
+
+return { CATEGORIAS, UNIDADES, LOCAIS, statusEstoque, diasParaVencer, estimarValidade, isoData, novoId, categoriaPorNome, CHAVE, mesmo, num, emDias, vazio, limpar, adicionarNaLista, repor, finalizar, repetirCompra, usar, acabaEm, vencendo, paraRepor, mesDe, somarMes, comprasDoMes, gastoNoMes, totalLista, extrato, meses, porCategoria, previsao, historicoPreco, ultimoPreco, resumoPreco, nomesComPreco, cestaPorMercado, desperdicio, passos, csv, reais, dataCurta, nomeMes, textoRelatorio, textoLista, exemplo };
+})();
+/* leitura de ofertas: de web/folhetos.js */
+const { lerOfertas, serve } = (() => {
+const texto = (v, max = 80) => String(v ?? '').slice(0, max).trim();
+const preco = (v) => (Number.isFinite(+v) && +v > 0 && +v < 1e5 ? Math.round(+v * 100) / 100 : 0);
+
+// "22,90" ou "22.90", sem pegar medida ("1,50 L", "2.25kg").
+const PRECO = /(?:r\$\s*)?(?<![\d.,])(\d{1,3}(?:\.\d{3})*,\d{2}|\d{1,4}\.\d{2})(?![\d.,])(?!\s*(?:kg|g|ml|l|litros?)\b)/gi;
+
+/** Uma oferta por linha com preço, no formato que se copia do WhatsApp. */
+function lerOfertas(bruto) {
+  const ofertas = [];
+  let anterior = '';
+  for (const linha of String(bruto ?? '').slice(0, 20000).split(/\r?\n/)) {
+    const limpa = linha.replace(/[\p{Extended_Pictographic}️*_~]/gu, ' ').replace(/\s+/g, ' ').trim();
+    const achados = [...limpa.matchAll(PRECO)];
+    const sobra = (achados.length ? limpa.slice(0, achados[0].index) : limpa)
+      .replace(/(?:[\s.:\-–—=|>]|\b(?:por|apenas|só|de)\b|r\$)+$/giu, '')
+      .replace(/^[\s.:\-–—•>]+/, '');
+    if (!achados.length) { anterior = /\p{L}{3}/u.test(sobra) ? sobra : ''; continue; }
+    // Preço sozinho na linha: o nome veio na linha de cima.
+    const nome = texto(/\p{L}{2}/u.test(sobra) ? sobra : anterior);
+    // "de 9,99 por 7,99": vale o último.
+    const valor = preco(achados.at(-1)[1].replace(/\.(?=\d{3})/g, '').replace(',', '.'));
+    if (nome && valor) ofertas.push({ nome, preco: valor });
+    anterior = '';
+  }
+  return ofertas.slice(0, 200);
+}
+
+// "5kg" e "5 kg" são a mesma coisa.
+const palavras = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/(\d)(?=[a-z])/g, '$1 ')
+  .split(/[^a-z0-9]+/).filter(Boolean).map((p) => (p.length > 3 ? p.replace(/s$/, '') : p));
+
+/** A oferta serve para o item quando tem todas as palavras do nome dele. */
+function serve(oferta, item) {
+  const da = new Set(palavras(oferta));
+  const doItem = palavras(item);
+  return doItem.length > 0 && doItem.every((p) => da.has(p));
+}
+
+
+return { lerOfertas, serve };
+})();
+/* ========== TELAS DA V2 ========== */
+const { reais, dataCurta, nomeMes, statusEstoque, diasParaVencer, mesmo } = d;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+/* todo texto que veio de fora passa por esc() antes de entrar na tela */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const arr2 = (n) => Math.round(n * 100) / 100;
+const fq = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 3 });
+/* quantidade: "1,374" e "1.374" são o mesmo peso */
+const numQ = (v) => { const s = String(v ?? '').replace(/[^\d.,]/g, ''); return Math.round(d.num(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s) * 1000) / 1000; };
+/* itens de peso: "Usei" pergunta quanto */
+const PASSOS = { kg: [.25, .5, 1], g: [100, 250, 500], ml: [100, 250, 500], L: [.25, .5, 1] };
+const dePeso = (i) => ['kg', 'g', 'ml'].includes(i.un);
+const qn = (n, un) => (n < 1 && un === 'kg' ? `${fq(n * 1000)} g` : n < 1 && un === 'L' ? `${fq(n * 1000)} ml` : `${fq(n)} ${n > 1 && UN[un] || un}`);
+const UN = { rolo: 'rolos', caixa: 'caixas', frasco: 'frascos', lata: 'latas' };
+const qt = (i) => `${fq(i.qtd)} ${i.qtd > 1 && UN[i.un] || i.un}`;
+const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* "1.234,56", "12,5" e "12.5" viram número */
+function numBR(v) {
+  let s = String(v ?? '').replace(/[R$\s]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  return arr2(d.num(s));
+}
+const campoR = (n) => (n ? n.toFixed(2).replace('.', ',') : '');
+const lista = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} e ${a.at(-1)}`);
+const venceTxt = (n) => (n < -1 ? `Venceu há ${-n} dias` : n === -1 ? 'Venceu ontem' : n === 0 ? 'Vence hoje' : n === 1 ? 'Vence amanhã' : `Vence em ${n} dias`);
+const acabaTxt = (n) => (n <= 0 ? 'acaba hoje' : n === 1 ? 'acaba amanhã' : `acaba em ${n} dias`);
+
+/* ---------- desenhos ---------- */
+const I = {
+  casa: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M4 15h16M12 11v9"/>', lista: '<path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/>',
+  estoque: '<path d="M4 3v18M20 3v18M4 11h16M4 19h16M8 11V6h4v5M14 19v-4h3v4"/>', gastos: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', volta: '<path d="M15 5l-7 7 7 7"/>', vai: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', pts: '<path d="M12 6h.01M12 12h.01M12 18h.01" stroke-width="3.500"/>', mais: '<path d="M12 5v14M5 12h14"/>', foto: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
+  Tudo: '<path d="M4 11l8-7 8 7v9H4z"/>', Despensa: '<path d="M4 4h16v16H4zM4 12h16M8 12V8h3v4M14 20v-4h3v4"/>', Geladeira: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 9h12M9 5.500v1.500M9 12v3"/>',
+  Freezer: '<path d="M12 3v18M4.500 7.500l15 9M19.500 7.500l-15 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/>', Limpeza: '<path d="M10 8h5v3l3 4v6H8v-6l2-4zM10 8V4h7l2 2M10 4H7"/>',
+  Banheiro: '<path d="M4 9a4 5 0 0 1 8 0v0a4 5 0 0 1-8 0M8 4h8a4 5 0 0 1 4 5v11h-8V9"/>', Outro: '<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>',
+};
+const ic = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+/* produtos: [cor, contorno, detalhe] */
+const T = '#0d1026';
+const P = {
+  saco: ['#f8ecd2', 'M10 5h20l2 5-1 26q0 3-3 3H12q-3 0-3-3L8 10z', '<path d="M9 9.500h22" stroke="#c23b2a" stroke-width="3"/><rect x="13" y="17" width="14" height="12" rx="2" fill="#c23b2a"/>'],
+  cafe: ['#7d4526', 'M10 5h20l2 5-1 26q0 3-3 3H12q-3 0-3-3L8 10z', '<path d="M9 9.500h22" stroke="#f6e3bd" stroke-width="3"/><ellipse cx="20" cy="24" rx="7" ry="8" fill="#f6e3bd"/><path d="M20 17c-4 5 4 9 0 14" stroke="#7d4526" stroke-width="2" fill="none"/>'],
+  massa: ['#f4c95d', 'M8 9l4-5h16l4 5v27q0 3-3 3H11q-3 0-3-3z', '<path d="M14 13v23M20 13v23M26 13v23" stroke="#b9791b" stroke-width="2.500"/><path d="M8 19h24v9H8z" fill="#fff"/>'],
+  leite: ['#fff', 'M10 14l5-9h10l5 9v22q0 3-3 3H13q-3 0-3-3z', '<path d="M10 14h20" stroke="#2f62d9" stroke-width="2"/><path d="M10 27q5-5 10 0t10 0v9q0 3-3 3H13q-3 0-3-3z" fill="#2f62d9"/>'],
+  pote: ['#fff', 'M7 11h26v5h-1.500l-2 20q-.3 3-3 3h-13q-2.700 0-3-3l-2-20H7z', '<path d="M7 11h26v5H7z" fill="#d94f7c"/><circle cx="20" cy="27" r="5" fill="#d94f7c"/>'],
+  ovos: ['#f3d9bd', 'M4 27q0-1 2-1 0-10 5-10t5.500 7Q17 16 20 16t3.500 7Q24 16 29 16t5 10q2 0 2 1l-3 10q-.5 2-2.500 2h-21Q7.500 39 7 37z', '<path d="M4 27h32l-3 10q-.5 2-2.500 2h-21Q7.500 39 7 37z" fill="#8f9bb8"/>'],
+  banana: ['#ffd84a', 'M9 5l5 0c-1 13 8 22 21 22l1 5c-5 6-16 7-23 1S6 17 9 5z', '<path d="M12 9c0 13 8 22 22 21" stroke="#a9781a" stroke-width="2" fill="none"/>'],
+  fruta: ['#e4572e', 'M20 13c3-3 13-3 13 9 0 10-6 17-10 17-2 0-2-1-3-1s-1 1-3 1c-4 0-10-7-10-17 0-12 10-12 13-9z', '<path d="M20 13q0-6 6-8" stroke="#2d6b36" stroke-width="3" fill="none"/>'],
+  carne: ['#fff', 'M4 19h32v14q0 6-6 6H10q-6 0-6-6z', '<path d="M9 23h22v8q0 4-4 4H13q-4 0-4-4z" fill="#ef9a86"/><path d="M14 29h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
+  frasco: ['#ffe27a', 'M16 3h8v6h-2v4q8 2 8 9v14q0 3-3 3H13q-3 0-3-3V22q0-7 8-9V9h-2z', '<path d="M16 3h8v6h-8z" fill="#d43f3f"/><path d="M10 23h20v9H10z" fill="#fff"/>'],
+  garrafa: ['#a9d9b5', 'M17 3h6v8q6 4 6 11v14q0 3-3 3H14q-3 0-3-3V22q0-7 6-11z', '<path d="M11 22h18v9H11z" fill="#fff"/>'],
+  rolo: ['#fff', 'M7 14q0-6 13-6t13 6v19q0 6-13 6T7 33z', '<ellipse cx="20" cy="14" rx="13" ry="6" fill="#fff" stroke="#8a94b0" stroke-width="1.500"/><ellipse cx="20" cy="14" rx="4.500" ry="2" fill="#8a94b0"/><path d="M11 25v9M29 25v9" stroke="#c9cfdf" stroke-width="2" stroke-dasharray="2 2"/>'],
+  lata: ['#cfd6e6', 'M9 8q0-4 11-4t11 4v27q0 4-11 4T9 35z', '<path d="M9 15h22v14H9z" fill="#c23b2a"/>'],
+  pao: ['#d99a4e', 'M5 23C5 9 35 9 35 23q0 4-3 5v8q0 3-3 3H11q-3 0-3-3v-8q-3-1-3-5z', '<path d="M13 19l4 5M20 17l4 5" stroke="#8a5420" stroke-width="2.500"/>'],
+  caixa: ['#e3c9a0', 'M7 10h26v26q0 3-3 3H10q-3 0-3-3z', '<path d="M7 17h26" stroke="#9b7740" stroke-width="2"/><rect x="15" y="22" width="10" height="9" fill="#fff"/>'],
+};
+const FORMAS = [['cafe', /cafe|achocolat/], ['massa', /macarr|massa|bolacha|biscoit/], ['pote', /iogurt|requeij|manteig|margar|queijo|coalhad|sorvete/], ['leite', /\bleite\b(?!.*(cond|coco|po\b))|suco/], ['ovos', /\bovos?\b/], ['banana', /banana/],
+  ['rolo', /papel|guardanap|fralda/], ['frasco', /deterg|shampoo|xampu|condicion|desinfet|amaciant|sabonet|limpador|multiuso|sanitaria|molho|ketchup|maionese/], ['garrafa', /oleo|azeite|vinagre|refri|cervej|vinho|agua|guarana/],
+  ['lata', /atum|sardinha|milho|ervilha|extrato|condensad|creme de leite/], ['pao', /\bpao|\bpaes|bolo|baguet/], ['saco', /arroz|feijao|acucar|\bsal\b|farinh|aveia|granola|racao|sabao/]];
+const PORCAT = { 'Mercearia': 'saco', 'Carnes & Aves': 'carne', 'Laticínios & Ovos': 'pote', 'Hortifrúti': 'fruta', 'Padaria': 'pao', 'Bebidas': 'garrafa', 'Limpeza & Lavanderia': 'frasco', 'Higiene & Cuidados Pessoais': 'frasco' };
+const forma = (i) => FORMAS.find(([, re]) => re.test(i.nome.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')))?.[0] ?? PORCAT[i.cat] ?? 'caixa';
+/* cheio quando chega ao dobro do mínimo, a mesma conta do "Repor o que falta" */
+const nivel = (i) => (i.qtd <= 0 ? 0 : Math.max(16, Math.min(100, Math.round((i.qtd / ((i.min || 1) * 2)) * 100))));
+function prod(i, n = nivel(i), chave = i.id) {
+  const [cor, o, x] = P[forma(i)];
+  return `<span class="prod${n ? '' : ' falta'}" data-id="${esc(chave)}" data-n="${n}" style="--n:${n}" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="co" d="${o}"/></svg><svg class="ch" viewBox="0 0 40 40"><path d="${o}" fill="${cor}"/>${x}<path d="${o}" fill="none" stroke="${T}" stroke-width="2" stroke-linejoin="round"/></svg></span>`;
+}
+
+/* ---------- estado ---------- */
+const CHAVE = d.CHAVE;
+let disco = true, gravou = false; // gravou: este navegador já deixou guardar alguma vez
+function folhetosExemplo() {
+  return [
+    { id: 'f1', mercado: 'Mercado do Bairro', validade: d.emDias(3), ofertas: [['Arroz branco 5 kg', 24.9], ['Café torrado 500 g', 19.9], ['Leite integral 1 L', 5.29], ['Banana prata, o kg', 4.99], ['Sabão em pó 1,6 kg', 17.9]] },
+    { id: 'f2', mercado: 'Atacado Central', validade: d.emDias(6), ofertas: [['Feijão carioca 1 kg', 6.79], ['Detergente neutro 500 ml', 1.99], ['Arroz branco 5 kg', 25.9], ['Queijo mussarela 400 g', 18.9], ['Papel higiênico 12 rolos', 16.9]] },
+  ].map((f) => ({ ...f, ofertas: f.ofertas.map(([nome, preco]) => ({ nome, preco })) }));
+}
+const limparFolhetos = (l) => (Array.isArray(l) ? l : []).filter((f) => f && /^\d{4}-\d{2}-\d{2}$/.test(f.validade) && f.validade >= d.isoData())
+  .map((f) => ({ id: String(f.id ?? '').slice(0, 60), mercado: String(f.mercado ?? '').slice(0, 80), validade: f.validade, ofertas: (Array.isArray(f.ofertas) ? f.ofertas : []).map((o) => ({ nome: String(o?.nome ?? '').slice(0, 120), preco: d.num(o?.preco) })).filter((o) => o.nome && o.preco) }));
+const S = { e: null, f: [], tema: 'auto', demo: false, visto: false, entrou: false, conta: false, aceite: null };
+function ler() {
+  try {
+    const b = JSON.parse(localStorage.getItem(CHAVE));
+    if (b) { S.e = d.limpar(b.e); S.f = limparFolhetos(b.f); S.demo = b.demo === true; S.visto = b.visto === true; S.entrou = b.entrou === true; S.conta = b.conta === true; S.aceite = limparAceite(b.aceite); S.tema = ['light', 'dark'].includes(b.tema) ? b.tema : 'auto'; }
+  } catch { S.e = null; }
+  if (!S.e) usarExemplo();
+}
+function usarExemplo() { S.e = d.exemplo(); S.f = folhetosExemplo(); S.demo = true; }
+function gravar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(S)); disco = gravou = true; return true; } catch { disco = false; return false; }
+}
+const T0 = { mes: d.mesDe(), busca: '', filtro: 'todos', lugar: '', rapidos: null, fim: null, abriu: '' };
+const tela = { ...T0 };
+const achar = (id) => S.e.estoque.find((i) => i.id === id);
+const naLista = (nome) => S.e.lista.find((l) => mesmo(l.nome, nome));
+const curto = (l) => (l === 'Armário de Limpeza' ? 'Limpeza' : l);
+const niveis = () => new Map(S.e.estoque.map((i) => [i.id, nivel(i)]));
+const mercados = () => [...new Set([...S.e.compras].reverse().map((c) => c.mercado).filter(Boolean))];
+const ofertasDe = (nome) => S.f.flatMap((f) => f.ofertas.map((o) => ({ ...o, mercado: f.mercado, validade: f.validade }))).filter((o) => serve(o.nome, nome)).sort((a, b) => a.preco - b.preco);
+
+/* ---------- avisos, desfazer e movimento ---------- */
+let relogio, volta = null;
+function avisar(txt, podeVoltar = false) {
+  $('#avisoTxt').textContent = txt;
+  $('#desfazer').hidden = !podeVoltar;
+  $('#aviso').classList.add('on');
+  clearTimeout(relogio);
+  relogio = setTimeout(calar, podeVoltar ? 9000 : 4500);
+}
+function calar() { $('#aviso').classList.remove('on'); volta = null; }
+/* Toda mudança passa por aqui: guarda como estava, muda, grava e só depois anima. */
+function mudar(fn, msg, { desfazer = true } = {}) {
+  const antes = JSON.stringify({ e: S.e, f: S.f }), niv = niveis();
+  calar();
+  const r = fn(S.e);
+  S.e.atualizado = Date.now();
+  const coube = gravar();
+  render({ niv });
+  const txt = typeof msg === 'function' ? msg(r) : msg;
+  if (txt) { avisar(txt, desfazer); if (desfazer) volta = antes; }
+  if (!coube && gravou) avisar('Sem espaço neste navegador: a última mudança não ficou guardada.', desfazer);
+  return { r, coube };
+}
+function voar(de, ate, sumir) {
+  if (calmo() || !de) return;
+  const alvo = ate && $(ate), a = de.caixa, g = de.el;
+  g.className = 'prod fantasma'; g.classList.toggle('falta', false);
+  Object.assign(g.style, { left: `${a.left}px`, top: `${a.top}px`, '--t': `${a.width}px` });
+  g.style.setProperty('--t', `${a.width}px`); g.style.setProperty('--n', 100);
+  document.body.append(g);
+  const b = alvo?.getBoundingClientRect(), x = b ? b.left + b.width / 2 - a.left - a.width / 2 : 0, y = b ? b.top + b.height / 2 - a.top - a.height / 2 : -34;
+  g.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x * .45}px,${Math.min(y * .45, 0) - 40}px) scale(1.1)`, opacity: 1, offset: b ? .45 : .6 }, { transform: `translate(${x}px,${y}px) scale(${b ? .5 : .9})`, opacity: b ? .7 : 0 }], { duration: b ? 480 : 340, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' });
+  setTimeout(() => { g.remove(); if (alvo) $(ate)?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], 220); }, b ? 470 : 340);
+}
+const foto = (el) => { const p = el?.querySelector?.('.prod') ?? el; if (!p) return null; const c = p.getBoundingClientRect(); return c.width ? { caixa: c, el: p.cloneNode(true) } : null; };
+const mostrados = {};
+/* valor que conta do antigo para o novo */
+const val = (k, v, extra = '') => `<span class="val" data-num="${k}" data-v="${v}" ${extra}>${reais(v)}</span>`;
+function contar(anima) {
+  for (const el of $$('[data-num]')) {
+    const k = el.dataset.num, v = +el.dataset.v, de = mostrados[k];
+    mostrados[k] = v;
+    if (!anima || de === undefined || de === v || calmo()) continue;
+    const t0 = performance.now();
+    const passo = (t) => { const p = Math.min(1, (t - t0) / 420); if (+el.dataset.v !== v) return; el.textContent = reais(p < 1 ? de + (v - de) * (1 - (1 - p) ** 3) : v); if (p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+    setTimeout(() => { if (+el.dataset.v === v) el.textContent = reais(v); }, 600);
+  }
+}
+
+/* ---------- peças de tela ---------- */
+const b = (txt, a, cls = '', at = '') => `<button type="button" class="b ${cls}" data-a="${a}" ${at}>${txt}</button>`;
+const elo = (txt, h, cls = 'txt') => `<a class="${cls}" href="#${h}">${txt}</a>`;
+const tit = (t, dir = '') => `<div class="h"><h2>${t}</h2>${dir}</div>`;
+const barra = (v, teto, rot) => `<div class="barra${teto && v > teto ? ' passou' : ''}" role="img" aria-label="${esc(rot)}"><i style="width:${teto ? Math.min(100, (v / teto) * 100) : 0}%"></i></div>`;
+const vazio = (t, p, acoes = '') => `<div class="vazio"><h2>${t}</h2><p>${p}</p><div class="fila">${acoes}</div></div>`;
+const MENU = `<button type="button" class="tb" data-a="menu" data-foco="menu">${ic('menu')}Menu</button>`;
+const VHN = '<svg role="img" aria-label="VHN" viewBox="0 0 231.8 100" fill="currentColor"><path fill-rule="evenodd" d="M102.4 70.3L107.4 60.4L114 52.3L117.5 49.4L121.3 47.4L124.8 46.6L127.5 47.1L129.1 49.1L128.9 53.1L118 85.3L117.2 91.1L118 95.2L119.9 97.8L122.6 99.3L126.3 100L130.8 99.8L134.7 99L139 97.3L142.7 94.8L145.8 91.7L148.5 86.9L148.7 85L148.1 83.7L145.8 83.5L141.5 86.7L139.2 87.5L137.5 86.7L136.8 84.2L137.9 79.5L146.9 53.7L148.5 47.9L148.7 40.7L147.7 38L145.9 35.8L142.2 34L136.2 33.6L130.5 34.6L124.3 36.9L118.7 40.3L113.1 45L109.3 49.3L105.2 55.3L114.8 22.2L117.3 16.5L120.3 12.3L124.9 9.3L127.6 8.6L130.4 8.7L133.7 10.2L144.9 18.3L148.4 19.2L152.2 18.9L156.2 16.6L158.6 12.5L158.8 9.8L158.3 7.7L155.6 4.1L150.5 1.4L144.1 0.2L135 0.1L126.6 1.2L120.3 3L113.6 6.1L107.7 10.3L102.8 15.5L98.1 22.9L94.4 31.6L78.6 87L77.5 94.4L78 96.9L79.3 98.6L82.9 99.9L89.7 99.6L94.7 98.2L98.1 95.8L99.4 92.5L98.3 86.7L98.5 83.2zM37.8 52.3L19.5 69.7L16.1 74.2L13.5 79.2L12.1 86.1L12.8 91.9L15.2 95.8L19.7 98.7L24.2 99.8L29.6 100L35.5 99.3L41.1 97.9L46.5 95.8L51.6 93.1L56.3 89.7L61.3 85L65.7 79.7L69 74.7L73.8 63.5L75.5 56.4L76.2 50L76.2 44.3L75.2 39.7L73.9 37.2L72.1 35.4L69.9 34.1L67.3 33.6L64.3 33.6L61.8 34.4L59.4 36L57.6 38.2L56.3 41.5L56.1 44.8L56.9 47.5L60.3 52.9L61.6 56.4L61.8 62.3L60.8 68.5L57.6 76.2L52.8 83.5L47.7 88.2L42.5 90.3L39.1 90L36.5 87.9L35.4 84.5L35.3 79.2L37.8 67.8L47 41.9L47.7 36.9L46.7 34.1L45.5 33.6L43.5 33.7L39.5 36L36.6 36.5L21.1 33.6L16.1 33.8L11.7 34.9L7 37.7L3.3 41.7L0.8 47.3L0 53.1L0.6 58L2.1 61.2L4.8 63.6L8.2 64.4L10.2 64L11.9 63L13.1 61.6L13.6 59.8L12.9 56.5L8.5 53.2L7.4 51.4L7.7 48.8L9.8 46.8L12.5 46.4L17.3 47.1L30.5 51.2zM163.6 50.1L165.5 49.9L169.2 47L171.3 46.2L173.1 46.5L174.2 48.4L173.1 54.1L160.6 89.4L160.1 92.9L160.3 95.8L161.2 97.9L162.6 99.1L166.2 100L173.2 99.5L177.5 98.1L180.8 95.8L182.1 92.3L180.8 86.4L181.1 82.6L185 71.1L188.1 64L192.1 57.6L196.8 52.3L201.9 48.4L206.6 46.7L209.1 46.7L211.1 47.6L212 49.2L212.1 51.6L210.9 56.3L200.7 86L200.1 91.6L201.2 96L203.4 98.4L206.4 99.6L211.2 100L216 99.4L220.4 98L224.4 95.7L227.7 92.8L230.2 89.3L231.6 85.5L231.3 84.3L230.5 83.5L228.6 83.5L224.3 86.7L222.3 87.5L220.5 86.8L219.7 84.6L220.5 80.1L229.7 53.7L231.4 47.2L231.8 42.9L231.3 39.8L229.8 36.8L227.6 35L223.8 33.8L218.7 33.6L213.4 34.5L207.7 36.6L202.5 39.6L198 43.2L193.6 47.7L189.1 53.6L192.9 43.2L193 39.6L192.1 37.1L190 35L186.8 33.8L182.9 33.5L178 34.1L171.5 36.6L166.2 40.8L164 43.6L162.5 46.7L162.4 48.9z"/></svg>';
+const topo = (t, dir = '', volta = false) => `<div class="topo">${volta ? `<button type="button" class="tb vol" data-a="voltar" aria-label="Voltar">${ic('volta')}</button><h1 style="margin-right:auto">${t}</h1>` : `<h1>${t}</h1>`}${dir}${MENU}</div>`;
+const tile = (i, k) => `<span class="tile" data-l="${curto(i.local)}">${prod(i, undefined, k)}</span>`;
+
+function comodo(l) {
+  const LUG = { Despensa: [3, 2], Geladeira: [2, 2], Freezer: [2, 1], Limpeza: [2, 2], Banheiro: [2, 1], Outro: [8, 1] }, c = curto(l), [n, r] = LUG[c];
+  const itens = S.e.estoque.filter((i) => i.local === l);
+  let mostra = itens, resto = 0;
+  if (itens.length > n * r) {
+    const peso = { ESGOTADO: 0, BAIXO: 1, OK: 2 }, esc2 = new Set([...itens].sort((x, y) => peso[statusEstoque(x)] - peso[statusEstoque(y)]).slice(0, n * r - 1));
+    mostra = itens.filter((i) => esc2.has(i)); resto = itens.length - mostra.length;
+  }
+  const pecas = [...mostra.map((i) => prod(i)), ...(resto ? [`<span class="mn">+${resto}</span>`] : [])];
+  const tabuas = Array.from({ length: r }, (_, k) => `<span class="tabua">${pecas.slice(k * n, k * n + n).join('')}</span>`).reverse().join('');
+  return `<button type="button" class="com fundo" data-l="${c}" data-a="lugar" data-v="${esc(l)}" data-foco="com${c}" aria-label="${esc(l)}: ${resumoLugar(itens)}"><span class="nm">${c}</span>${tabuas}</button>`;
+}
+function resumoLugar(itens) {
+  if (!itens.length) return 'nada cadastrado';
+  const falta = itens.filter((i) => i.qtd <= 0).length, baixo = itens.filter((i) => statusEstoque(i) === 'BAIXO').length;
+  return [pl(itens.length, 'item', 'itens'), falta && `${falta} em falta`, baixo && `${baixo} acabando`].filter(Boolean).join(', ');
+}
+function casa() {
+  const e = S.e, falta = e.estoque.filter((i) => i.qtd <= 0).length, baixo = e.estoque.filter((i) => statusEstoque(i) === 'BAIXO').length;
+  const lugares = d.LOCAIS.filter((l) => l !== 'Outro' || e.estoque.some((i) => i.local === l));
+  return `<div class="casa"><div class="telhado"><svg viewBox="0 0 420 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62Q2 54 10 51L198 4Q210 1 222 4L410 51Q418 54 420 62Z" fill="#f6f3ed"/></svg>
+  <p>${!e.estoque.length ? 'Prateleiras vazias' : falta || baixo ? [falta && `${falta} em falta`, baixo && `${baixo} acabando`].filter(Boolean).join(', ') : 'Nada faltando'}</p></div><div class="comodos${lugares.length > 5 ? ' mais' : ''}">${lugares.map(comodo).join('')}</div></div>`;
+}
+const linhaUso = (i, onde) => {
+  const st = statusEstoque(i), dias = diasParaVencer(i.validade), acaba = d.acabaEm(S.e, i), l = naLista(i.nome);
+  const avs = [st === 'ESGOTADO' ? 'Em falta' : st === 'BAIXO' ? 'Acabando' : '', i.qtd > 0 && dias !== null && dias <= 7 ? venceTxt(dias) : ''].filter(Boolean);
+  const botao = i.qtd > 0 && dePeso(i) ? b('Usei', 'quanto', '', `data-id="${esc(i.id)}" data-m="usei" data-foco="u${esc(i.id)}" aria-label="Usei ${esc(i.nome)}: escolher quanto"`)
+    : i.qtd > 0 ? b('Usei 1', 'usar', '', `data-id="${esc(i.id)}" data-foco="u${esc(i.id)}" aria-label="Usei 1: ${esc(i.nome)}"`)
+    : l ? `<span class="m">Na lista</span>` : b('Pôr na lista', 'porItem', '', `data-id="${esc(i.id)}" data-foco="u${esc(i.id)}" aria-label="Pôr ${esc(i.nome)} na lista"`);
+  return `<li class="l">${tile(i)}<button type="button" class="c" data-a="item" data-id="${esc(i.id)}" data-foco="${onde}${esc(i.id)}"><b>${esc(i.nome)}</b><small>${qt(i)}${i.qtd > 0 && acaba !== null ? `, ${acabaTxt(acaba)}` : ''}</small>${avs.length ? `<small class="av">${avs.join('. ')}</small>` : ''}</button>${botao}</li>`;
+};
+
+/* ---------- telas ---------- */
+const V = {};
+V.inicio = () => {
+  const e = S.e, gasto = d.gastoNoMes(e), sobra = arr2(e.orcamento - gasto), virgem = !e.estoque.length && !e.compras.length && !e.lista.length;
+  const cab = `<div class="topo"><p class="marca">Falta em Casa <small>by ${VHN}</small></p>${MENU}</div>
+  <h1 class="sr">Início</h1><div class="saldo">${virgem ? '<p style="font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.02em">Vamos encher a casa?</p>'
+    : `<p>${!e.orcamento ? 'Gasto no mês' : sobra >= 0 ? 'Ainda dá para gastar' : 'Acima da meta em'}</p>${val('sobra', e.orcamento ? Math.abs(sobra) : gasto)}<p>${e.orcamento ? `Gasto ${reais(gasto)} da meta de ${reais(e.orcamento)}` : elo('Definir a meta do mês', 'metas')}</p>`}</div>${casa()}
+  ${tela.fim ? `<div class="recado"><span>Compra guardada: ${reais(tela.fim.total)}${tela.fim.mercado ? `, ${esc(tela.fim.mercado)}` : ''}.</span>${elo('Ver nos gastos', 'gastos')}</div>` : ''}`;
+  if (virgem) {
+    return [cab, `${vazio('Comece pela lista', 'Não precisa cadastrar a casa toda. Escreva o que falta comprar. Quando você fechar a compra, as prateleiras se enchem sozinhas.')}
+    ${campoNovo()}${chipsSug()}
+    ${tit('Se quiser, faça também')}<ul>
+    <li class="l"><span class="c"><b>Meta do mês</b><small>Para saber quanto ainda dá para gastar.</small></span>${elo('Definir', 'metas', 'b')}</li>
+    <li class="l"><span class="c"><b>O que já tem em casa</b><small>Só o que você compra toda semana.</small></span>${b('Guardar item', 'novoItem')}</li>
+    <li class="l"><span class="c"><b>Só conhecer</b><small>Uma casa de exemplo, com compras e preços.</small></span>${b('Ver exemplo', 'exemplo')}</li></ul>`];
+  }
+  if (!tela.rapidos) {
+    const desde = d.emDias(-30), uso = (i) => e.usos.filter((u) => u.data >= desde && mesmo(u.nome, i.nome)).reduce((s, u) => s + u.qtd, 0);
+    tela.rapidos = e.estoque.filter((i) => i.qtd > 0).map((i) => [i, uso(i)]).sort((x, y) => y[1] - x[1] || (x[0].validade || '9').localeCompare(y[0].validade || '9')).slice(0, 4).map(([i]) => i.id);
+  }
+  const rap = tela.rapidos.map(achar).filter(Boolean);
+  /* o que resolver hoje */
+  const p = d.previsao(e), r = [], falta = d.paraRepor(e), fora = falta.filter((i) => !naLista(i.nome)), venc = d.vencendo(e);
+  const li = (t, s, acao) => r.push(`<li class="l"><span class="c"><b>${t}</b><small>${s}</small></span>${acao}</li>`);
+  if (fora.length) li(`${pl(fora.length, 'item', 'itens')} para repor`, esc(lista(fora.slice(0, 3).map((i) => i.nome))) + (fora.length > 3 ? ` e mais ${fora.length - 3}` : ''), b('Pôr na lista', 'repor', 'p', 'data-foco="repor"'));
+  else if (e.lista.length) li(`${pl(e.lista.length, 'item', 'itens')} na lista`, falta.length ? 'O que falta em casa já está nela.' : `Estimativa de ${reais(d.totalLista(e))}.`, elo('Abrir', 'lista', 'b'));
+  if (venc.length) li(venc.length === 1 ? 'Use logo' : `Use logo: ${venc.length} itens`, venc.slice(0, 3).map((i) => `${esc(i.nome)}: ${venceTxt(diasParaVencer(i.validade)).toLowerCase()}`).join('<br>'), b('Ver', 'verVencendo'));
+  const alta = d.nomesComPreco(e).map((n) => d.resumoPreco(e, n)).filter((x) => x.pct >= 5).sort((x, y) => y.pct - x.pct)[0];
+  if (alta) li(`${esc(alta.nome)} subiu ${alta.pct}%`, `Foi a ${reais(alta.agora)}. Menor já pago: ${reais(alta.menor.preco)}${alta.menor.mercado ? ` no ${esc(alta.menor.mercado)}` : ''}.`, b('Comparar', 'preco', '', `data-v="${esc(alta.nome)}"`));
+  const of = e.lista.map((l) => [l, ofertasDe(l.nome)[0]]).filter(([, o]) => o);
+  if (of.length) li(of.length === 1 ? '1 item da lista em oferta' : `${of.length} itens da lista em oferta`, `${esc(of[0][0].nome)} por ${reais(of[0][1].preco)} no ${esc(of[0][1].mercado)}.`, elo('Ver', 'folhetos', 'b'));
+  const contra = (v) => (!e.orcamento ? '' : v > e.orcamento ? `<small class="av">${reais(arr2(v - e.orcamento))} acima da meta</small>` : `<small class="ok">${reais(arr2(e.orcamento - v))} abaixo da meta</small>`);
+  return [cab, `${rap.length ? `${tit('Usou agora?', elo('Ver tudo', 'estoque'))}<ul>${rap.map((i) => linhaUso(i, 'i')).join('')}</ul>` : ''}
+  ${tit('Para resolver hoje')}${r.length ? `<ul>${r.join('')}</ul>` : '<p class="m">Nada pendente. A casa está em ordem.</p>'}
+  ${e.compras.length || e.lista.length ? `${tit('Como o mês fecha', elo('Ver gastos', 'gastos'))}<ul>
+  <li class="l"><span class="c"><b>No ritmo de agora</b>${gasto ? contra(p.ritmo) : '<small>Ainda sem compras neste mês.</small>'}</span><strong class="val">${reais(p.ritmo)}</strong></li>
+  <li class="l"><span class="c"><b>Comprando a lista de agora</b>${contra(p.comLista)}</span><strong class="val">${reais(p.comLista)}</strong></li></ul>` : ''}
+  ${S.demo ? `<p class="nota">Esta casa é um exemplo, com mercados inventados. <button type="button" class="txt" data-a="zerar">Começar do zero</button></p>` : ''}`];
+};
+const campoNovo = () => `<form class="novo" data-f="novo"><input id="novo" aria-label="Pôr na lista" placeholder="Ex.: 2 leite" autocomplete="off" maxlength="80" enterkeyhint="done"><button class="b p">Pôr na lista</button></form>`;
+
+/* sugestões de um toque: o que está acabando, o que a casa já comprou e o básico que ainda não aparece */
+const ESSENCIAIS = [['Arroz', 'pct'], ['Feijão', 'pct'], ['Café', 'pct'], ['Leite', 'L'], ['Ovos', 'dz'], ['Pão', 'un'], ['Açúcar', 'pct'], ['Óleo', 'un'], ['Tomate', 'kg'], ['Cebola', 'kg'], ['Batata', 'kg'], ['Banana', 'kg'], ['Frango', 'kg'], ['Papel higiênico', 'rolo'], ['Sabonete', 'un'], ['Creme dental', 'un'], ['Detergente', 'un'], ['Sabão em pó', 'un'], ['Sal', 'pct'], ['Macarrão', 'pct']];
+const palavras = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(/[^a-z0-9]+/).filter(Boolean).map((x) => x.replace(/s$/, ''));
+function sugestoes() {
+  const e = S.e, noEstoque = (n) => e.estoque.some((i) => mesmo(i.nome, n));
+  const acabando = e.estoque.map((i) => [i, d.acabaEm(e, i)]).filter(([i, n]) => !naLista(i.nome) && n !== null && n <= 10).map(([i, n]) => ({ nome: i.nome, txt: `${i.nome}, ${acabaTxt(n)}` }));
+  const jaComprou = d.nomesComPreco(e).filter((n) => !noEstoque(n) && !naLista(n));
+  const tem = [...e.estoque, ...e.lista].map((i) => i.nome).concat(jaComprou).map(palavras);
+  const basico = ESSENCIAIS.filter(([n]) => !tem.some((t) => palavras(n).every((p) => t.includes(p))));
+  return [...acabando, ...[...jaComprou.map((n) => ({ nome: n, txt: n })), ...basico.map(([n]) => ({ nome: n, txt: n }))].slice(0, 8)];
+}
+function chipsSug() {
+  const l = sugestoes(), novato = !S.e.estoque.length && !S.e.compras.length;
+  return l.length ? `<div class="chips${novato ? ' solta' : ''}" role="group" aria-label="Sugestões para a lista">${l.map((s, k) => b(`${ic('mais')}${esc(s.txt)}`, 'porSug', '', `data-v="${esc(s.nome)}" data-foco="sug${k}" aria-label="Pôr ${esc(s.txt)} na lista"`)).join('')}</div>` : '';
+}
+const linhaLista = (c) => {
+  const m = d.resumoPreco(S.e, c.nome)?.menor, o = ofertasDe(c.nome)[0];
+  return `<li class="item${c.ok ? ' pego' : ''}" data-id="${esc(c.id)}"><button type="button" class="peg" role="checkbox" aria-checked="${c.ok}" data-a="marcar" data-id="${esc(c.id)}" data-foco="m${esc(c.id)}"><span class="cx">${ic('ok')}</span><span><b>${esc(c.nome)}</b><small>${qt(c)}</small></span></button>
+  <label class="pr">R$<input class="preco" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-id="${esc(c.id)}" data-foco="p${esc(c.id)}" value="${campoR(c.preco)}" placeholder="0,00" aria-label="Preço de 1 ${esc(c.un)} de ${esc(c.nome)}"></label>
+  <button type="button" class="mm" data-a="editarLista" data-id="${esc(c.id)}" data-foco="e${esc(c.id)}" aria-label="Quantidade e detalhes de ${esc(c.nome)}">${ic('pts')}</button>${m || o ? `<div class="det" data-a="marcar" data-id="${esc(c.id)}">${m ? `<small>Menor: ${reais(m.preco)}${m.mercado ? ` no ${esc(m.mercado)}` : ''}</small>` : ''}${o ? `<small class="ok">Oferta: ${reais(o.preco)} no ${esc(o.mercado)}</small>` : ''}</div>` : ''}${c.un === 'kg' ? `<button type="button" class="txt pesar" data-a="pesar" data-id="${esc(c.id)}" data-foco="w${esc(c.id)}" aria-label="Informar peso e total de ${esc(c.nome)}">Informar peso e total</button>` : ''}</li>`;
+};
+V.lista = () => {
+  const e = S.e, L2 = e.lista, falta = d.paraRepor(e).filter((i) => !naLista(i.nome)), cesta = d.cestaPorMercado(e);
+  const vis = L2.slice(0, L2.length > 7 ? 6 : 7);
+  const cab = `${topo('Lista')}<p id="resLista">${resumoLista()}</p>
+  ${L2.length ? `<div class="estante" aria-hidden="true"><div class="tabua">${vis.map((c) => prod(c, c.ok ? 100 : 0, `L${c.id}`)).join('')}${L2.length > vis.length ? `<span class="mn">+${L2.length - vis.length}</span>` : ''}</div></div>` : ''}${campoNovo().replace('Pôr na lista</button>', 'Pôr</button>')}`;
+  let onde = '';
+  if (cesta.length && L2.length) {
+    const [m, n] = cesta, iguais = n && n.com === m.com;
+    onde = `<button type="button" class="l" data-a="cesta" data-foco="cesta"><span class="c"><b>${iguais ? (m.total < n.total ? `Sai mais barata no ${esc(m.mercado)}` : 'Sai pelo mesmo preço nos dois') : `No ${esc(m.mercado)}, cerca de ${reais(m.total)}`}</b><small>${iguais ? `${reais(m.total)}. ${n.total > m.total ? `${reais(arr2(n.total - m.total))} a menos que no ${esc(n.mercado)}.` : ''}` : `Preço conhecido de ${m.com} de ${pl(m.de, 'item', 'itens')}.`}</small></span>${ic('vai')}</button>`;
+  }
+  const cats = [...new Set(L2.map((c) => c.cat))].sort((x, y) => x.localeCompare(y, 'pt-BR'));
+  return [cab, `${chipsSug()}
+  ${onde}${cats.map((c) => { const it = L2.filter((x) => x.cat === c); return `${tit(esc(c), `<span data-cat="${esc(c)}">${contaCat(c)}</span>`)}<ul>${it.map(linhaLista).join('')}</ul>`; }).join('')}
+  ${L2.length ? '' : vazio('A lista está vazia', falta.length ? `${falta.length === 1 ? 'Falta 1 item' : `Faltam ${falta.length} itens`} em casa. Ponha na lista com um toque.` : e.estoque.length ? 'Nada faltando em casa. Quando algo chegar ao mínimo, aparece aqui sozinho.' : 'Escreva o primeiro item ali em cima, como “2 leite”.')}
+  <div class="fila" style="margin-top:20px">${b(`Repor o que falta${falta.length ? ` (${falta.length})` : ''}`, 'repor', falta.length ? 'p' : '', 'data-foco="repor"')}${L2.length ? b('Enviar a lista', 'enviarLista') : ''}</div>`];
+};
+const resumoLista = () => (S.e.lista.length ? `${pl(S.e.lista.length, 'item', 'itens')}, cerca de ${reais(d.totalLista(S.e))}` : 'Nada para comprar agora.');
+const contaCat = (c) => { const it = S.e.lista.filter((x) => x.cat === c), n = it.filter((x) => x.ok).length; return `${n} de ${it.length}`; };
+function htmlSoma() {
+  const e = S.e, ok = e.lista.filter((l) => l.ok), soma = d.totalLista(e, true), sobra = arr2(e.orcamento - d.gastoNoMes(e) - soma), sem = ok.filter((l) => !l.preco).length;
+  return `<div class="soma"><div><small id="carrinho">No carrinho: ${ok.length} de ${e.lista.length}</small>${val('soma', soma)}<small>${!ok.length ? 'Toque no que pegar' : sem ? `${pl(sem, 'item', 'itens')} sem preço na soma` : !e.orcamento ? 'Sem meta definida' : sobra >= 0 ? `Sobram ${reais(sobra)} da meta` : `<span class="av">${reais(-sobra)} acima da meta</span>`}</small></div>${b('Fechar compra', 'fechar', 'p', `data-foco="fechar"${ok.length ? '' : ' disabled'}`)}</div>`;
+}
+
+const NOMEF = { todos: 'Todos', repor: 'Para repor', vencendo: 'Vencendo' };
+const passa = { todos: () => true, repor: (i) => statusEstoque(i) !== 'OK', vencendo: (i) => i.qtd > 0 && i.validade && diasParaVencer(i.validade) <= 7 };
+V.estoque = () => {
+  const e = S.e, lugs = d.LOCAIS.filter((l) => l !== 'Outro' || e.estoque.some((i) => i.local === l)), l = tela.lugar, meus = l ? e.estoque.filter((i) => i.local === l) : e.estoque;
+  const abre = l && tela.abriu !== l; tela.abriu = l;
+  const cinco = meus.slice(0, meus.length > 5 ? 4 : 5);
+  const cab = `${topo('Estoque', `<button type="button" class="tb cheio" data-a="novoItem" data-foco="novoItem">Novo item</button>`)}
+  <div class="lugares" role="group" aria-label="Lugar da casa">${['', ...lugs].map((x) => `<button type="button" data-a="lugar" data-v="${esc(x)}" data-foco="lug${curto(x)}" aria-pressed="${x === l}"${x === 'Armário de Limpeza' ? ' aria-label="Armário de Limpeza"' : ''}>${ic(curto(x) || 'Tudo')}${curto(x) || 'Tudo'}</button>`).join('')}</div>
+  <p style="margin-top:10px;font-weight:600">${l ? `${esc(l)}: ` : 'Na casa: '}${resumoLugar(meus)}</p>
+  ${l ? `<div class="cena fundo${abre ? ' abre' : ''}" data-l="${curto(l)}"><div class="tabua">${cinco.map((i) => `<button type="button" data-a="item" data-id="${esc(i.id)}" data-foco="c${esc(i.id)}" aria-label="${esc(i.nome)}, ${qt(i)}">${prod(i)}</button>`).join('')}${meus.length > cinco.length ? `<span class="mn">+${meus.length - cinco.length}</span>` : ''}</div>${abre ? `<div class="porta" data-p="${curto(l)}"></div>${l === 'Despensa' ? '<div class="porta"></div>' : ''}` : ''}</div>` : ''}`;
+  if (!e.estoque.length) return [cab, vazio('Nenhum item guardado', 'Feche uma compra e as prateleiras se enchem sozinhas. Se preferir, guarde agora só o que você compra toda semana.', elo('Fazer uma lista', 'lista', 'b p') + b('Guardar item', 'novoItem'))];
+  return [cab, `<div class="busca"><input type="search" id="busca" placeholder="Buscar item" aria-label="Buscar item" value="${esc(tela.busca)}" autocomplete="off" enterkeyhint="search">
+  <div class="seg" role="group" aria-label="Mostrar">${Object.keys(NOMEF).map((k) => `<button type="button" data-a="filtro" data-v="${k}" data-foco="fil${k}" aria-pressed="${k === tela.filtro}">${NOMEF[k]}${k === 'todos' ? '' : ` ${meus.filter(passa[k]).length}`}</button>`).join('')}</div></div><div id="corpo">${corpoEstoque()}</div>`];
+};
+function corpoEstoque() {
+  const sem = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''), q = sem(tela.busca.trim());
+  const it = S.e.estoque.filter((i) => (!tela.lugar || i.local === tela.lugar) && passa[tela.filtro](i) && sem(i.nome).includes(q)).sort((x, y) => x.nome.localeCompare(y.nome, 'pt-BR'));
+  if (!it.length) return vazio('Nada por aqui', q ? `Nenhum item com “${esc(tela.busca)}”${tela.lugar ? ` em ${esc(tela.lugar)}` : ''}.` : tela.filtro === 'repor' ? 'Nada para repor.' : tela.filtro === 'vencendo' ? 'Nada vence nos próximos 7 dias.' : 'Nenhum item neste lugar ainda.', q || tela.filtro !== 'todos' ? b('Mostrar todos', 'limparFiltro') : b('Guardar item', 'novoItem'));
+  return d.LOCAIS.map((l) => [l, it.filter((i) => i.local === l)]).filter(([, x]) => x.length).map(([l, x]) => `${tela.lugar ? '<div style="height:8px"></div>' : tit(esc(l), `<span>${pl(x.length, 'item', 'itens')}</span>`)}<ul>${x.map((i) => linhaUso(i, 'e')).join('')}</ul>`).join('');
+}
+
+V.gastos = () => {
+  const e = S.e, ym = tela.mes, gasto = d.gastoNoMes(e, ym), sobra = arr2(e.orcamento - gasto), ls = d.extrato(e, ym), cats = d.porCategoria(e, ym), perdas = d.desperdicio(e), p = d.previsao(e), atual = ym === d.mesDe();
+  const ms = d.meses(e, ym), teto = Math.max(...ms.map((m) => m.total), 1);
+  const cab = `${topo('Gastos')}<div class="mes"><button type="button" class="tb" data-a="mes" data-v="-1" data-foco="mes-1" aria-label="Mês anterior">${ic('volta')}</button><b>${nomeMes(ym)}</b><button type="button" class="tb" data-a="mes" data-v="1" data-foco="mes1" aria-label="Próximo mês"${ym >= d.mesDe() ? ' disabled' : ''}>${ic('vai')}</button></div>
+  <div class="saldo" style="margin-top:4px"><p>${!e.orcamento ? 'Gasto no mês' : sobra >= 0 ? (atual ? 'Ainda dá para gastar' : 'Sobrou da meta') : 'Acima da meta em'}</p>${val('sobra', e.orcamento ? Math.abs(sobra) : gasto)}</div>${e.orcamento ? barra(gasto, e.orcamento, `${Math.round((gasto / e.orcamento) * 100)}% da meta usada`) : ''}
+  <p style="margin-top:8px">${e.orcamento ? `Gasto ${reais(gasto)} da meta de ${reais(e.orcamento)}. ` : ''}${elo(e.orcamento ? 'Mudar a meta' : 'Definir a meta do mês', 'metas')}</p>`;
+  if (!e.compras.length) return [cab, vazio('Nenhuma compra ainda', 'Quando você fechar uma compra, ela aparece aqui com o que sobrou da meta.', elo('Ir para a lista', 'lista', 'b p') + b('Guardar um recibo', 'novoRecibo'))];
+  return [cab, `${tit('Compras do mês', `<span>${pl(ls.length, 'compra', 'compras')}</span>`)}${ls.length ? `<ul>${ls.map(({ compra: c, saldo }) => `<li><button type="button" class="l" data-a="compra" data-id="${esc(c.id)}" data-foco="k${esc(c.id)}"><span class="c"><b>${esc(c.mercado || 'Mercado')}</b><small>${dataCurta(c.data)}, ${c.itens.length ? pl(c.itens.length, 'item', 'itens') : 'sem itens'}</small></span><span class="val"><strong>${reais(c.total)}</strong>${e.orcamento ? `<small${saldo < 0 ? ' class="av"' : ''}>${saldo < 0 ? `${reais(-saldo)} acima` : `sobraram ${reais(saldo)}`}</small>` : ''}</span></button></li>`).join('')}</ul>` : '<p class="m">Nenhuma compra neste mês.</p>'}
+  ${atual && gasto ? `<p class="nota">No ritmo de agora, o mês fecha em ${reais(p.ritmo)}. Comprando a lista, vai a ${reais(p.comLista)}${e.orcamento && p.comLista > e.orcamento ? `, <b class="av">${reais(arr2(p.comLista - e.orcamento))} acima da meta</b>` : ''}.</p>` : ''}
+  ${tit('Mês a mês')}<div class="meses">${ms.map((m) => `<button type="button" data-a="irMes" data-v="${m.ym}" data-foco="im${m.ym}" aria-pressed="${m.ym === ym}" aria-label="${nomeMes(m.ym)}: ${reais(m.total)}${e.orcamento && m.total > e.orcamento ? ', acima da meta' : ''}"><span class="num">${Math.round(m.total).toLocaleString('pt-BR')}</span><i style="height:${Math.round((m.total / teto) * 118)}px"></i><span>${nomeMes(m.ym, { month: 'short' })}</span></button>`).join('')}</div>
+  ${tit('Por categoria', elo('Pôr limites', 'metas'))}${cats.length ? cats.map((c) => `<div class="cat"><p><b>${esc(c.cat)}</b><span class="val">${reais(c.total)}${c.limite ? ` de ${reais(c.limite)}` : ''}</span></p>${barra(c.total, c.limite || cats[0].total, `${c.cat}: ${reais(c.total)}`)}${c.limite && c.total > c.limite ? `<small class="av" style="margin-top:5px">${reais(arr2(c.total - c.limite))} acima do limite</small>` : ''}</div>`).join('') : '<p class="m">Sem gasto neste mês.</p>'}
+  ${tit('Desperdício')}<dl class="dois"><div><dt>Salvo do lixo</dt><dd>${reais(perdas.salvo)}</dd></div><div><dt>Jogado fora</dt><dd>${reais(perdas.perdido)}</dd></div></dl><p class="nota">Soma desde o começo. “Salvo” é o que você usou a até 7 dias de vencer.</p>
+  <div class="fila" style="margin-top:20px">${b('Enviar o resumo do mês', 'enviarMes')}${b('Planilha', 'planilha')}</div>`];
+};
+
+const tend = (h) => {
+  if (h.length < 2) return '';
+  const v = h.map((p) => p.preco), min = Math.min(...v), max = Math.max(...v);
+  return `<svg class="tend" viewBox="0 0 64 28" role="img" aria-label="De ${reais(v[0])} a ${reais(v.at(-1))}"><polyline points="${v.map((p, i) => `${2 + (i * 60) / (v.length - 1)},${25 - ((p - min) / (max - min || 1)) * 22}`).join(' ')}"/></svg>`;
+};
+const variou = (n) => (n > 0 ? `<span class="av">Subiu ${n}%</span>` : n < 0 ? `<span class="ok">Baixou ${-n}%</span>` : 'Igual à última vez');
+V.precos = () => {
+  const rs = d.nomesComPreco(S.e).map((n) => d.resumoPreco(S.e, n)).sort((x, y) => y.pct - x.pct);
+  if (!rs.length) return [topo('Preços', '', true), vazio('Sem preços ainda', 'O histórico nasce das compras fechadas, com o preço de cada item.', elo('Ir para a lista', 'lista', 'b p'))];
+  return [`${topo('Preços', '', true)}<p>O que mais subiu vem primeiro.</p>`, `<ul>${rs.map((r) => `<li><button type="button" class="l" data-a="preco" data-v="${esc(r.nome)}" data-foco="r${esc(r.nome)}"><span class="c"><b>${esc(r.nome)}</b><small>${variou(r.pct)}</small><small>Menor: ${reais(r.menor.preco)}${r.menor.mercado ? ` no ${esc(r.menor.mercado)}` : ''}</small></span>${tend(r.h)}<strong class="val">${reais(r.agora)}</strong></button></li>`).join('')}</ul>`];
+};
+V.folhetos = () => {
+  const e = S.e, da = e.lista.map((l) => [l, ofertasDe(l.nome)[0]]).filter(([, o]) => o);
+  return [`${topo('Folhetos', '', true)}<p>${S.f.length ? `${pl(S.f.length, 'folheto', 'folhetos')} valendo.` : 'Nenhum folheto valendo.'} Somem sozinhos quando vencem.</p>`,
+    `${da.length ? `${tit('Da sua lista')}<ul>${da.map(([l, o]) => { const m = d.resumoPreco(e, l.nome)?.menor; return `<li class="l"><span class="c"><b>${esc(l.nome)}</b><small>${esc(o.mercado)}, até ${dataCurta(o.validade)}</small>${m ? (o.preco < m.preco ? `<small class="ok">Abaixo do seu menor preço, ${reais(m.preco)}</small>` : `<small>Você já pagou ${reais(m.preco)}</small>`) : ''}</span><strong class="val">${reais(o.preco)}</strong></li>`; }).join('')}</ul>` : ''}
+    ${S.f.map((f, k) => `${tit(esc(f.mercado), `<span>até ${dataCurta(f.validade)}</span>`)}<ul>${f.ofertas.map((o, j) => `<li class="l"><span class="c"><b>${esc(o.nome)}</b><small class="num">${reais(o.preco)}</small></span>${e.lista.some((l) => serve(o.nome, l.nome)) ? '<span class="m">Na lista</span>' : b('Pôr na lista', 'porOferta', '', `data-k="${k}" data-j="${j}" data-foco="o${k}-${j}" aria-label="Pôr ${esc(o.nome)} na lista"`)}</li>`).join('')}</ul><button type="button" class="txt" data-a="apagarFolheto" data-id="${esc(f.id)}">Apagar este folheto</button>`).join('')}
+    ${S.f.length ? '' : vazio('Cole uma oferta', 'Copie a mensagem de ofertas do mercado e cole aqui. O app separa os itens e os preços.')}
+    <div class="fila" style="margin-top:16px">${b('Colar oferta', 'colar', 'p')}</div><p class="nota">No app de verdade há também “Atualizar ofertas”, que busca na internet. Aqui os folhetos são inventados.</p>`];
+};
+V.recibos = () => [topo('Recibos', `<button type="button" class="tb cheio" data-a="novoRecibo" data-foco="novoRecibo">Guardar</button>`, true),
+  S.e.recibos.length ? `<ul>${[...S.e.recibos].sort((x, y) => y.data.localeCompare(x.data)).map((r) => `<li><button type="button" class="l" data-a="recibo" data-id="${esc(r.id)}" data-foco="q${esc(r.id)}">${r.foto ? `<img class="foto" src="${esc(r.foto)}" alt="">` : `<span class="foto">${ic('foto')}</span>`}<span class="c"><b>${esc(r.mercado || 'Mercado')}</b><small>${dataCurta(r.data)}${r.foto ? '' : ', sem foto'}</small></span><strong class="val">${reais(r.total)}</strong></button></li>`).join('')}</ul><p class="nota">As fotos ficam só neste aparelho.</p>`
+    : vazio('Nenhum recibo guardado', 'Tire a foto ao fechar a compra ou guarde um aqui.', b('Guardar recibo', 'novoRecibo', 'p'))];
+const campoVal = (nome, rot, v, cls = '', at = '') => `<label class="f ${cls}">${rot}<input name="${nome}" inputmode="decimal" autocomplete="off" value="${v}" ${at}></label>`;
+V.metas = () => {
+  const e = S.e, m = new Map(d.porCategoria(e).map((c) => [c.cat, c.total]));
+  return [`${topo('Metas', '', true)}<p>Quanto a casa quer gastar no mercado.</p>`, `<form class="g" data-f="metas" novalidate>${campoVal('geral', 'Meta do mês (R$)', e.orcamento ? campoR(e.orcamento) : '', 'w', 'id="geral" style="font-size:28px;font-weight:800;min-height:64px" placeholder="Ex.: 900"')}
+  <label class="liga w"><span>Pôr na lista sozinho<small>Quando um item chega ao mínimo.</small></span><input type="checkbox" name="auto"${e.autoRepor ? ' checked' : ''}></label>
+  <div class="w"><h2>Limite por categoria</h2><p class="m">Só se quiser. Deixe vazio o que não importa.</p></div>
+  ${d.CATEGORIAS.map((c, k) => campoVal(`c${k}`, `<span>${esc(c)}<small>${m.get(c) ? `Este mês: ${reais(m.get(c))}` : 'Sem gasto no mês'}</small></span>`, e.limites[c] ? campoR(e.limites[c]) : '', '', 'placeholder="Sem limite"')).join('')}
+  <div class="fila"><button class="b p">Salvar metas</button></div></form>`];
+};
+V.ajustes = () => [topo('Ajustes', '', true), `${tit('Aparência')}<div class="seg" role="group" aria-label="Tema">${[['auto', 'Do aparelho'], ['light', 'Claro'], ['dark', 'Escuro']].map(([k, t]) => `<button type="button" data-a="tema" data-v="${k}" data-foco="t${k}" aria-pressed="${S.tema === k}">${t}</button>`).join('')}</div>
+  ${tit('Seus dados')}${secDados()}<ul><li class="l"><span class="c"><b>Resumo do mês</b><small>Texto pronto para enviar.</small></span>${b('Abrir', 'enviarMes')}</li><li class="l"><span class="c"><b>Planilha</b><small>Todas as compras, item por item.</small></span>${b('Abrir', 'planilha')}</li><li class="l"><span class="c"><b>Backup</b><small>Estoque, lista, compras, metas e recibos.</small></span>${b('Copiar', 'backup')}</li><li class="l"><span class="c"><b>Voltar um backup</b><small>Troca os dados daqui pelos do backup.</small></span>${b('Trazer', 'importar')}</li></ul>
+  ${tit('Conta')}${secConta()}
+  ${tit('Dados deste protótipo')}<p class="m">${disco ? 'Ficam só neste navegador, separados do app de verdade.' : 'Este navegador não deixou guardar. Os dados somem ao fechar a página.'}</p><div class="fila" style="margin-top:12px">${b('Carregar exemplo', 'exemplo')}${b('Apagar tudo', 'zerar', 'r')}</div>`];
+const ROTA = { metas: 'metas', estoque: 'estoque', compra: 'lista', precos: 'precos', ajustes: 'ajustes' };
+V.guia = () => {
+  const ps = d.passos(S.e), n = ps.filter((p) => p.feito).length;
+  return [`${topo('Como usar', '', true)}<p style="margin-bottom:8px">${n} de ${ps.length} passos feitos. Cada um se marca sozinho.</p>${barra(n, ps.length, `${n} de ${ps.length} passos`)}`,
+    `<ol>${ps.map((p, k) => `<li class="l${p.feito ? ' feito' : ''}"><span class="pas">${p.feito ? ic('ok') : k + 1}</span><span class="c"><b>${p.titulo}</b><small>${p.detalhe}</small>${p.feito ? '<small class="ok">Feito</small>' : elo(p.acao.replace('Abrir compra', 'Abrir lista').replace('Fechar compra', 'Abrir lista'), ROTA[p.rota])}</span></li>`).join('')}</ol>
+    ${tit('No dia a dia')}<ul><li class="l"><span class="c"><b>Usei 1</b><small>Baixa o estoque. No mínimo, o item volta sozinho para a lista. Errou? Toque em Desfazer.</small></span></li><li class="l"><span class="c"><b>Itens de peso</b><small>Em kg, o app pergunta quanto você usou. Na lista, copie o peso e o total da etiqueta e ele calcula o preço do quilo.</small></span></li><li class="l"><span class="c"><b>Etiqueta amarela na prateleira</b><small>O lugar está vazio: falta comprar.</small></span></li><li class="l"><span class="c"><b>Validade</b><small>Se você não informa, o app estima pelo tipo do item e pelo lugar.</small></span></li></ul>`];
+};
+
+/* ---------- privacidade, termos e conta ---------- */
+/* mudou o texto? mude a data: quem tem conta é avisado e aceita de novo */
+const VERSAO = '2026-12-28';
+const RASCUNHO = '<p class="nota">Rascunho para o app. Precisa da revisão de um advogado antes de ir ao ar.</p>';
+const CONTATO = 'O nome do responsável e o e-mail de contato entram aqui antes de publicar.';
+const doc = (t, corpo) => [`${topo(t, '', true)}<p>Versão de 28 de dezembro de 2026.</p>`, `<div class="doc">${RASCUNHO}${corpo}</div>`];
+const pontos = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+V.privacidade = () => doc('Privacidade', `<p>O Falta em Casa é grátis, sem anúncios e sem ferramenta que acompanha suas visitas. Seus dados não são vendidos. Dá para usar sem conta.</p>
+  <h2>Quem cuida dos seus dados</h2><p>${CONTATO}</p>
+  <h2>O que fica no aparelho</h2>${pontos(['Estoque, lista, compras, preços, metas, recibos e o que você usou ou jogou fora.', 'Fotos de recibos e folhetos salvos. Eles nunca vão para a nuvem.', 'Uma cópia do app, para abrir sem internet.', 'Se você entrar, a sessão do login.'])}
+  <h2>O que vai para a nuvem, só se você entrar</h2>${pontos(['<b>Conta:</b> e-mail, nome, foto do perfil, código da conta e datas de acesso, no login do Google.', '<b>Dados do app:</b> estoque, lista, compras, preços, metas, recibos sem foto e registro de uso, no banco do Google em São Paulo.'])}<p>As regras do banco só deixam a sua conta ler e gravar os seus dados. Quem administra o projeto tem acesso técnico ao banco.</p>
+  <h2>O que sai do aparelho mesmo sem conta</h2>${pontos(['<b>Abrir o app:</b> quem hospeda o site recebe seu endereço IP e dados do navegador, como em qualquer site.', '<b>Ofertas:</b> ao atualizar ou buscar, vão os nomes dos itens da lista ou o texto digitado, sem dizer quem pediu. As imagens vêm dos sites dos mercados, que recebem seu endereço IP.', '<b>Texto compartilhado com o app:</b> passa pela hospedagem antes de chegar aqui.'])}
+  <h2>Empresas que tratam dados para o app</h2><dl class="emp"><div><dt>Google (Firebase)</dt><dd>Login e banco de dados.</dd></div><div><dt>Vercel</dt><dd>Hospeda o site e a busca de ofertas. A resposta do login com Google também passa por ela antes de chegar ao Firebase.</dd></div></dl><p>Elas podem registrar acessos por segurança e processar dados fora do Brasil.</p>
+  <h2>O que o app não pede</h2><p>CPF, endereço, telefone, localização, contatos, cartão ou banco. A nota fiscal pode mostrar seu CPF, e por isso a foto do recibo fica só no aparelho.</p>
+  <h2>Por que usamos</h2><p>Para o app funcionar como você pediu (execução de contrato, art. 7º, V, da LGPD). Os registros de acesso servem para manter o serviço seguro (legítimo interesse, art. 7º, IX).</p>
+  <h2>Por quanto tempo</h2>${pontos(['<b>No aparelho:</b> até você apagar ou limpar o navegador.', '<b>Na nuvem:</b> até você apagar os dados ou excluir a conta.', '<b>Depois de excluir a conta:</b> o Google informa que retira os dados de login em até 180 dias.'])}
+  <h2>Seus direitos</h2><p>Ver, corrigir, levar uma cópia e apagar, tudo em ${elo('Ajustes', 'ajustes')}. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+  <h2>Crianças e adolescentes</h2><p>A conta é para maiores de 18 anos. O app não coleta idade nem se dirige a crianças.</p>
+  <h2>Se esta política mudar</h2><p>Quem tem conta vê um aviso ao abrir o app. Até aceitar, nada novo vai para a nuvem.</p>`);
+V.termos = () => doc('Termos de uso', `<h2>O que é</h2><p>Um app para cuidar do mercado de casa: o que falta, quanto ainda dá para gastar e onde sai mais barato.</p>
+  <h2>Quanto custa</h2><p>Nada. Não há assinatura, renovação nem compra dentro do app, então não há o que cancelar ou reembolsar. Se isso mudar, você decide antes de pagar qualquer coisa.</p>
+  <h2>O que é estimativa</h2>${pontos(['<b>Validade:</b> sem data informada, o app estima. Confira sempre a embalagem antes de comer.', '<b>Preços e previsões:</b> vêm do que você anotou.', '<b>Ofertas:</b> vêm de terceiros e podem mudar. Vale o preço do mercado.'])}
+  <h2>Sua conta</h2><p>É opcional e para maiores de 18 anos. Você pode sair ou ${elo('excluir a conta', 'ajustes')} quando quiser, sem pedir a ninguém.</p>
+  <h2>Seus dados são seus</h2><p>Você pode levar uma cópia a qualquer hora. Guarde um backup: o app pode ficar fora do ar, e quem usa sem conta perde os dados ao limpar o navegador.</p>
+  <h2>O que não vale fazer</h2><p>Tentar ver dados de outra pessoa, sobrecarregar o serviço ou usar robôs na busca de ofertas.</p>
+  <h2>Uso de IA</h2><p>O app foi desenvolvido com ajuda de inteligência artificial. Seus dados não são enviados para nenhuma IA pelo app.</p>
+  <h2>Mudanças e lei</h2><p>Se estes termos mudarem, quem tem conta é avisado e aceita de novo. Vale a lei brasileira, e nada aqui tira direitos que ela garante.</p>
+  <h2>Contato</h2><p>${CONTATO}</p>`);
+V.cookies = () => doc('Cookies', `<p>O app só guarda o que precisa para funcionar. Não há cookie de análise nem de anúncio, então não há nada para recusar.</p>
+  <h2>O que é guardado</h2><dl class="emp"><div><dt>Seus dados do app</dt><dd>No armazenamento do navegador, até você apagar.</dd></div><div><dt>Tema e avisos lidos</dt><dd>No mesmo lugar.</dd></div><div><dt>Cópia do app</dt><dd>Para abrir sem internet. Este protótipo não usa.</dd></div><div><dt>Sessão do login</dt><dd>Só se você entrar. O Google pode usar cookies próprios na tela de login. Este protótipo não usa.</dd></div></dl>
+  <h2>Se um dia houver outros</h2><p>Vêm desligados, e só ligam se você aceitar.</p>
+  <h2>Como apagar</h2><p>Em ${elo('Ajustes', 'ajustes')}, “Apagar tudo”.</p>`);
+V.licencas = () => doc('Licenças', `<dl class="emp"><div><dt>Letra Figtree</dt><dd>Copyright 2022 The Figtree Project Authors. Licença SIL Open Font 1.1: <a href="https://openfontlicense.org" target="_blank" rel="noopener noreferrer">openfontlicense.org</a>.</dd></div><div><dt>Desenhos</dt><dd>Feitos para o app. Não há foto de banco de imagens nem logo de mercado.</dd></div><div><dt>Firebase</dt><dd>Só no app de verdade, para login e nuvem. Licença Apache 2.0.</dd></div></dl>`);
+const LEGAIS = [['privacidade', 'Privacidade'], ['termos', 'Termos'], ['cookies', 'Cookies'], ['licencas', 'Licenças']];
+const rodape = (r) => `<footer class="legal"><nav aria-label="Privacidade e termos">${LEGAIS.map(([k, t]) => `<a class="txt" href="#${k}"${k === r ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><p>Falta em Casa by VHN. Grátis e sem anúncios.</p></footer>`;
+const pendente = () => S.conta && S.aceite?.v !== VERSAO;
+function avisosLegais(r) {
+  if (r !== 'inicio') return '';
+  if (pendente()) return `<section class="faixa" aria-label="Termos novos"><p><b>Os termos mudaram.</b> Até você aceitar, nada novo vai para a nuvem. O app continua funcionando neste aparelho.</p><div class="fila">${b('Ver e aceitar', 'entrar', 'p', 'data-foco="aceitar"')}</div></section>`;
+  return S.visto ? '' : `<section class="faixa" aria-label="Aviso de cookies"><p>O app só guarda o necessário para funcionar. Sem anúncios e sem rastreio.</p><div class="fila">${b('Entendi', 'visto')}${elo('Saber mais', 'cookies', 'b')}</div></section>`;
+}
+/* tela de login: a conta é opcional, e o aceite só vale para quem entra */
+const G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>';
+V.entrar = () => {
+  const ja = S.aceite?.v === VERSAO, m = tela.marca ?? {}, cx = (n, t) => `<label class="liga w"><span>${t}</span><input type="checkbox" name="${n}"${m[n] ? ' checked' : ''}></label>`;
+  return [`<div class="topo"><p class="marca">Falta em Casa <small>by ${VHN}</small></p></div><h1>${ja ? 'Que bom ver você de novo' : 'Saiba o que falta antes de sair para o mercado'}</h1><div inert style="margin-top:10px">${casa()}</div>`,
+    S.conta ? vazio('Você já está na conta', 'Para trocar de conta, saia primeiro em Ajustes.', elo('Ir para o Início', 'inicio', 'b p') + elo('Ajustes', 'ajustes', 'b'))
+    : `<form class="login" data-f="login" novalidate><p>Entre para ver a mesma casa em outro aparelho. Fotos e folhetos ficam só neste.</p>
+    ${ja ? '' : `${cx('li', 'Li e aceito os Termos de uso e li a Política de privacidade')}${cx('idade', 'Tenho 18 anos ou mais')}`}<p class="erro" role="alert"></p>
+    <button class="google">${G}<span>Entrar com Google</span></button>${b('Continuar sem conta', 'semConta', 'w')}
+    <p class="nota">Sem conta, tudo funciona e fica guardado só neste aparelho. No protótipo, o login é uma simulação.</p></form>`];
+};
+const quando = (iso) => iso.split('-').reverse().join('/');
+const secConta = () => (S.conta ? `<p class="m">Conta de exemplo conectada. É uma simulação: nada sai deste navegador.</p>${S.aceite ? `<p class="nota">Termos aceitos em ${quando(S.aceite.data)}, versão de ${quando(S.aceite.v)}.${pendente() ? ' <b class="av">Há uma versão nova.</b>' : ''}</p>` : ''}
+  <div class="fila" style="margin-top:12px">${pendente() ? b('Ver e aceitar', 'entrar', 'p') : b('Simular termos novos', 'termosNovos')}${b('Sair', 'sair')}${b('Excluir conta e dados', 'excluirConta', 'r')}</div>`
+  : `<p class="m">Entrar é opcional: serve para ver os mesmos dados em outro aparelho. Aqui é uma simulação.</p><div class="fila" style="margin-top:12px">${b('Entrar com Google', 'entrar', '', 'data-foco="entrar"')}</div>`);
+const secDados = () => { const e = S.e, fotos = e.recibos.filter((r) => r.foto).length; return `<p class="m">Guardado aqui: ${lista([pl(e.estoque.length, 'item no estoque', 'itens no estoque'), pl(e.lista.length, 'item na lista', 'itens na lista'), pl(e.compras.length, 'compra', 'compras'), pl(e.usos.length, 'registro de uso', 'registros de uso'), pl(e.recibos.length, 'recibo', 'recibos'), pl(fotos, 'foto', 'fotos')])}.</p>`; };
+const limparAceite = (a) => (a && /^\d{4}-\d{2}-\d{2}$/.test(a.v) && /^\d{4}-\d{2}-\d{2}$/.test(a.data) ? { v: a.v, data: a.data } : null);
+function conectar() { S.conta = S.entrou = true; tela.marca = null; gravar(); if (rota() === 'entrar') ir('inicio'); else render(); avisar('Conta de exemplo conectada.'); }
+/* ---------- desenhar ---------- */
+const ABAS = [['inicio', 'Início', 'casa'], ['lista', 'Lista', 'lista'], ['estoque', 'Estoque', 'estoque'], ['gastos', 'Gastos', 'gastos']];
+const rota = () => { const r = location.hash.slice(1); return Object.hasOwn(V, r) ? r : 'inicio'; };
+let ultimoFoco = null;
+function render({ niv = null, anima = !!niv } = {}) {
+  const r = rota(), foco = document.activeElement?.dataset?.foco || document.activeElement?.id || ultimoFoco;
+  if (r !== 'estoque') tela.abriu = '';
+  const [cab, corpo] = V[r](), pn = $('#painel');
+  if (r === 'estoque' && tela.lugar) pn.dataset.l = curto(tela.lugar); else delete pn.dataset.l;
+  /* na tela larga a casa fica sempre à vista */
+  pn.innerHTML = cab + (['inicio', 'entrar'].includes(r) ? '' : `<div class="larga">${casa()}</div>`);
+  $('#view').innerHTML = avisosLegais(r) + corpo + rodape(r);
+  $('#soma').innerHTML = r === 'lista' && S.e.lista.length ? htmlSoma() : '';
+  $('#abas').hidden = r === 'entrar';
+  const aba = { precos: 'gastos', metas: 'gastos', recibos: 'gastos', folhetos: 'lista' }[r] ?? r;
+  $('#abas').innerHTML = ABAS.map(([k, t, i]) => `<a href="#${k}"${k === r ? ' aria-current="page"' : aba === k ? ' aria-current="true"' : ''}>${ic(i)}${t}${k === 'lista' ? `<span class="n" id="nLista">${S.e.lista.length || ''}</span>${S.e.lista.length ? `<span class="sr">${pl(S.e.lista.length, 'item', 'itens')}</span>` : ''}` : ''}</a>`).join('');
+  document.title = `${{ inicio: 'Início', lista: 'Lista', estoque: 'Estoque', gastos: 'Gastos', precos: 'Preços', folhetos: 'Folhetos', recibos: 'Recibos', metas: 'Metas', ajustes: 'Ajustes', guia: 'Como usar', entrar: 'Entrar', privacidade: 'Privacidade', termos: 'Termos de uso', cookies: 'Cookies', licencas: 'Licenças' }[r]} · Falta em Casa`;
+  $('meta[name=theme-color]').content = getComputedStyle(pn).backgroundColor;
+  if (niv && !calmo()) {
+    const mud = $$('#painel .prod[data-id], #view .prod[data-id]').filter((p) => (niv.get(p.dataset.id) ?? (achar(p.dataset.id) ? 0 : +p.dataset.n)) !== +p.dataset.n);
+    for (const p of mud) p.style.setProperty('--n', niv.get(p.dataset.id) ?? 0);
+    void document.body.offsetWidth;
+    mud.forEach((p, k) => { p.querySelector('.ch').style.transitionDelay = `${Math.min(k, 12) * 60}ms`; p.style.setProperty('--n', p.dataset.n); });
+  }
+  contar(anima);
+  if (foco && !$('#folha').open) focar(foco);
+}
+function focar(k) { ultimoFoco = null; ($(`[data-foco="${CSS.escape(k)}"]`) ?? document.getElementById(k))?.focus({ preventScroll: true }); }
+let rotaAntes = '';
+addEventListener('hashchange', () => {
+  if (location.hash === '#view') return;
+  if ($('#folha').open) fecharFolha();
+  if (rota() !== rotaAntes) { calar(); tela.rapidos = null; if (rota() !== 'inicio') tela.fim = null; }
+  rotaAntes = rota(); ultimoFoco = null;
+  if (rota() === 'precos' && S.e.compras.length && !S.e.fez.precos) { S.e.fez.precos = true; gravar(); }
+  document.activeElement?.blur?.();
+  render(); $('#rol').scrollTop = 0; $('#view').focus({ preventScroll: true });
+});
+const ir = (r) => { if (rota() === r) render(); else location.hash = r; };
+
+/* ---------- folhas (janelas de baixo) ---------- */
+function folha(t, html) {
+  const f = $('#folha');
+  if (!f.open) ultimoFoco = document.activeElement?.dataset?.foco || ultimoFoco;
+  f.innerHTML = `<div class="dt"><h2 id="folhaT" tabindex="-1">${t}</h2><button type="button" class="tb" data-a="fecharFolha" aria-label="Voltar para a tela">${ic('x')}</button></div>${html}`;
+  if (!f.open) f.showModal();
+  f.scrollTop = 0; $('#folhaT').focus();
+}
+function fecharFolha() { $('#folha').close(); $('#folha').innerHTML = ''; if (ultimoFoco) focar(ultimoFoco); }
+$('#folha').addEventListener('cancel', (ev) => { ev.preventDefault(); fecharFolha(); });
+/* antes de apagar, diz o que some */
+let aoConfirmar = null;
+function confirmar(t, txt, acao, fn) { folha(t, `<p>${txt}</p><div class="fila" style="margin-top:18px">${b('Cancelar', 'fecharFolha')}${b(acao, 'sim', 'r')}</div>`); aoConfirmar = fn; }
+const sel = (nome, ops, v) => `<select name="${nome}">${ops.map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+
+function folhaItem(i) {
+  const st = statusEstoque(i), dias = diasParaVencer(i.validade), l = naLista(i.nome), id = `data-id="${esc(i.id)}"`;
+  folha(esc(i.nome), `<div class="l">${tile(i)}<span class="c"><b>${qt(i)}</b><small>${esc(i.local)}. Mínimo: ${qt({ ...i, qtd: i.min })}.</small>${st !== 'OK' ? `<small class="av">${st === 'ESGOTADO' ? 'Em falta' : 'Acabando'}</small>` : ''}</span></div>
+  ${i.validade ? `<p class="nota">${i.qtd > 0 ? `<b${dias <= 7 ? ' class="av"' : ''}>${dias > 60 ? `Vence em ${nomeMes(i.validade.slice(0, 7))}</b>` : `${venceTxt(dias)}</b>, em ${dataCurta(i.validade)}`}. ` : ''}Se você não informou a data, ela é estimada.</p>` : ''}
+  <div class="fila" style="margin-top:16px">${dePeso(i) ? `${b('Usei', 'quanto', 'p', `${id} data-m="usei"${i.qtd > 0 ? '' : ' disabled'}`)}${b('Guardei mais', 'quanto', '', `${id} data-m="guardei"`)}` : `${b('Usei 1', 'usar', 'p', id + (i.qtd > 0 ? '' : ' disabled'))}${b('+1', 'somar', '', `${id} aria-label="Guardei mais 1"`)}`}</div>
+  <div class="fila" style="margin-top:8px">${l ? elo('Já está na lista', 'lista', 'b') : b('Pôr na lista', 'porItem', '', id)}${b('Editar', 'editar', '', id)}</div>
+  <div class="fila" style="margin-top:8px">${dePeso(i) ? '' : b('Usei outra quantidade', 'quanto', '', `${id} data-m="usei"${i.qtd > 0 ? '' : ' disabled'}`)}${dePeso(i) ? b('Joguei fora', 'quanto', 'r', `${id} data-m="joguei"${i.qtd > 0 ? '' : ' disabled'}`) : b('Joguei fora 1', 'joguei', 'r', id + (i.qtd > 0 ? '' : ' disabled'))}</div>${i.qtd > 0 && !dePeso(i) ? `<p class="nota">“Joguei fora” tira ${fq(Math.min(1, i.qtd))} ${esc(i.un)} e conta ${reais(arr2(i.preco * Math.min(1, i.qtd)))} como perda.</p>` : ''}`);
+}
+const MODO = { usei: ['Quanto usou?', 'Usei', ''], joguei: ['Quanto foi para o lixo?', 'Joguei fora', 'r'], guardei: ['Quanto guardou?', 'Guardei', ''] };
+function folhaQuanto(i, m) {
+  const [t, acao, cls] = MODO[m], sai = m !== 'guardei', ops = (PASSOS[i.un] ?? [1, 2, 3]).filter((q) => !sai || q < i.qtd), op = (q, txt) => b(txt, 'quantoFoi', cls, `data-id="${esc(i.id)}" data-m="${m}" data-q="${q}"`);
+  folha(t, `<p>${esc(i.nome)}: ${i.qtd > 0 ? `tem ${qn(i.qtd, i.un)}` : 'em falta'}.</p><div class="fila" style="margin-top:14px">${ops.map((q) => op(q, qn(q, i.un))).join('')}${sai ? op(i.qtd, `Tudo, ${qn(i.qtd, i.un)}`) : ''}</div>
+  <form class="g" data-f="quanto" data-id="${esc(i.id)}" data-m="${m}" novalidate>${campoVal('q', `Outra quantidade (${esc(i.un)})`, '', 'w', `placeholder="Ex.: ${{ kg: '0,3', L: '0,3', g: '150', ml: '150' }[i.un] ?? '2'}"`)}<p class="erro" role="alert"></p><button class="b w ${cls || 'p'}">${acao}</button></form>`);
+}
+/* peso e total da etiqueta: 1374 sem vírgula só pode ser grama */
+const lerPeso = (v) => { const p = numQ(v); return p >= 100 ? Math.round(p) / 1000 : p; };
+function dicaPeso() {
+  const f = $('form[data-f=pesar]'), p = lerPeso(f.peso.value), t = numBR(f.pago.value);
+  $('#dicaPeso').textContent = p && t ? `${qn(p, 'kg')} a ${reais(arr2(t / p))} o kg.` : 'O app calcula o preço por kg.';
+}
+/* no formulário do item: total pago vira preço de 1 kg */
+function precoPorKg(f) {
+  const kg = f.un.value === 'kg'; f.querySelector('.kg').hidden = !kg;
+  const t = numBR(f.pago.value), q = numQ(f.qtd.value);
+  if (kg && t && q) f.preco.value = campoR(arr2(t / q));
+}
+function formItem(tipo, i) {
+  const est = tipo === 'estoque', n = i ?? { nome: '', cat: '', un: 'un', qtd: 1, min: 1, preco: 0, local: tela.lugar || 'Despensa', validade: '' };
+  folha(i ? 'Editar item' : 'Guardar item', `<form class="g" data-f="item" data-t="${tipo}" data-id="${esc(i?.id ?? '')}" novalidate>
+  <label class="f w">Nome<input name="nome" value="${esc(n.nome)}" maxlength="80" autocomplete="off"></label>
+  ${campoVal('qtd', 'Quantidade', fq(n.qtd).replace(/\./g, ''))}<label class="f">Unidade${sel('un', d.UNIDADES, n.un)}</label>
+  ${est ? `${campoVal('min', 'Mínimo em casa', fq(n.min).replace(/\./g, ''))}<label class="f">Onde fica${sel('local', d.LOCAIS, n.local)}</label>` : ''}
+  <label class="f w">Categoria${sel('cat', [...(i ? [] : ['Pelo nome']), ...d.CATEGORIAS], n.cat)}</label>
+  ${campoVal('preco', 'Preço de 1 (R$)', campoR(n.preco), est ? '' : 'w', 'placeholder="0,00"')}
+  
+  ${est ? `<label class="f">Validade<input type="date" name="validade" value="${esc(n.validade)}"></label><p class="nota" style="margin:0">Sem validade, o app estima.</p>` : ''}
+  <div class="w kg"${n.un === 'kg' ? '' : ' hidden'}>${campoVal('pago', 'Ou o total pago pela quantidade acima (R$)', '', '', 'placeholder="O app calcula o preço de 1 kg"')}</div>
+  <p class="erro" role="alert"></p><div class="fila">${i ? b(est ? 'Excluir' : 'Tirar da lista', est ? 'excluirItem' : 'tirar', 'r', `data-id="${esc(i.id)}"`) : ''}<button class="b p">${i ? 'Salvar' : 'Guardar'}</button></div></form>`);
+}
+function folhaTexto(t, linhas, nota, assunto) {
+  const txt = Array.isArray(linhas) ? linhas.join('\n') : linhas;
+  folha(t, `<textarea id="saida" readonly aria-label="Texto para copiar" rows="9">${esc(txt)}</textarea><div class="fila" style="margin-top:12px">${b('Copiar', 'copiar', 'p')}${assunto ? `<a class="b" href="mailto:?subject=${encodeURIComponent(assunto)}&amp;body=${encodeURIComponent(txt)}">Abrir no e-mail</a>` : ''}</div><p class="nota">${nota}</p>`);
+}
+const marcarExportado = () => { S.e.fez.exportar = true; gravar(); };
+function dicaTotal() {
+  const f = $('form[data-f=fechar]'); if (!f) return;
+  const soma = d.totalLista(S.e, true), pago = numBR(f.total.value), dif = arr2(pago - soma), sobra = arr2(S.e.orcamento - d.gastoNoMes(S.e, (f.dia.value || d.isoData()).slice(0, 7)) - (pago || soma));
+  $('#dica').innerHTML = `${!pago ? `Sem valor, vale a soma: ${reais(soma)}.` : dif < 0 ? `${reais(-dif)} a menos que a soma dos itens, como um desconto.` : dif > 0 ? `${reais(dif)} a mais que a soma. Entra nos gastos como “Sem detalhe”.` : 'Igual à soma dos itens.'}${S.e.orcamento ? ` ${sobra >= 0 ? `Depois sobram ${reais(sobra)} da meta.` : `<b class="av">Fica ${reais(-sobra)} acima da meta.</b>`}` : ''}`;
+}
+/* foto menor, para caber no navegador (igual ao app) */
+async function reduzirFoto(arq, lado = 900) {
+  const img = await createImageBitmap(arq), k = Math.min(1, lado / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .65);
+}
+async function lerFoto(input) {
+  if (!input.files[0]) return ['', ''];
+  if (!/^image\//.test(input.files[0].type) || input.files[0].size > 25e6) return ['', ' O arquivo não é uma foto ou passa de 25 MB, então ficou sem ela.'];
+  try { return [await reduzirFoto(input.files[0]), '']; } catch { return ['', ' Não consegui ler a foto, então ficou sem ela.']; }
+}
+function semEspaco(id) {
+  const r = S.e.recibos.find((x) => x.id === id);
+  if (!r?.foto || !gravou) return;
+  if (!gravar()) { r.foto = ''; gravar(); render(); avisar('A foto não coube neste navegador. O recibo ficou sem ela.'); }
+}
+
+/* ---------- ações ---------- */
+function usarItem(id, perdeu, origem, q = 1) {
+  const g = foto(origem);
+  let i;
+  const { r } = mudar(() => { i = achar(id); q = Math.min(q, i.qtd); return d.usar(S.e, i, { perdeu, qtd: q }); }, (x) => `${perdeu ? 'Joguei fora' : 'Usei'} ${q === 1 && !dePeso(i) ? 1 : qn(q, i.un)} de ${i.nome}.${dePeso(i) && i.qtd > 0 ? ` Restam ${qn(i.qtd, i.un)}.` : ''}${x.repos ? ' Voltou para a lista.' : ''}${x.salvo ? ` Salvo do lixo: ${reais(x.salvo)}.` : ''}`);
+  voar(g, r.repos ? '#nLista' : null);
+}
+function mexer(id, m, q) {
+  fecharFolha();
+  if (m !== 'guardei') return usarItem(id, m === 'joguei', prodDe(id), q);
+  mudar(() => { const i = achar(id); i.qtd = arr2(i.qtd + q); return i; }, (i) => `Mais ${qn(q, i.un)} de ${i.nome}. Agora: ${qn(i.qtd, i.un)}.`);
+}
+const prodDe = (id) => $(`#view .prod[data-id="${CSS.escape(id)}"]`) ?? $(`#painel .prod[data-id="${CSS.escape(id)}"]`);
+const A = {
+  menu: () => folha('Menu', `<nav class="menu" aria-label="Mais telas">${[['precos', 'Preços', 'O que subiu e o menor já pago'], ['folhetos', 'Folhetos', 'Ofertas dos mercados'], ['recibos', 'Recibos', 'Fotos das notas'], ['metas', 'Metas', 'Do mês e por categoria'], ['ajustes', 'Ajustes', 'Tema, backup e planilha'], ['guia', 'Como usar', 'Passo a passo'], ['privacidade', 'Privacidade', 'O que é guardado e como apagar']].map(([r, t, s]) => `<a class="l" href="#${r}"><span class="c"><b>${t}</b><small>${s}</small></span>${ic('vai')}</a>`).join('')}</nav>`),
+  fecharFolha, voltar: () => { const r = rota(); if (rotas.length > 1) { rotas.pop(); location.hash = rotas.pop(); } else ir(r === 'folhetos' ? 'lista' : 'inicio'); },
+  sim: () => { const fn = aoConfirmar; aoConfirmar = null; fecharFolha(); fn?.(); },
+  desfazer: () => {
+    if (!volta) return;
+    const v = JSON.parse(volta), niv = niveis();
+    calar(); S.e = d.limpar(v.e); S.f = limparFolhetos(v.f); tela.fim = null; gravar(); render({ niv }); avisar('Desfeito.');
+  },
+  usar: (el) => { const f = $('#folha').open; if (f) fecharFolha(); usarItem(el.dataset.id, false, f ? prodDe(el.dataset.id) : el.closest('.l')); },
+  quanto: (el) => folhaQuanto(achar(el.dataset.id), el.dataset.m),
+  quantoFoi: (el) => mexer(el.dataset.id, el.dataset.m, +el.dataset.q),
+  pesar: (el) => {
+    const c = S.e.lista.find((l) => l.id === el.dataset.id);
+    folha(esc(c.nome), `<p>Copie da etiqueta da bandeja ou da balança.</p><form class="g" data-f="pesar" data-id="${esc(c.id)}" novalidate>${campoVal('peso', 'Peso (kg)', '', '', 'placeholder="Ex.: 1,374"')}${campoVal('pago', 'Total (R$)', '', '', 'placeholder="Ex.: 29,99"')}<p class="nota" id="dicaPeso" style="margin:0" aria-live="polite"></p><p class="erro" role="alert"></p><button class="b p w">Pôr no carrinho</button></form>`); dicaPeso();
+  },
+  porSug: (el) => {
+    const n = el.dataset.v, foi = $('.chips').scrollLeft;
+    mudar((e) => { const novo = !e.estoque.some((i) => mesmo(i.nome, n)), l = d.adicionarNaLista(e, n); if (novo) { const c = e.compras.flatMap((x) => x.itens).findLast((i) => mesmo(i.nome, n)); l.un = c?.un || ESSENCIAIS.find(([x]) => x === n)?.[1] || l.un; l.preco ||= d.ultimoPreco(e, n); } return l; }, (l) => `${l.nome} na lista.`);
+    if (rota() === 'inicio') ir('lista'); else if ($('.chips')) $('.chips').scrollLeft = foi;
+  },
+  joguei: (el) => { fecharFolha(); usarItem(el.dataset.id, true, prodDe(el.dataset.id)); },
+  somar: (el) => { fecharFolha(); mudar(() => { const i = achar(el.dataset.id); i.qtd = arr2(i.qtd + 1); return i; }, (i) => `Mais 1 de ${i.nome}. Agora: ${qt(i)}.`); },
+  porItem: (el) => {
+    const id = el.dataset.id, g = foto(prodDe(id)); if ($('#folha').open) fecharFolha();
+    mudar((e) => { const i = achar(id), l = d.adicionarNaLista(e, i.nome); return l; }, (l) => `${l.nome} na lista.`); voar(g, '#nLista');
+  },
+  item: (el) => folhaItem(achar(el.dataset.id)),
+  editar: (el) => formItem('estoque', achar(el.dataset.id)),
+  novoItem: () => formItem('estoque', null),
+  editarLista: (el) => formItem('lista', S.e.lista.find((l) => l.id === el.dataset.id)),
+  tirar: (el) => { fecharFolha(); mudar((e) => { const l = e.lista.find((x) => x.id === el.dataset.id); e.lista = e.lista.filter((x) => x !== l); return l; }, (l) => `${l.nome} saiu da lista.`); },
+  excluirItem: (el) => { const i = achar(el.dataset.id); confirmar(`Excluir ${esc(i.nome)}?`, `Some do estoque, com ${qt(i)}. As compras e os preços já pagos continuam.`, 'Excluir do estoque', () => mudar((e) => { e.estoque = e.estoque.filter((x) => x.id !== i.id); }, `${i.nome} saiu do estoque.`)); },
+  repor: () => { mudar((e) => d.repor(e), (n) => (n ? `${pl(n, 'item', 'itens')} na lista.` : 'Nada novo para repor.'), { desfazer: d.paraRepor(S.e).some((i) => !naLista(i.nome)) }); },
+  verVencendo: () => { tela.filtro = 'vencendo'; tela.lugar = ''; tela.busca = ''; ir('estoque'); },
+  lugar: (el) => { tela.lugar = el.dataset.v; tela.busca = ''; if (rota() !== 'estoque') tela.filtro = 'todos'; ir('estoque'); },
+  filtro: (el) => { tela.filtro = el.dataset.v; render(); },
+  limparFiltro: () => { tela.filtro = 'todos'; tela.busca = ''; render(); },
+  /* marcar não redesenha a tela: é a ação do corredor, tem de ser na hora */
+  marcar: (el) => {
+    const li = el.closest('.item'), c = S.e.lista.find((l) => l.id === el.dataset.id); el = li.querySelector('.peg'); const p = $(`#painel .prod[data-id="${CSS.escape(`L${c.id}`)}"]`);
+    calar(); c.ok = !c.ok; S.e.atualizado = Date.now(); gravar();
+    li.classList.toggle('pego', c.ok); el.setAttribute('aria-checked', c.ok);
+    if (p) { p.classList.toggle('falta', !c.ok); p.style.setProperty('--n', c.ok ? 100 : 0); }
+    atualizarSoma();
+    if (c.ok && !calmo()) { const t = document.createElement('div'); t.innerHTML = prod(c, 100); t.style.cssText = '--li:currentColor'; const cx = el.querySelector('.cx').getBoundingClientRect(); voar({ caixa: cx, el: t.firstChild }, '#carrinho'); }
+    $('#fala').textContent = `No carrinho: ${reais(d.totalLista(S.e, true))}`;
+  },
+  cesta: () => { const c = d.cestaPorMercado(S.e); folha('Onde a lista sai mais barata', `<ul>${c.map((m) => `<li class="l"><span class="c"><b>${esc(m.mercado)}</b><small>Preço conhecido de ${m.com} de ${pl(m.de, 'item', 'itens')}</small></span><strong class="val">${reais(m.total)}</strong></li>`).join('')}</ul><p class="nota">Estimativa pelo último preço que você pagou em cada mercado. Quem tem mais itens com preço vem primeiro.</p>`); },
+  enviarLista: () => folhaTexto('Enviar a lista', d.textoLista(S.e), 'No app, a lista também sai pelo compartilhar do celular.', 'Lista de compras'),
+  enviarMes: () => { marcarExportado(); folhaTexto('Resumo do mês', d.textoRelatorio(S.e, rota() === 'gastos' ? tela.mes : undefined), 'Copie e mande para quem quiser.', 'Resumo do mercado'); },
+  planilha: () => { marcarExportado(); folhaTexto('Planilha de compras', d.csv(S.e).replace(/^\uFEFF/, ''), 'No app, este botão baixa o arquivo para o Excel ou o Google Planilhas.'); },
+  backup: () => { marcarExportado(); folhaTexto('Backup', JSON.stringify(S.e), 'Copie e guarde em lugar seguro: tem suas compras e seus preços. No app, este botão baixa um arquivo.'); },
+  importar: () => folha('Trazer um backup', `<form data-f="importar"><label class="f">Cole o backup aqui<textarea name="t" rows="6"></textarea></label><p class="nota">Some o que está aqui agora: estoque, lista, compras, metas e recibos. Os folhetos continuam.</p><p class="erro" role="alert"></p><div class="fila" style="margin-top:14px">${b('Cancelar', 'fecharFolha')}<button class="b p">Trocar os dados</button></div></form>`),
+  copiar: async (el) => { const t = $('#saida'); try { await navigator.clipboard.writeText(t.value); el.textContent = 'Copiado'; } catch { t.focus(); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { /* sem cópia: o texto fica selecionado */ } el.textContent = ok ? 'Copiado' : 'Texto selecionado: copie'; } },
+  fechar: () => {
+    const e = S.e, ok = e.lista.filter((l) => l.ok), ficam = e.lista.length - ok.length, soma = d.totalLista(e, true);
+    folha('Fechar compra', `<p>${ok.length === 1 ? '1 item vai para o estoque' : `${ok.length} itens vão para o estoque`}. ${!ficam ? 'A lista fica vazia.' : ficam === 1 ? '1 não marcado continua na lista.' : `${ficam} não marcados continuam na lista.`}</p>
+    <form class="g" data-f="fechar" novalidate><label class="f w">Mercado<input name="mercado" maxlength="80" autocomplete="off" placeholder="Onde você comprou"></label>
+    ${mercados().length ? `<div class="fila">${mercados().slice(0, 4).map((m) => b(esc(m), 'qualMercado', '', `data-v="${esc(m)}" aria-pressed="false"`)).join('')}</div>` : ''}
+    ${campoVal('total', 'Total pago (R$)', campoR(soma), '', 'id="total" style="font-size:20px;font-weight:800"')}<label class="f">Data<input type="date" name="dia" value="${d.isoData()}" max="${d.isoData()}"></label>
+    <p class="nota" id="dica" style="margin:0" aria-live="polite"></p>
+    <label class="f w">Foto do recibo, se quiser<input type="file" name="foto" accept="image/*"><small>A nota pode mostrar seu CPF. A foto fica só neste aparelho.</small></label><p class="erro" role="alert"></p>
+    <button class="b p w" style="min-height:56px">Guardar no estoque</button></form>`);
+    dicaTotal();
+  },
+  qualMercado: (el) => { const f = el.closest('form'); f.mercado.value = el.dataset.v; for (const x of f.querySelectorAll('[data-a=qualMercado]')) { x.setAttribute('aria-pressed', x === el); x.classList.toggle('p', x === el); } },
+  mes: (el) => { tela.mes = d.somarMes(tela.mes, +el.dataset.v); render(); },
+  irMes: (el) => { tela.mes = el.dataset.v; render(); },
+  compra: (el) => {
+    const c = S.e.compras.find((x) => x.id === el.dataset.id), r = S.e.recibos.find((x) => x.compra === c.id), id = `data-id="${esc(c.id)}"`;
+    folha(esc(c.mercado || 'Mercado'), `<div class="l"><span class="c"><b>${dataCurta(c.data)}</b><small>${c.itens.length ? pl(c.itens.length, 'item', 'itens') : 'Sem itens anotados'}</small></span><strong class="val" style="font-size:24px">${reais(c.total)}</strong></div>
+    ${c.itens.length ? `<div class="fila" style="margin:14px 0 6px">${b('Repetir na lista', 'repetir', 'p', id)}</div>` : ''}<ul>${c.itens.map((i) => `<li class="l" style="min-height:52px"><span class="c" style="min-height:0"><b>${esc(i.nome)}</b><small>${qt(i)} a ${reais(i.preco)}</small></span><span class="val">${reais(arr2(i.preco * i.qtd))}</span></li>`).join('')}</ul>
+    <div class="fila" style="margin-top:14px">${r ? b('Ver recibo', 'recibo', '', `data-id="${esc(r.id)}"`) : ''}${b('Excluir compra', 'excluirCompra', 'r', id)}</div>`);
+  },
+  repetir: (el) => { const c = S.e.compras.find((x) => x.id === el.dataset.id); fecharFolha(); mudar((e) => d.repetirCompra(e, c), (n) => (n ? `${pl(n, 'item', 'itens')} na lista.` : 'Tudo já estava na lista.') + (n && n < c.itens.length ? ` ${c.itens.length - n} já ${c.itens.length - n === 1 ? 'estava' : 'estavam'}.` : '')); },
+  excluirCompra: (el) => { const c = S.e.compras.find((x) => x.id === el.dataset.id); confirmar('Excluir esta compra?', `Somem dos gastos os ${reais(c.total)} de ${dataCurta(c.data)}${c.itens.length ? ' e os preços dessa compra' : ''}. O estoque e o recibo continuam como estão.`, 'Excluir compra', () => mudar((e) => { e.compras = e.compras.filter((x) => x.id !== c.id); }, 'Compra excluída.')); },
+  preco: (el) => {
+    const r = d.resumoPreco(S.e, el.dataset.v), o = ofertasDe(r.nome)[0], l = naLista(r.nome);
+    folha(esc(r.nome), `<dl class="dois"><div><dt>Último</dt><dd>${reais(r.agora)}</dd></div><div><dt>Menor</dt><dd>${reais(r.menor.preco)}</dd></div><div><dt>Média</dt><dd>${reais(r.media)}</dd></div><div><dt>Maior</dt><dd>${reais(r.maior)}</dd></div></dl>${o ? `<p class="nota ok">Em oferta: ${reais(o.preco)} no ${esc(o.mercado)}, até ${dataCurta(o.validade)}.</p>` : ''}
+    <div class="fila" style="margin-top:14px">${l ? elo('Já está na lista', 'lista', 'b') : b('Pôr na lista', 'porNome', 'p', `data-v="${esc(r.nome)}"`)}</div>${tit('Quanto você pagou')}<ul>${[...r.h].reverse().map((p) => `<li class="l" style="min-height:52px"><span class="c" style="min-height:0"><b>${esc(p.mercado || 'Mercado não informado')}</b><small>${dataCurta(p.data)}</small></span><strong class="val">${reais(p.preco)}</strong></li>`).join('')}</ul>`);
+  },
+  porNome: (el) => { const n = el.dataset.v; fecharFolha(); mudar((e) => { const l = d.adicionarNaLista(e, n); l.preco ||= d.ultimoPreco(e, n); return l; }, (l) => `${l.nome} na lista.`); },
+  porOferta: (el) => {
+    const o = S.f[+el.dataset.k].ofertas[+el.dataset.j];
+    mudar((e) => { const c = e.estoque.find((i) => serve(o.nome, i.nome)), l = d.adicionarNaLista(e, c?.nome ?? o.nome); l.preco = o.preco; return l; }, (l) => `${l.nome} na lista, por ${reais(l.preco)}.`);
+  },
+  apagarFolheto: (el) => { const f = S.f.find((x) => x.id === el.dataset.id); confirmar('Apagar este folheto?', `Somem ${pl(f.ofertas.length, 'oferta', 'ofertas')} do ${esc(f.mercado)}. O que já está na lista continua.`, 'Apagar folheto', () => mudar(() => { S.f = S.f.filter((x) => x !== f); }, 'Folheto apagado.')); },
+  colar: () => folha('Colar oferta', `<form class="g" data-f="colar" novalidate><label class="f w">Ofertas, uma por linha<textarea name="t" rows="5" maxlength="20000" placeholder="Arroz 5 kg 22,90&#10;Leite integral 4,99"></textarea></label><label class="f">Mercado<input name="mercado" maxlength="80" autocomplete="off"></label><label class="f">Vale até<input type="date" name="validade" value="${d.emDias(7)}" min="${d.isoData()}"></label><p class="erro" role="alert"></p><button class="b p w">Guardar folheto</button></form>`),
+  recibo: (el) => { const r = S.e.recibos.find((x) => x.id === el.dataset.id); folha(esc(r.mercado || 'Mercado'), `${r.foto ? `<img class="grande" src="${esc(r.foto)}" alt="Foto do recibo">` : '<p class="m">Este recibo está sem foto.</p>'}<div class="l"><span class="c"><b>${dataCurta(r.data)}</b></span><strong class="val" style="font-size:24px">${reais(r.total)}</strong></div><div class="fila" style="margin-top:14px">${b('Excluir recibo', 'excluirRecibo', 'r', `data-id="${esc(r.id)}"`)}</div>`); },
+  excluirRecibo: (el) => { const r = S.e.recibos.find((x) => x.id === el.dataset.id); confirmar('Excluir este recibo?', `${r.foto ? 'Some a foto. ' : ''}A compra de ${reais(r.total)} continua nos gastos.`, 'Excluir recibo', () => mudar((e) => { e.recibos = e.recibos.filter((x) => x.id !== r.id); }, 'Recibo excluído.')); },
+  novoRecibo: () => folha('Guardar recibo', `<form class="g" data-f="recibo" novalidate><label class="f w">Mercado<input name="mercado" maxlength="80" autocomplete="off"></label>${campoVal('total', 'Total (R$)', '', '', 'placeholder="0,00"')}<label class="f">Data<input type="date" name="dia" value="${d.isoData()}" max="${d.isoData()}"></label><label class="f w">Foto<input type="file" name="foto" accept="image/*"><small>A nota pode mostrar seu CPF. A foto fica só neste aparelho.</small></label>
+    <label class="liga w"><span>Somar nos gastos<small>Marque se a compra foi feita fora da lista.</small></span><input type="checkbox" name="lancar"></label><p class="erro" role="alert"></p><button class="b p w">Guardar recibo</button></form>`),
+  visto: () => { S.visto = true; gravar(); render(); $('#view').focus({ preventScroll: true }); },
+  entrar: () => {
+    if (!S.conta) return ir('entrar');
+    folha('Termos novos', `<p>Com a conta, estoque, lista, compras, preços e metas vão para a nuvem do Google, em São Paulo. Fotos e folhetos ficam no aparelho.</p>
+    <form class="g" data-f="aceite" novalidate><label class="liga w"><span>Li e aceito os Termos de uso e li a Política de privacidade</span><input type="checkbox" name="li"></label><label class="liga w"><span>Tenho 18 anos ou mais</span><input type="checkbox" name="idade"></label>
+    <div class="fila">${elo('Ler os termos', 'termos')}${elo('Ler a política', 'privacidade')}</div><p class="erro" role="alert"></p><div class="fila">${b('Agora não', 'fecharFolha')}<button class="b p">Aceitar e continuar</button></div></form>`);
+  },
+  semConta: () => { S.entrou = true; gravar(); ir('inicio'); },
+  sair: () => { S.conta = false; gravar(); render(); avisar('Você saiu. Os dados continuam neste aparelho e na nuvem.'); },
+  termosNovos: () => { S.aceite.v = '2026-01-01'; gravar(); ir('inicio'); },
+  excluirConta: () => confirmar('Excluir conta e dados?', `Somem a conta, os dados da nuvem e tudo neste aparelho: ${lista([pl(S.e.estoque.length, 'item do estoque', 'itens do estoque'), 'a lista', pl(S.e.compras.length, 'compra', 'compras'), 'as metas', pl(S.e.recibos.length, 'recibo', 'recibos'), 'os folhetos'])}. Não dá para desfazer. Se quiser uma cópia, copie antes o backup. No app, o Google pode pedir seu login de novo antes de apagar.`, 'Excluir conta e dados', () => { S.e = d.vazio(); S.f = []; Object.assign(S, { demo: false, entrou: false, conta: false, aceite: null }); Object.assign(tela, { ...T0, mes: d.mesDe() }); gravar(); ir('entrar'); avisar('Conta e dados excluídos.'); }),
+  tema: (el) => { S.tema = el.dataset.v; aplicarTema(); gravar(); render(); },
+  exemplo: () => { const fn = () => { usarExemplo(); Object.assign(tela, { ...T0, mes: d.mesDe() }); gravar(); ir('inicio'); avisar('Casa de exemplo carregada.'); }; if (S.e.estoque.length || S.e.compras.length || S.e.lista.length) confirmar('Carregar o exemplo?', 'Some o que está aqui agora: estoque, lista, compras, metas, recibos e folhetos. Entra a casa de exemplo.', 'Trocar pelo exemplo', fn); else fn(); },
+  zerar: () => confirmar('Apagar tudo?', `Somem ${lista([pl(S.e.estoque.length, 'item do estoque', 'itens do estoque'), `a lista`, pl(S.e.compras.length, 'compra', 'compras'), 'as metas', pl(S.e.recibos.length, 'recibo', 'recibos'), 'os folhetos'])} deste protótipo.${S.conta ? ' Com a conta conectada, somem também da nuvem. A conta continua.' : ''} O app de verdade não muda.`, 'Apagar tudo', () => { S.e = d.vazio(); S.f = []; S.demo = false; Object.assign(tela, { ...T0, mes: d.mesDe() }); gravar(); ir('inicio'); avisar('Tudo apagado. A casa começa vazia.'); }),
+};
+function atualizarSoma() {
+  const el = $('#soma'), foco = document.activeElement?.dataset?.foco;
+  el.innerHTML = htmlSoma(); contar(true);
+  if (foco === 'fechar') $('[data-foco=fechar]').focus();
+  $('#resLista').textContent = resumoLista();
+  for (const s of $$('[data-cat]')) s.textContent = contaCat(s.dataset.cat);
+}
+
+function aceitou(f) {
+  const erro = f.querySelector('.erro');
+  if (!f.li.checked) { erro.textContent = 'Para usar a conta, é preciso aceitar os termos.'; f.li.focus(); return false; }
+  if (!f.idade.checked) { erro.textContent = 'A conta é para maiores de 18 anos. Sem conta, o app funciona igual neste aparelho.'; f.idade.focus(); return false; }
+  return true;
+}
+const F = {
+  login: (f) => {
+    if (f.dataset.indo || (S.aceite?.v !== VERSAO && !aceitou(f))) return;
+    if (!navigator.onLine) { f.querySelector('.erro').textContent = 'Sem internet agora. Tente de novo ou continue sem conta.'; return; }
+    f.dataset.indo = 1; f.querySelector('.google span').textContent = 'Abrindo o Google…'; f.querySelector('.google').setAttribute('aria-busy', 'true');
+    setTimeout(() => { if (!f.isConnected) return; if (S.aceite?.v !== VERSAO) S.aceite = { v: VERSAO, data: d.isoData() }; conectar(); }, 700);
+  },
+  aceite: (f) => { if (!aceitou(f)) return; S.aceite = { v: VERSAO, data: d.isoData() }; fecharFolha(); conectar(); },
+  novo: (f) => {
+    const l0 = S.e.lista.length;
+    if (!f.querySelector('input').value.trim()) return;
+    const { r } = mudar((e) => d.adicionarNaLista(e, $('#novo').value), (l) => (!l ? '' : S.e.lista.length > l0 ? `${l.nome} na lista, em ${l.cat}.` : `${l.nome} já estava. Agora: ${qt(l)}.`));
+    if (rota() === 'inicio' && r) ir('lista'); else { $('#novo').value = ''; $('#novo').focus(); }
+  },
+  item: (f) => {
+    const est = f.dataset.t === 'estoque', id = f.dataset.id, nome = f.nome.value.trim(), erro = f.querySelector('.erro');
+    if (!nome) { erro.textContent = 'Escreva o nome do item.'; return f.nome.focus(); }
+    if (S.e[f.dataset.t].some((x) => x.id !== id && mesmo(x.nome, nome))) { erro.textContent = `${nome} já está ${est ? 'no estoque' : 'na lista'}.`; return f.nome.focus(); }
+    const v = { nome, cat: f.cat.value === 'Pelo nome' ? d.categoriaPorNome(nome) ?? 'Outros' : f.cat.value, un: f.un.value, qtd: numQ(f.qtd.value), preco: numBR(f.preco.value) };
+    if (est) { v.min = numQ(f.min.value); v.local = f.local.value; v.validade = f.validade.value || d.estimarValidade(v); } else v.qtd ||= 1;
+    fecharFolha();
+    mudar((e) => { const x = e[f.dataset.t].find((y) => y.id === id); if (x) Object.assign(x, v); else e[f.dataset.t].push({ id: d.novoId(), ...v }); }, id ? `${nome} atualizado.` : `${nome} guardado em ${v.local}.`);
+  },
+  quanto: (f) => {
+    const i = achar(f.dataset.id), q = arr2(numQ(f.q.value)), erro = f.querySelector('.erro');
+    if (!q) { erro.textContent = 'Escreva a quantidade.'; return f.q.focus(); }
+    if (f.dataset.m !== 'guardei' && q > i.qtd) { erro.textContent = `Só tem ${qn(i.qtd, i.un)}.`; return f.q.focus(); }
+    mexer(i.id, f.dataset.m, q);
+  },
+  pesar: (f) => {
+    const p = lerPeso(f.peso.value), t = numBR(f.pago.value), erro = f.querySelector('.erro');
+    if (!p) { erro.textContent = 'Escreva o peso.'; return f.peso.focus(); }
+    if (!t) { erro.textContent = 'Escreva o total.'; return f.pago.focus(); }
+    fecharFolha(); mudar((e) => { const c = e.lista.find((l) => l.id === f.dataset.id); Object.assign(c, { qtd: p, preco: arr2(t / p), ok: true }); return c; }, (c) => `${c.nome}: ${qn(p, 'kg')} a ${reais(c.preco)} o kg, no carrinho.`);
+  },
+  fechar: async (f) => {
+    if (!f.mercado.value.trim()) { f.querySelector('.erro').textContent = 'Diga em qual mercado foi.'; return f.mercado.focus(); }
+    if (f.dataset.indo) return; f.dataset.indo = 1;
+    const v = { mercado: f.mercado.value, totalPago: numBR(f.total.value), dia: f.dia.value };
+    const [ft, erro] = await lerFoto(f.foto);
+    fecharFolha();
+    const antes = JSON.stringify({ e: S.e, f: S.f }), niv = niveis();
+    calar();
+    const c = d.finalizar(S.e, v); if (!c) return;
+    S.e.fez.compra = true; S.e.atualizado = Date.now();
+    const rid = d.novoId();
+    if (ft) S.e.recibos.unshift({ id: rid, data: c.data, mercado: c.mercado, total: c.total, compra: c.id, foto: ft });
+    const coube = gravar();
+    tela.fim = { total: c.total, mercado: c.mercado }; tela.mes = c.data.slice(0, 7); tela.rapidos = null;
+    /* a casa aparece como estava e enche na frente da pessoa */
+    rotaAntes = 'inicio'; rotas.push('inicio');
+    try { history.pushState(null, '', '#inicio'); } catch { location.hash = 'inicio'; }
+    render({ niv }); $('#rol').scrollTop = 0; $('#view').focus({ preventScroll: true });
+    avisar(`Compra fechada: ${pl(c.itens.length, 'item guardado', 'itens guardados')}.${erro}`, true); volta = antes;
+    if (ft && !coube) semEspaco(rid);
+  },
+  metas: (f) => { mudar((e) => { e.orcamento = numBR(f.geral.value); e.limites = Object.fromEntries(d.CATEGORIAS.map((c, k) => [c, numBR(f[`c${k}`].value)]).filter(([, v]) => v)); e.autoRepor = f.auto.checked; }, 'Metas salvas.'); },
+  importar: (f) => { if (f.t.value.length > 2e7) { f.querySelector('.erro').textContent = 'Esse texto é grande demais para um backup do app.'; return; } try { const n = d.limpar(JSON.parse(f.t.value)); fecharFolha(); mudar(() => { S.e = n; S.demo = false; }, 'Backup no lugar.'); } catch { f.querySelector('.erro').textContent = 'Esse texto não é um backup do app.'; } },
+  colar: (f) => {
+    const ofertas = lerOfertas(f.t.value), m = f.mercado.value.trim(), erro = f.querySelector('.erro');
+    if (!ofertas.length) { erro.textContent = 'Não achei nenhuma linha com nome e preço.'; return f.t.focus(); }
+    if (!m) { erro.textContent = 'Diga de qual mercado é.'; return f.mercado.focus(); }
+    fecharFolha(); mudar(() => { S.f.unshift({ id: d.novoId(), mercado: m, validade: f.validade.value >= d.isoData() ? f.validade.value : d.emDias(7), ofertas }); }, `${pl(ofertas.length, 'oferta guardada', 'ofertas guardadas')}.`);
+  },
+  recibo: async (f) => {
+    const m = f.mercado.value.trim(), total = numBR(f.total.value), erro = f.querySelector('.erro');
+    if (!m) { erro.textContent = 'Diga de qual mercado é.'; return f.mercado.focus(); }
+    if (!total) { erro.textContent = 'Informe o total do recibo.'; return f.total.focus(); }
+    if (f.dataset.indo) return; f.dataset.indo = 1;
+    const v = { dia: f.dia.value || d.isoData(), lancar: f.lancar.checked }, [ft, e2] = await lerFoto(f.foto), id = d.novoId();
+    fecharFolha();
+    const { coube } = mudar((e) => { const compra = v.lancar ? d.novoId() : ''; if (compra) e.compras.push({ id: compra, data: v.dia, mercado: m, total, itens: [] }); e.recibos.unshift({ id, data: v.dia, mercado: m, total, compra, foto: ft }); }, `Recibo guardado${v.lancar ? ' e somado nos gastos' : ''}.${e2}`);
+    if (ft && !coube) semEspaco(id);
+  },
+};
+
+/* ---------- eventos ---------- */
+const rotas = [];
+addEventListener('hashchange', () => { if (rotas.at(-1) !== rota()) rotas.push(rota()); if (rotas.length > 30) rotas.shift(); });
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-a]');
+  if (el && !el.disabled) { A[el.dataset.a]?.(el, ev); return; }
+  if (ev.target === $('#folha')) fecharFolha();
+  const a = ev.target.closest('a[href^="#"]');
+  if (a && a.hash.slice(1) === rota()) { ev.preventDefault(); if ($('#folha').open) fecharFolha(); $('#rol').scrollTop = 0; }
+});
+document.addEventListener('submit', (ev) => { ev.preventDefault(); F[ev.target.dataset.f]?.(ev.target); });
+document.addEventListener('input', (ev) => {
+  const t = ev.target;
+  if (t.form?.dataset.f === 'login') { tela.marca = { li: t.form.li.checked, idade: t.form.idade.checked }; t.form.querySelector('.erro').textContent = ''; }
+  if (t.id === 'busca') { tela.busca = t.value; $('#corpo').innerHTML = corpoEstoque(); }
+  if (t.name === 'total' || t.name === 'dia') dicaTotal();
+  if (t.form?.dataset.f === 'pesar') dicaPeso();
+  if (t.form?.dataset.f === 'item' && ['pago', 'qtd', 'un'].includes(t.name)) precoPorKg(t.form);
+  if (t.classList.contains('preco')) { calar(); const c = S.e.lista.find((l) => l.id === t.dataset.id); c.preco = numBR(t.value); S.e.atualizado = Date.now(); gravar(); atualizarSoma(); }
+});
+document.addEventListener('change', (ev) => { if (ev.target.classList.contains('preco')) ev.target.value = campoR(numBR(ev.target.value)); });
+document.addEventListener('focusin', (ev) => { if (ev.target.matches('.preco, #total')) ev.target.select(); });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.classList?.contains('preco')) ev.target.blur(); });
+addEventListener('storage', (ev) => { if (ev.key === CHAVE) { calar(); ler(); render(); } });
+const raizTema = document.documentElement.dataset.theme;
+function aplicarTema() { const h = document.documentElement; if (S.tema !== 'auto') h.dataset.theme = S.tema; else if (raizTema) h.dataset.theme = raizTema; else delete h.dataset.theme; }
+
+ler(); aplicarTema(); gravar();
+if (!S.entrou && !location.hash) location.hash = 'entrar';
+rotaAntes = rota(); rotas.push(rota());
+render();
+}
+</script></body></html>
